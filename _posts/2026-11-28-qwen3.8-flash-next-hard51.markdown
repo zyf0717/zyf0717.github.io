@@ -1,17 +1,17 @@
 ---
 layout: post
-title:  "Halogen Flash Next on Strix Halo: 44/51 on SWE-bench Pro HARD-51"
+title:  "Qwen3.8-Flash-Next on Strix Halo: 44/51 on SWE-bench Pro V2 HARD-51"
 date:   2026-11-28 21:00:00 +0800
 categories: jekyll update
 tags: [agentic-ai]
-description: "Halogen Flash Next resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on a single Strix Halo machine running up to three trials at a time."
+description: "A quantized build of Qwen3.8-Flash-Next resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on Strix Halo."
 ---
 
-Halogen Flash Next is Peonist’s quantized build of Qwen3.8-Flash-Next for local inference on AMD Strix Halo. [Hugging Face model card](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server on GitHub](https://github.com/peonist-ai/halogen-flash-server)
+I have been using a quantized build of Qwen3.8-Flash-Next, Peonist’s Halogen Flash Next, for concurrent OpenClaw deployments, and wanted to see how many SWE-bench Pro V2 HARD-51 tasks it could solve under realistic workloads. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server](https://github.com/peonist-ai/halogen-flash-server)
 
-As the model and engine powering concurrent OpenClaw deployments, I wanted to see how many of the 51 SWE-bench Pro V2 HARD-51 tasks Halogen Flash Next could solve, under a realistic rather than benchmark-style workloads. On a single AMD Ryzen AI Max+ 395, I ran the model server alongside 2-3 mini-swe-agent trials at a time. The tasks came from open-source pull requests, and the patches were graded with [hidden tests](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro).
+On a single AMD Ryzen AI Max+ 395, I served the quantized model, and ran two to three mini-swe-agent trials at a time. The tasks came from open-source pull requests, and hidden tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
-Verdict: **44 of 51 tasks (86.27%)** passed.
+Verdict: **A quantized build of Qwen3.8-Flash-Next resolved 44 of 51 tasks (86.27%).**
 
 For reference, currently Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%) were both listed eighth on [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard). Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower.
 
@@ -24,7 +24,7 @@ The scripts for the local run are in [agent-evals](https://github.com/zyf0717/ag
 | Setting | Value |
 | --- | --- |
 | Hardware | One AMD Ryzen AI Max+ 395 with Radeon 8060S, running Ubuntu 26.04 |
-| Model and server | `halogen-qwen3.8-flash-next`, Halogen API and engine `0.20.7` |
+| Model and server | Qwen3.8-Flash-Next via the `halogen-qwen3.8-flash-next` quantized build. Halogen API and engine `0.20.7`. |
 | Context and inference | 262,144 tokens per slot, four slots, INT8 KV cache, MTP drafting enabled, prompt cache enabled in mode `2` |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
 | Reasoning | `xhigh`, with `preserve_thinking=true` in the recorded model settings |
@@ -40,7 +40,7 @@ Harbor read a Podman Compose warning as part of the package-manager name. The ag
 
 Seven agents crashed in native code with LiteLLM `1.111.0`. LiteLLM was pinned to `1.108.18` via `UV_CONSTRAINT` in Compose. Six retries passed and one failed.
 
-The GOST sidecar timed out while reading Halogen responses. For the final recovery trials, requests were relayed from sandbox loopback to Halogen through a host Unix socket. The relay was also used for OpenLibrary tasks `322d7a4` and `630221a` because Docker's bridge could not reach Halogen directly. Both passed in rootful Docker after rootless Podman failed to map file owners in their images.
+The GOST sidecar timed out while reading responses from Halogen Flash Server. For the final recovery trials, requests were relayed from sandbox loopback to the server through a host Unix socket. The relay was also used for OpenLibrary tasks `322d7a4` and `630221a` because Docker's bridge could not reach the server directly. Both passed in rootful Docker after rootless Podman failed to map file owners in their images.
 
 Go compilation was running short of memory on Teleport `2b15263`. `GOFLAGS=-p=1` was set for the agent and verifier, keeping the run within 4 GiB. With more time allotted to the verifier, the patch passed on fresh replay.
 
@@ -52,20 +52,7 @@ At the original 4 GiB limit, 43 tasks passed and Element `66d0b31` was still unr
 
 Every task passed in six of the 11 repositories. Three of the seven failures came from OpenLibrary.
 
-| Repository | Passed | Failed |
-| --- | ---: | ---: |
-| Ansible | 7 | 1 |
-| Element Web | 4 | 0 |
-| Flipt | 7 | 0 |
-| Navidrome | 3 | 0 |
-| NodeBB | 1 | 0 |
-| OpenLibrary | 5 | 3 |
-| Proton Mail WebClients | 4 | 1 |
-| qutebrowser | 3 | 1 |
-| Teleport | 5 | 1 |
-| Tuta Mail | 1 | 0 |
-| Vuls | 4 | 0 |
-| **Total** | **44** | **7** |
+{% include halogen-hard51-repository-results.html %}
 
 ## Failure Review
 
@@ -83,7 +70,7 @@ Every task passed in six of the 11 repositories. Three of the seven failures cam
 
 **One verdict per task was counted in this single campaign.** The **44/51** score was recorded after retries for infrastructure failures. A second full run would show how closely the result can be reproduced.
 
-On the shared host, each agent attempt was capped at 125 minutes, with a 60-minute timeout per model request. Step count and cost were uncapped.
+Each agent attempt had a 250-turn limit, matching the standard limit on [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard). On the shared host, each attempt was capped at 125 minutes, with a 60-minute timeout per model request.
 
 The counted trials used original and temporary images, Podman and Docker, and different memory limits. Matched reruns would be needed to measure the effect of each change.
 
@@ -91,4 +78,4 @@ The counted trials used original and temporary images, Podman and Docker, and di
 
 The results honestly do not surprise.
 
-Based on personal experience, the Halogen Flash Next with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.
+Based on personal experience, the quantized Qwen3.8-Flash-Next (Halogen Flash Next) with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.

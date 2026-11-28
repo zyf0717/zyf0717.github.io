@@ -1,5 +1,5 @@
 <figure>
-  <div id="halogen-hard51-chart" role="img" aria-label="HARD-51 resolve rates through rank 13. Halogen Flash Next resolved 86.27% in the local run, compared with 70.59% to 98.00% for the published entries."></div>
+  <div id="halogen-hard51-chart" role="img" aria-label="HARD-51 resolve rates through rank 13. Peonist’s quantized build of Qwen3.8-Flash-Next resolved 86.27% in the local run. Published scores range from 70.59% to 98.00%."></div>
   <figcaption style="margin-top: 0.75rem; font: inherit; font-size: 0.875em; font-style: italic; text-align: center;">
     SWE-bench Pro V2 HARD-51 resolve rates<br>
     Local run and published scores through rank 13 as of <time datetime="2026-11-28">28 November 2026</time>.
@@ -10,7 +10,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const chart = document.getElementById('halogen-hard51-chart');
-    const localModel = 'Halogen Flash Next (local)';
+    const localModel = 'Quantized Qwen3.8-Flash-Next (local)';
     const results = [
       ['Claude Opus 5', 98.00, 'Claude Code · xhigh'],
       ['Claude Fable 5.1', 92.20, 'Claude Code · high'],
@@ -20,7 +20,7 @@
       ['Claude Sonnet 5', 88.20, 'Claude Code · xhigh'],
       ['Kimi K3', 88.20, 'mini-swe-agent · max'],
       ['GPT-5.6 Terra', 86.30, 'Codex · xhigh'],
-      [localModel, 100 * 44 / 51, '44 of 51 tasks · mini-swe-agent · xhigh'],
+      [localModel, 100 * 44 / 51, '44 of 51 tasks · Halogen build · mini-swe-agent · xhigh'],
       ['Inkling 2 Small', 86.27, 'mini-swe-agent · xhigh'],
       ['MiniMax M3.1 Flash', 84.31, 'mini-swe-agent · xhigh'],
       ['GLM 5.3', 84.30, 'mini-swe-agent · max'],
@@ -63,7 +63,14 @@
         fixedrange: true,
         zeroline: false,
       },
-      yaxis: {autorange: 'reversed', automargin: true, ticklabelstandoff: 6, fixedrange: true},
+      yaxis: {
+        autorange: 'reversed',
+        automargin: true,
+        ticklabelstandoff: 6,
+        fixedrange: true,
+        tickvals: trace.y,
+        ticktext: trace.y.map(model => model === localModel ? model.replace(' ', '<br>') : model),
+      },
     };
 
     if (window.Plotly) {

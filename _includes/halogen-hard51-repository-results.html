@@ -1,0 +1,125 @@
+<style>
+  #halogen-hard51-repositories {
+    --pass: #2ea043;
+    --fail: #e32727;
+    margin: 0 0 1rem;
+    padding: 14px 16px 10px;
+    border: 1px solid #484848;
+    border-radius: 16px;
+    background: #202020;
+    color: #ededed;
+    font: 14px/1.4 system-ui, sans-serif;
+  }
+
+  #halogen-hard51-repositories figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin: 0 0 4px;
+    color: #ccc;
+    font: inherit;
+  }
+
+  #halogen-hard51-repositories .outcome::before {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: var(--outcome-color);
+    content: '';
+  }
+</style>
+
+<figure id="halogen-hard51-repositories">
+  <figcaption>
+    <span>Resolved tasks by repository</span>
+    <span>
+      <span class="outcome" style="--outcome-color: var(--pass)">Pass</span>
+      <span class="outcome" style="--outcome-color: var(--fail)">Fail</span>
+    </span>
+  </figcaption>
+  <div role="img" aria-hidden="true"></div>
+  <ul>
+    <li><span>Ansible</span> <span>7/8</span></li>
+    <li><span>Element Web</span> <span>4/4</span></li>
+    <li><span>Flipt</span> <span>7/7</span></li>
+    <li><span>Navidrome</span> <span>3/3</span></li>
+    <li><span>NodeBB</span> <span>1/1</span></li>
+    <li><span>OpenLibrary</span> <span>5/8</span></li>
+    <li><span data-short-label="Proton Mail">Proton Mail WebClients</span> <span>4/5</span></li>
+    <li><span>qutebrowser</span> <span>3/4</span></li>
+    <li><span>Teleport</span> <span>5/6</span></li>
+    <li><span>Tuta Mail</span> <span>1/1</span></li>
+    <li><span>Vuls</span> <span>4/4</span></li>
+  </ul>
+</figure>
+
+<!-- The leaderboard chart above loads Plotly. -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.Plotly) return;
+
+    const figure = document.getElementById('halogen-hard51-repositories');
+    const chart = figure.querySelector('[role="img"]');
+    const list = figure.querySelector('ul');
+    const style = getComputedStyle(figure);
+    const colors = {
+      Pass: style.getPropertyValue('--pass').trim(),
+      Fail: style.getPropertyValue('--fail').trim(),
+    };
+    const results = Array.from(list.children, item => {
+      const [repository, ratio] = item.children;
+      const [passed, total] = ratio.textContent.split('/').map(Number);
+      const name = repository.textContent;
+      return {name, label: repository.dataset.shortLabel || name, passed, total};
+    });
+    const tasks = results.flatMap(({name, passed, total}, row) =>
+      Array.from({length: total}, (_, index) => ({
+        row, index, outcome: index < passed ? 'Pass' : 'Fail',
+        summary: `<b>${name}</b><br>${passed}/${total} passed`,
+      }))
+    );
+
+    const trace = {
+      type: 'bar',
+      orientation: 'h',
+      y: tasks.map(task => task.row),
+      x: tasks.map(() => 0.94),
+      base: tasks.map(task => task.index + 0.03),
+      width: 0.54,
+      marker: {color: tasks.map(task => colors[task.outcome]), cornerradius: 4},
+      customdata: tasks.map(task => [task.summary, task.outcome]),
+      hovertemplate: '%{customdata[0]}<br>Task outcome: %{customdata[1]}<extra></extra>',
+    };
+
+    const leftMargin = 114;
+    const rightMargin = 38;
+    const annotations = results.flatMap(({label, passed, total}, y) => {
+      const position = {xref: 'paper', yref: 'y', y, showarrow: false, borderpad: 0};
+      return [
+        {...position, text: label, x: 0, xanchor: 'left', xshift: -leftMargin},
+        {...position, text: `${passed}/${total}`, x: 1, xanchor: 'right', xshift: rightMargin},
+      ];
+    });
+    const layout = {
+      height: 32 * results.length,
+      margin: {l: leftMargin, r: rightMargin, t: 0, b: 0},
+      barmode: 'overlay',
+      paper_bgcolor: 'transparent',
+      plot_bgcolor: 'transparent',
+      font: {family: style.fontFamily, size: 14, color: style.color},
+      xaxis: {range: [0, Math.max(...results.map(result => result.total))], visible: false, fixedrange: true},
+      yaxis: {range: [results.length - 0.5, -0.5], visible: false, fixedrange: true},
+      annotations,
+    };
+
+    window.Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false}).then(() => {
+      const summary = results.map(({name, passed, total}) => `${name} ${passed} of ${total}`);
+      chart.setAttribute('aria-label', `Resolved tasks by repository. ${summary.join(', ')}.`);
+      chart.removeAttribute('aria-hidden');
+      list.hidden = true;
+    });
+  });
+</script>
