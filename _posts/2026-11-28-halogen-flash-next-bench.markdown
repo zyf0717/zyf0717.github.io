@@ -21,7 +21,7 @@ The scripts for the local run are in [agent-evals](https://github.com/zyf0717/ag
 
 | Setting | Value |
 | --- | --- |
-| Hardware | One AMD Ryzen AI Max+ 395 with Radeon 8060S, running Ubuntu |
+| Hardware | One AMD Ryzen AI Max+ 395 with Radeon 8060S, running Ubuntu 26.04 |
 | Model and server | `halogen-qwen3.8-flash-next`, Halogen API and engine `0.20.7` |
 | Context and inference | 262,144 tokens per slot, four slots, INT8 KV cache, MTP drafting enabled, prompt cache enabled in mode `2` |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
@@ -67,15 +67,15 @@ Every task passed in six of the 11 repositories. Three of the seven failures cam
 
 ## Failure Review
 
-| Task | Evidence |
-| --- | --- |
-| Ansible `40ade1f` | Two mount-parsing assertions failed on fresh replay. Both passed with the reference patch. |
-| OpenLibrary `0dc5b20` | Two required MARC author-parsing tests failed. |
-| OpenLibrary `7cbfb81` | Four required observation-persistence tests failed. |
-| OpenLibrary `b67138b` | One required MARC publisher-parsing test failed. |
-| Proton Mail WebClients `e65cc5f` | Raw Jest output showed that a required mailbox test failed because a message element could not be found. The test was omitted from the parsed report. |
-| qutebrowser `c09e143` | The process-cleanup check timed out after one second. |
-| Teleport `7744f72` | The captured patch repeatedly failed to compile on fresh replay, before `TestSendEvent` could run. The reference patch passed. |
+| Task | What the verifier expected | What happened |
+| --- | --- | --- |
+| Ansible `40ade1f` | Parse the AIX mount output with `/dev/hd0` as the device and `/` as the mount point. | The model’s patch reported `/dev/hd0` as the mount point and misread the filesystem type. Two tests failed on fresh replay. Both passed with the benchmark’s supplied fix. |
+| OpenLibrary `0dc5b20` | Return `Bridgham, Gladys Ruth` as the author name in both MARCXML and binary MARC. | Both outputs retained the catalog annotation, producing `Bridgham, Gladys Ruth. [from old catalog`. |
+| OpenLibrary `7cbfb81` | Save a patron’s observations against the correct work and preserve existing values without duplicates. | All four tests found empty results where saved observations were expected. The duplicate check found zero records where it expected two. |
+| OpenLibrary `b67138b` | Preserve the publisher value `[s.n.]` when parsing the binary MARC record. | The parser returned `[s.n.`, dropping the closing bracket. |
+| Proton Mail WebClients `e65cc5f` | Render mailbox message rows once the pending API actions finish. | Jest found no element with `data-testid="message-item"` at the assertion. The parsed report omitted the test result, and raw Jest output confirmed the failure. |
+| qutebrowser `c09e143` | Delete the Qt process object after its subprocess exits successfully. | The subprocess exited with code `0`, but the object was still present when the one-second assertion expired. |
+| Teleport `7744f72` | Compile the audit integration and run `TestSendEvent`. | The model’s patch passed `uint16` values to fields expecting `netlink.HeaderType`. Go rejected both assignments on fresh replay. The benchmark’s supplied fix compiled and passed the test. |
 
 ## Limitations
 
