@@ -7,11 +7,13 @@ tags: [agentic-ai]
 description: "Halogen Flash Next resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on a single Strix Halo machine running up to three trials at a time."
 ---
 
-I wanted to see how many of the 51 SWE-bench Pro V2 HARD-51 tasks Halogen Flash Next could solve with several coding agents running at once. On a single AMD Ryzen AI Max+ 395, I ran the model server alongside 2-3 mini-swe-agent trials at a time. The tasks came from open-source pull requests, and the patches were graded with [hidden tests](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro).
+Halogen Flash Next is Peonist’s quantized build of Qwen3.8-Flash-Next for local inference on AMD Strix Halo. [Hugging Face model card](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server on GitHub](https://github.com/peonist-ai/halogen-flash-server)
+
+As the model and engine powering concurrent OpenClaw deployments, I wanted to see how many of the 51 SWE-bench Pro V2 HARD-51 tasks Halogen Flash Next could solve, under a realistic rather than benchmark-style workloads. On a single AMD Ryzen AI Max+ 395, I ran the model server alongside 2-3 mini-swe-agent trials at a time. The tasks came from open-source pull requests, and the patches were graded with [hidden tests](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro).
 
 Verdict: **44 of 51 tasks (86.27%)** passed.
 
-For reference, currently Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%) were both listed eighth on [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard). Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) were both not as performant.
+For reference, currently Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%) were both listed eighth on [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard). Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower.
 
 {% include halogen-flash-next-hard51.html %}
 
