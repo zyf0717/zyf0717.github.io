@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Halogen Flash Next on Strix Halo: 44/51 on SWE-bench Pro HARD-51"
-date:   2026-11-28 22:00:00 +0800
+date:   2026-11-28 21:00:00 +0800
 categories: jekyll update
 tags: [agentic-ai]
 description: "Halogen Flash Next resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on a single Strix Halo machine running up to three trials at a time."
@@ -29,7 +29,7 @@ The scripts for the local run are in [agent-evals](https://github.com/zyf0717/ag
 | Output budget | 16,384 tokens by default, 65,536-token server cap, no per-request override |
 | Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6`. Rootless Podman for most runs, rootful Docker for two OpenLibrary tasks. |
 | Task resources | 1 vCPU and 4 GiB of memory per task spec. One task was run at 8 GiB. |
-| Scheduling | Concurrency of 2–3 trials before the final serial recovery |
+| Scheduling | Trials at concurrency of 2–3 |
 | Benchmark revision | SWE-bench Pro V2 HARD-51, all 51 task IDs from `66f92766bba642462d4bbe5479e83f91f9211862` |
 
 ## Harness Failures and Recovery
