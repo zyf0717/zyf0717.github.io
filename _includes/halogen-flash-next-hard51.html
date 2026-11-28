@@ -1,0 +1,73 @@
+<figure>
+  <div id="halogen-hard51-chart" role="img" aria-label="HARD-51 resolve rates through rank 13. Halogen Flash Next resolved 86.27% in the local run, compared with 70.59% to 98.00% for the published entries."></div>
+  <figcaption style="margin-top: 0.75rem; font: inherit; font-style: italic; text-align: center;">
+    SWE-bench Pro V2 HARD-51 resolve rates<br>
+    Local run and published scores through rank 13 as of <time datetime="2026-11-28">November 28, 2026</time>. <a href="https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard">Scale Labs leaderboard</a>
+  </figcaption>
+</figure>
+
+<script defer src="https://cdn.plot.ly/plotly-basic-4.1.1.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const chart = document.getElementById('halogen-hard51-chart');
+    const localModel = 'Halogen Flash Next (local)';
+    const results = [
+      ['Claude Opus 5', 98.00, 'Claude Code · xhigh'],
+      ['Claude Fable 5.1', 92.20, 'Claude Code · high'],
+      ['Gemini 4 Argon', 92.16, 'mini-swe-agent · high'],
+      ['GPT-6 Astra', 90.20, 'Codex · high'],
+      ['Muse Wonder 1.0', 90.20, 'mini-swe-agent · xhigh'],
+      ['Claude Sonnet 5', 88.20, 'Claude Code · xhigh'],
+      ['Kimi K3', 88.20, 'mini-swe-agent · max'],
+      ['GPT-5.6 Terra', 86.30, 'Codex · xhigh'],
+      [localModel, 100 * 44 / 51, '44 of 51 tasks · mini-swe-agent · xhigh'],
+      ['Inkling 2 Small', 86.27, 'mini-swe-agent · xhigh'],
+      ['MiniMax M3.1 Flash', 84.31, 'mini-swe-agent · xhigh'],
+      ['GLM 5.3', 84.30, 'mini-swe-agent · max'],
+      ['GPT-5.6 Sol', 82.40, 'Codex · xhigh'],
+      ['Muse Spark Open', 82.35, 'mini-swe-agent · xhigh'],
+      ['Claude Sonnet 5.5', 70.59, 'mini-swe-agent · xhigh'],
+    ];
+
+    const trace = {
+      type: 'bar',
+      orientation: 'h',
+      y: results.map(([model]) => model),
+      x: results.map(([, score]) => score),
+      customdata: results.map(([, , setup]) => setup),
+      marker: {color: results.map(([model]) => model === localModel ? '#0f766e' : '#596579')},
+      texttemplate: '%{x:.2f}%',
+      textposition: 'inside',
+      constraintext: 'none',
+      insidetextanchor: 'end',
+      insidetextfont: {color: '#fff', size: 12},
+      hovertemplate: '<b>%{y}</b><br>%{x:.2f}%<br>%{customdata}<extra></extra>',
+    };
+
+    const layout = {
+      height: 360,
+      margin: {l: 0, r: 12, t: 6, b: 12},
+      bargap: 0.22,
+      paper_bgcolor: 'transparent',
+      plot_bgcolor: 'transparent',
+      font: {
+        family: '"Avenir Next", "Segoe UI", system-ui, sans-serif',
+        size: 13,
+        color: getComputedStyle(chart).color,
+      },
+      xaxis: {
+        range: [0, 100],
+        tickvals: [0, 50, 100],
+        showticklabels: false,
+        gridcolor: 'rgba(127, 127, 127, 0.25)',
+        fixedrange: true,
+        zeroline: false,
+      },
+      yaxis: {autorange: 'reversed', automargin: true, ticklabelstandoff: 6, fixedrange: true},
+    };
+
+    if (window.Plotly) {
+      Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false});
+    }
+  });
+</script>
