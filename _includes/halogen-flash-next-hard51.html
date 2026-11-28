@@ -10,7 +10,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const chart = document.getElementById('halogen-hard51-chart');
-    const localModel = 'Halogen Flash Next (local)';
+    const localModel = 'Qwen3.8-Flash-Next (Halogen)';
     const results = [
       ['Claude Opus 5', 98.00, 'Claude Code · xhigh'],
       ['Claude Fable 5.1', 92.20, 'Claude Code · high'],
@@ -63,14 +63,7 @@
         fixedrange: true,
         zeroline: false,
       },
-      yaxis: {
-        autorange: 'reversed',
-        automargin: true,
-        ticklabelstandoff: 6,
-        fixedrange: true,
-        tickvals: trace.y,
-        ticktext: trace.y.map(model => model === localModel ? model.replace(' ', '<br>') : model),
-      },
+      yaxis: {autorange: 'reversed', automargin: true, ticklabelstandoff: 6, fixedrange: true},
     };
 
     if (window.Plotly) {

@@ -4,16 +4,16 @@ title:  "Qwen3.8-Flash-Next on Strix Halo: 44/51 on SWE-bench Pro V2 HARD-51"
 date:   2026-11-28 21:00:00 +0800
 categories: jekyll update
 tags: [agentic-ai]
-description: "A quantized build of Qwen3.8-Flash-Next resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on Strix Halo."
+description: "A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on Strix Halo."
 ---
 
-I have been using a quantized build of Qwen3.8-Flash-Next, Peonist’s Halogen Flash Next, for concurrent OpenClaw deployments, and wanted to see how many SWE-bench Pro V2 HARD-51 tasks it could solve under realistic workloads. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server](https://github.com/peonist-ai/halogen-flash-server)
+I have been using a quantized build of Qwen3.8-Flash-Next, Peonist’s Halogen Flash Next, for concurrent OpenClaw deployments. I wanted to see how many SWE-bench Pro V2 HARD-51 tasks it could solve under concurrent local inference workloads. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server](https://github.com/peonist-ai/halogen-flash-server)
 
-On a single AMD Ryzen AI Max+ 395, I served the quantized model, and ran two to three mini-swe-agent trials at a time. The tasks came from open-source pull requests, and hidden tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+On a single AMD Ryzen AI Max+ 395 with 128 GB of LPDDR5X memory, I served the quantized model and ran two to three mini-swe-agent trials at a time. The tasks came from open-source pull requests, and hidden tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
-Verdict: **A quantized build of Qwen3.8-Flash-Next resolved 44 of 51 tasks (86.27%).**
+Verdict: **A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 tasks (86.27%).**
 
-For reference, currently Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%) were both listed eighth on [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard). Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower.
+For reference, as of 28 November 2026, Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%) shared eighth place. Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 
 {% include halogen-flash-next-hard51.html %}
 
@@ -23,7 +23,7 @@ The scripts for the local run are in [agent-evals](https://github.com/zyf0717/ag
 
 | Setting | Value |
 | --- | --- |
-| Hardware | One AMD Ryzen AI Max+ 395 with Radeon 8060S, running Ubuntu 26.04 |
+| Hardware | One AMD Ryzen AI Max+ 395 with Radeon 8060S and 128 GB LPDDR5X, running Ubuntu 26.04 |
 | Model and server | Qwen3.8-Flash-Next via the `halogen-qwen3.8-flash-next` quantized build. Halogen API and engine `0.20.7`. |
 | Context and inference | 262,144 tokens per slot, four slots, INT8 KV cache, MTP drafting enabled, prompt cache enabled in mode `2` |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
@@ -76,4 +76,6 @@ The counted trials used original and temporary images, Podman and Docker, and di
 
 The results honestly do not surprise.
 
-Based on personal experience, the quantized Qwen3.8-Flash-Next (Halogen Flash Next) with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.
+Based on personal experience, the quantized Qwen3.8-Flash-Next (Halogen) with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.
+
+So far, these results suggest that a quantized model running on consumer-grade unified-memory hardware can already serve as a very capable and credible foundation for sustained, local agentic software engineering.
