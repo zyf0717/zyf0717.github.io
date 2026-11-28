@@ -78,10 +78,9 @@
       const ids = [...passedIds, ...failedIds];
       return {name, label: repository.dataset.shortLabel || name, ids, passed: passedIds.length, total: ids.length};
     });
-    const tasks = results.flatMap(({name, ids, passed, total}, row) =>
+    const tasks = results.flatMap(({name, ids, passed}, row) =>
       ids.map((id, index) => ({
         row, index, name, id, outcome: index < passed ? 'Pass' : 'Fail',
-        ratio: `${passed}/${total}`,
       }))
     );
 
@@ -93,8 +92,8 @@
       base: tasks.map(task => task.index + 0.03),
       width: 0.54,
       marker: {color: tasks.map(task => colors[task.outcome]), cornerradius: 4},
-      customdata: tasks.map(task => [task.name, task.id, task.outcome, task.ratio]),
-      hovertemplate: '<b>%{customdata[0]} %{customdata[1]}</b><br>%{customdata[2]} · %{customdata[3]} passed<extra></extra>',
+      customdata: tasks.map(task => [task.name, task.id, task.outcome]),
+      hovertemplate: '<b>%{customdata[0]} %{customdata[1]}</b><br>%{customdata[2]}<extra></extra>',
     };
 
     const leftMargin = 114;
