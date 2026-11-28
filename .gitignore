@@ -6,3 +6,4 @@ _site-drafts
 .ztr-directory
 vendor
 .bundle
+.DS_Store
