@@ -50,8 +50,6 @@ Element `66d0b31` ran out of memory at 4 GiB. The agent and verifier were rerun 
 
 At the original 4 GiB limit, 43 tasks passed and Element `66d0b31` was still unresolved. Its 8 GiB retry supplied the final pass.
 
-Every task passed in six of the 11 repositories. Three of the seven failures came from OpenLibrary.
-
 {% include halogen-hard51-repository-results.html %}
 
 ## Failure Review

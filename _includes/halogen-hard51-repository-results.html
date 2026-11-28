@@ -41,18 +41,19 @@
     </span>
   </figcaption>
   <div role="img" aria-hidden="true"></div>
+  <!-- Task IDs come from Scale's HARD-51 manifest at 66f92766. Failed IDs come from the post's Failure Review. -->
   <ul>
-    <li><span>Ansible</span> <span>7/8</span></li>
-    <li><span>Element Web</span> <span>4/4</span></li>
-    <li><span>Flipt</span> <span>7/7</span></li>
-    <li><span>Navidrome</span> <span>3/3</span></li>
-    <li><span>NodeBB</span> <span>1/1</span></li>
-    <li><span>OpenLibrary</span> <span>5/8</span></li>
-    <li><span data-short-label="Proton Mail">Proton Mail WebClients</span> <span>4/5</span></li>
-    <li><span>qutebrowser</span> <span>3/4</span></li>
-    <li><span>Teleport</span> <span>5/6</span></li>
-    <li><span>Tuta Mail</span> <span>1/1</span></li>
-    <li><span>Vuls</span> <span>4/4</span></li>
+    <li data-passed="b748ede c1f2df4 d33bedc d62496f d72025b de5858f e9e6001" data-failed="40ade1f"><span>Ansible</span> <span>7/8</span></li>
+    <li data-passed="5dfde12 66d0b31 772df30 ecfd173"><span>Element Web</span> <span>4/4</span></li>
+    <li data-passed="2ca5dfb 3d5a345 524f277 c172805 c188284 cd18e54 e2bd19d"><span>Flipt</span> <span>7/7</span></li>
+    <li data-passed="69e0a26 874b17b bf2bcb1"><span>Navidrome</span> <span>3/3</span></li>
+    <li data-passed="8168c6c"><span>NodeBB</span> <span>1/1</span></li>
+    <li data-passed="322d7a4 53d376b 630221a 6e889f4 a48fd6b" data-failed="0dc5b20 7cbfb81 b67138b"><span>OpenLibrary</span> <span>5/8</span></li>
+    <li data-passed="08bb099 5f0745d 715dbd4 c5a2089" data-failed="e65cc5f"><span data-short-label="Proton Mail">Proton Mail WebClients</span> <span>4/5</span></li>
+    <li data-passed="3e21c82 deeb15d e70f5b0" data-failed="c09e143"><span>qutebrowser</span> <span>3/4</span></li>
+    <li data-passed="1316e67 2b15263 65438e6 eda668c f432a71" data-failed="7744f72"><span>Teleport</span> <span>5/6</span></li>
+    <li data-passed="f373ac3"><span>Tuta Mail</span> <span>1/1</span></li>
+    <li data-passed="5af1a22 ca3f6b1 e1fab80 ef2be3d"><span>Vuls</span> <span>4/4</span></li>
   </ul>
 </figure>
 
@@ -70,15 +71,17 @@
       Fail: style.getPropertyValue('--fail').trim(),
     };
     const results = Array.from(list.children, item => {
-      const [repository, ratio] = item.children;
-      const [passed, total] = ratio.textContent.split('/').map(Number);
+      const repository = item.firstElementChild;
       const name = repository.textContent;
-      return {name, label: repository.dataset.shortLabel || name, passed, total};
+      const passedIds = item.dataset.passed.split(' ');
+      const failedIds = item.dataset.failed?.split(' ') ?? [];
+      const ids = [...passedIds, ...failedIds];
+      return {name, label: repository.dataset.shortLabel || name, ids, passed: passedIds.length, total: ids.length};
     });
-    const tasks = results.flatMap(({name, passed, total}, row) =>
-      Array.from({length: total}, (_, index) => ({
-        row, index, outcome: index < passed ? 'Pass' : 'Fail',
-        summary: `<b>${name}</b><br>${passed}/${total} passed`,
+    const tasks = results.flatMap(({name, ids, passed, total}, row) =>
+      ids.map((id, index) => ({
+        row, index, name, id, outcome: index < passed ? 'Pass' : 'Fail',
+        ratio: `${passed}/${total}`,
       }))
     );
 
@@ -90,8 +93,8 @@
       base: tasks.map(task => task.index + 0.03),
       width: 0.54,
       marker: {color: tasks.map(task => colors[task.outcome]), cornerradius: 4},
-      customdata: tasks.map(task => [task.summary, task.outcome]),
-      hovertemplate: '%{customdata[0]}<br>Task outcome: %{customdata[1]}<extra></extra>',
+      customdata: tasks.map(task => [task.name, task.id, task.outcome, task.ratio]),
+      hovertemplate: '<b>%{customdata[0]} %{customdata[1]}</b><br>%{customdata[2]} · %{customdata[3]} passed<extra></extra>',
     };
 
     const leftMargin = 114;
