@@ -1,15 +1,15 @@
 ---
 layout: post
-title:  "Qwen3.8-Flash-Next on Strix Halo: 44/51 on SWE-bench Pro V2 HARD-51"
+title:  "Halogen Qwen3.8-Flash-Next: 44/51 on HARD-51"
 date:   2026-11-28 21:00:00 +0800
 categories: jekyll update
 tags: [agentic-ai]
 description: "A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on Strix Halo."
 ---
 
-I have been using a quantized build of Qwen3.8-Flash-Next, Peonist’s Halogen Flash Next, for concurrent OpenClaw deployments. I wanted to see how many SWE-bench Pro V2 HARD-51 tasks it could solve under concurrent local inference workloads. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server](https://github.com/peonist-ai/halogen-flash-server)
+For the past few months, I have been using a quantized build of Qwen3.8-Flash-Next (Peonist’s Halogen Flash Next) for concurrent OpenClaw deployments. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server](https://github.com/peonist-ai/halogen-flash-server)
 
-On a single AMD Ryzen AI Max+ 395 with 128 GB of LPDDR5X memory, I served the quantized model and ran two to three mini-swe-agent trials at a time. The tasks came from open-source pull requests, and hidden tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+To see how many SWE-bench Pro V2 HARD-51 tasks it could solve under concurrent local inference workloads, I served the quantized model on a single AMD Ryzen AI Max+ 395 with 128 GB of LPDDR5X memory, and ran two to three mini-swe-agent trials at a time. The tasks came from open-source pull requests, and hidden tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
 Verdict: **A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 tasks (86.27%).**
 
@@ -76,6 +76,6 @@ The counted trials used original and temporary images, Podman and Docker, and di
 
 The results honestly do not surprise.
 
-Based on personal experience, the quantized Qwen3.8-Flash-Next (Halogen) with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.
+Based on personal experience, the Halogen Qwen3.8-Flash-Next with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.
 
-So far, these results suggest that a quantized model running on consumer-grade unified-memory hardware can already serve as a very capable and credible foundation for sustained, local agentic software engineering.
+I am increasingly comfortable delegating well-scoped implementation tasks to this local setup, while continuing to rely on flagship-tier models (currently GPT-6.2 Astra or Sol) for complex reasoning. A workflow that has consistently served me well is **flagship planning → local implementation → flagship review**. This division of labour works particularly well when tasks are sufficiently well-defined and minimal friction is expected between stages.
