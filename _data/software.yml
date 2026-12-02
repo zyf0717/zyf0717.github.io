@@ -21,6 +21,26 @@
       kind: registry
       url: https://platform.juliahub.com/ui/Packages/General/LWBGT
 
+- id: rccwbgt
+  name: rccwbgt
+  description: >-
+    Estimates outdoor wet-bulb globe temperature (WBGT) from weather station observations using the RCCD167L, RCCD207, and RCC-NWS models.
+    A shared C core serves Python, R, JavaScript via WebAssembly, and Swift.
+  role: Author and maintainer.
+  relationships: [author, maintainer]
+  programming_languages: [C, Python, R, JavaScript, Swift]
+  keywords: [wet-bulb globe temperature, WBGT, heat stress, RCCD167L, RCCD207, RCC-NWS, weather station observations]
+  links:
+    - label: GitHub
+      kind: repository
+      url: https://github.com/zyf0717/rccwbgt
+    - label: PyPI
+      kind: registry
+      url: https://pypi.org/project/rccwbgt/
+    - label: npm
+      kind: registry
+      url: https://www.npmjs.com/package/rccwbgt
+
 - id: heatstressr
   name: HeatStressR
   description: >-
