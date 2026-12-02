@@ -13,7 +13,7 @@ To see how many SWE-bench Pro V2 HARD-51 tasks it could solve under concurrent l
 
 Verdict: **A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 tasks (86.27%).**
 
-For reference, as of 28 November 2026, Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%) shared eighth place. Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+For reference, this score is comparable to Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%), which currently share eighth place. Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 
 {% include halogen-flash-next-hard51.html %}
 
@@ -76,6 +76,6 @@ The counted trials used original and temporary images, Podman and Docker, and di
 
 The results honestly do not surprise.
 
-Based on personal experience, the Halogen Qwen3.8-Flash-Next with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.4 and GPT-5.5.
+Based on personal experience, the Halogen Qwen3.8-Flash-Next with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.5.
 
 I am increasingly comfortable delegating well-scoped implementation tasks to this local setup, while continuing to rely on flagship-tier models (currently GPT-6.2 Astra or Sol) for complex reasoning. A workflow that has consistently served me well is **flagship planning → local implementation → flagship review**. This division of labour works particularly well when tasks are sufficiently well-defined and minimal friction is expected between stages.
