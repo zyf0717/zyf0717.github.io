@@ -6,6 +6,10 @@
   "minima/skins/{{ site.minima.skin | default: 'classic' }}",
   "minima/initialize";
 
+.software-links a {
+  white-space: nowrap;
+}
+
 .page-content > .wrapper:has(.photography-grid) {
   max-width: 1200px;
 }

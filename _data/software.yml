@@ -14,15 +14,21 @@
     - label: PyPI
       kind: registry
       url: https://pypi.org/project/lwbgt/
+      badge_url: https://img.shields.io/pypi/v/lwbgt?label=PyPI
     - label: CRAN
       kind: registry
       url: https://cran.r-project.org/package=lwbgt
+      badge_url: https://img.shields.io/cran/v/lwbgt?label=CRAN
     - label: JuliaHub
       kind: registry
       url: https://platform.juliahub.com/ui/Packages/General/LWBGT
+      badge_url: "https://img.shields.io/badge/dynamic/xml?label=JuliaHub\
+        &url=https%3A%2F%2Fdocs.platform.juliahub.com%2FGeneral%2FLWBGT%2Fstable%2Fversion.svg\
+        &query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%20and%20starts-with%28.%2C%27v%27%29%5D%29%5B1%5D%2Ftext%28%29"
     - label: npm
       kind: registry
       url: https://www.npmjs.com/package/lwbgt
+      badge_url: https://img.shields.io/npm/v/lwbgt?label=npm
 
 - id: rccwbgt
   name: rccwbgt
@@ -40,9 +46,11 @@
     - label: PyPI
       kind: registry
       url: https://pypi.org/project/rccwbgt/
+      badge_url: https://img.shields.io/pypi/v/rccwbgt?label=PyPI
     - label: npm
       kind: registry
       url: https://www.npmjs.com/package/rccwbgt
+      badge_url: https://img.shields.io/npm/v/rccwbgt?label=npm
 
 - id: heatstressr
   name: HeatStressR
@@ -60,6 +68,7 @@
     - label: CRAN
       kind: registry
       url: https://cran.r-project.org/package=HeatStressR
+      badge_url: https://img.shields.io/cran/v/HeatStressR?label=CRAN
 
 - id: heatstressjl
   name: HeatStress.jl
@@ -76,6 +85,9 @@
     - label: JuliaHub
       kind: registry
       url: https://platform.juliahub.com/ui/Packages/General/HeatStress
+      badge_url: "https://img.shields.io/badge/dynamic/xml?label=JuliaHub\
+        &url=https%3A%2F%2Fdocs.platform.juliahub.com%2FGeneral%2FHeatStress%2Fstable%2Fversion.svg\
+        &query=%28%2F%2F%2A%5Blocal-name%28%29%3D%27text%27%20and%20starts-with%28.%2C%27v%27%29%5D%29%5B1%5D%2Ftext%28%29"
 
 - id: polar-ble-tools
   name: polar-ble-tools
@@ -93,6 +105,7 @@
     - label: PyPI
       kind: registry
       url: https://pypi.org/project/polar-ble-tools/
+      badge_url: https://img.shields.io/pypi/v/polar-ble-tools?label=PyPI
 
 - id: coretemp-for-banglejs
   name: CoreTemp for Bangle.js
@@ -107,9 +120,11 @@
     - label: App
       kind: app
       url: https://banglejs.com/apps/?q=coretemp
+      badge_url: https://img.shields.io/badge/App-0969da
     - label: Source
       kind: repository
       url: https://github.com/espruino/BangleApps/tree/master/apps/coretemp
     - label: Documentation
       kind: documentation
       url: https://github.com/espruino/BangleApps/blob/master/apps/coretemp/README.md
+      badge_url: https://img.shields.io/badge/Documentation-57606a

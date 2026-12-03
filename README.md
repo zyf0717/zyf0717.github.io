@@ -22,7 +22,9 @@ then verify the published site. Drafts under `_drafts` remain unpublished.
   include `/jekyll/update/`. Use tags for topics without changing those URLs.
 - Edit `_data/software.yml` for the software portfolio. Keep project IDs stable;
   use typed links (`repository`, `registry`, `app`, or `documentation`) and
-  schema.org relationships such as `author` and `maintainer`.
+  schema.org relationships such as `author` and `maintainer`. A registry link
+  can set `badge_url` to an auto-updating version image. The JuliaHub badges
+  use Shields.io to display the version from JuliaHub's stable release SVG.
 - Edit `_data/photography.yml` for Photography. Entries sort by publication date,
   newest first, flowing left to right through the masonry layout. Keep IDs stable
   for links to individual features. See the fields below.
