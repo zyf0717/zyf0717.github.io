@@ -4,10 +4,10 @@
     --fail: #e32727;
     margin: 0 0 1rem;
     padding: 14px 16px 10px;
-    border: 1px solid #484848;
+    border: 1px solid var(--minima-border-color-01);
     border-radius: 16px;
-    background: #202020;
-    color: #ededed;
+    background: var(--minima-code-background-color);
+    color: var(--minima-text-color);
     font: 14px/1.4 system-ui, sans-serif;
   }
 
@@ -17,7 +17,7 @@
     justify-content: space-between;
     gap: 4px 12px;
     margin: 0 0 4px;
-    color: #ccc;
+    color: var(--minima-heading-color);
     font: inherit;
   }
 
@@ -117,11 +117,14 @@
       annotations,
     };
 
-    window.Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false}).then(() => {
+    const plotReady = Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false}).then(() => {
       const summary = results.map(({name, passed, total}) => `${name} ${passed} of ${total}`);
       chart.setAttribute('aria-label', `Resolved tasks by repository. ${summary.join(', ')}.`);
       chart.removeAttribute('aria-hidden');
       list.hidden = true;
+    });
+    document.addEventListener('site-theme-change', () => {
+      plotReady.then(() => Plotly.relayout(chart, {'font.color': getComputedStyle(figure).color}));
     });
   });
 </script>

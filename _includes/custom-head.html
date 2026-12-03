@@ -17,11 +17,14 @@
       if (!toggle) return;
 
       const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
-      const updateToggle = () => toggle.setAttribute("aria-pressed", String(isDark()));
+      const syncTheme = () => {
+        toggle.setAttribute("aria-pressed", String(isDark()));
+        document.dispatchEvent(new Event("site-theme-change"));
+      };
 
       toggle.addEventListener("click", () => {
         root.dataset.theme = isDark() ? "light" : "dark";
-        updateToggle();
+        syncTheme();
 
         try {
           localStorage.setItem("site-theme", root.dataset.theme);
@@ -30,8 +33,8 @@
         }
       });
 
-      systemTheme.addEventListener("change", updateToggle);
-      updateToggle();
+      systemTheme.addEventListener("change", () => requestAnimationFrame(syncTheme));
+      syncTheme();
       toggle.hidden = false;
     });
   })();

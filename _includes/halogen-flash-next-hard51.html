@@ -9,6 +9,8 @@
 <script defer src="https://cdn.plot.ly/plotly-basic-4.1.1.min.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
+    if (!window.Plotly) return;
+
     const chart = document.getElementById('halogen-hard51-chart');
     const localModel = 'Qwen3.8-Flash-Next (Halogen)';
     const results = [
@@ -66,8 +68,9 @@
       yaxis: {autorange: 'reversed', automargin: true, ticklabelstandoff: 6, fixedrange: true},
     };
 
-    if (window.Plotly) {
-      Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false});
-    }
+    const plotReady = Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false});
+    document.addEventListener('site-theme-change', () => {
+      plotReady.then(() => Plotly.relayout(chart, {'font.color': getComputedStyle(chart).color}));
+    });
   });
 </script>
