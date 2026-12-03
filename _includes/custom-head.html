@@ -1,0 +1,38 @@
+<script>
+  (() => {
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+    try {
+      const savedTheme = localStorage.getItem("site-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.dataset.theme = savedTheme;
+      }
+    } catch {
+      // Storage can be unavailable in privacy-restricted contexts.
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.querySelector(".theme-toggle");
+      if (!toggle) return;
+
+      const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      const updateToggle = () => toggle.setAttribute("aria-pressed", String(isDark()));
+
+      toggle.addEventListener("click", () => {
+        root.dataset.theme = isDark() ? "light" : "dark";
+        updateToggle();
+
+        try {
+          localStorage.setItem("site-theme", root.dataset.theme);
+        } catch {
+          // The new theme is still active on this page.
+        }
+      });
+
+      systemTheme.addEventListener("change", updateToggle);
+      updateToggle();
+      toggle.hidden = false;
+    });
+  })();
+</script>

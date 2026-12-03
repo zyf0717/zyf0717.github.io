@@ -17,7 +17,16 @@
         {%- for path in page_paths -%}
         {%- assign hyperpage = site.pages | where: "path", path | first -%}
         {%- if hyperpage.title and hyperpage.url != "/" %}
+        {%- if path == "about.markdown" %}
+        <span class="nav-with-theme">
+        {%- endif %}
         <a class="nav-item" href="{{ hyperpage.url | relative_url }}">{{ hyperpage.nav_title | default: hyperpage.title | escape }}</a>
+        {%- if path == "about.markdown" %}
+          <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <span class="theme-toggle-icon" aria-hidden="true"></span>
+          </button>
+        </span>
+        {%- endif %}
         {%- endif -%}
         {%- endfor %}
       </div>
