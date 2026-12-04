@@ -39,7 +39,7 @@ Wrote a series of posts laying out my rather general thoughts on Agentic AI, not
 
 Notable software-related work this year includes:
 
-- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://heathealth.info/southeastasia/), alongside its supporting services and integrations.
+- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/), alongside its supporting services and integrations.
 - Engineering an automated pipeline for heat-health content discovery, classification, enrichment, curation and publication.
 - Integrating agentic workflows into multiple new and existing software systems.
 - Publishing and maintaining scientific computing libraries for heat-stress modelling across multiple programming languages and package ecosystems ([lwbgt](https://github.com/zyf0717/lwbgt), [rccwbgt](https://github.com/zyf0717/rccwbgt), [HeatStressR](https://github.com/zyf0717/HeatStressR) and [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl)).
