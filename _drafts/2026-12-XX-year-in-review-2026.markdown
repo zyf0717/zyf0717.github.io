@@ -23,9 +23,11 @@ What I find most interesting about these quotes is the scope of their claims: th
 
 This distinction serves as the backdrop to this review post: what does engineering mean (to me) in an era where agentic AI has largely taken over code generation, permeated traditional software development workflows, and increasingly participates in architectural decision-making?
 
-## My Public 2026 Artefacts
+## My 2026 Artefacts
 
-I wrote a series of posts laying out my rather general thoughts on what Agentic AI entails, not necessarily in the domain of software engineering. The posts are:
+### Writings
+
+Wrote a series of posts laying out my rather general thoughts on Agentic AI, not necessarily in the domain of software engineering:
 
 - [Day-1 vs. Day-2 in the Era of Agentic AI]({% post_url 2026-05-07-day1-vs-day2-agentic-ai %})
 - [Autonomy is Overrated: Human Staffing vs. Agentic AI]({% post_url 2026-05-22-autonomy-is-overrated %})
@@ -33,7 +35,27 @@ I wrote a series of posts laying out my rather general thoughts on what Agentic 
 - [Judgement in the Era of Agentic AI]({% post_url 2026-07-02-judgement-agentic-ai %})
 - [Harnessed, Not Handcuffed: The Design Tension in Agentic AI]({% post_url 2026-07-08-harnessed-not-handcuffed %})
 
-I have also created a [software page]({{ '/software/' | relative_url }}) to document and track my open-source work.
+### Software
+
+Notable software-related work this year includes:
+
+- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://heathealth.info/southeastasia/), alongside its supporting services and integrations.
+- Engineering an automated pipeline for heat-health content discovery, classification, enrichment, curation and publication.
+- Integrating agentic workflows into multiple new and existing software systems.
+- Publishing and maintaining scientific computing libraries for heat-stress modelling across multiple programming languages and package ecosystems ([lwbgt](https://github.com/zyf0717/lwbgt), [rccwbgt](https://github.com/zyf0717/rccwbgt), [HeatStressR](https://github.com/zyf0717/HeatStressR) and [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl)).
+- Implementing direct Bluetooth Low Energy communication with wearable devices, including on-device recording and data retrieval ([polar-ble-tools](https://github.com/zyf0717/polar-ble-tools)).
+- Establishing computational pipelines for benchmarking and evaluating Liljegren WBGT model implementations ([HeatStressBench](https://github.com/zyf0717/HeatStressBench)).
+- Building and maintaining wearable applications and associated sensor integrations ([CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp) and [HeatSuite](https://github.com/HeatSuiteLabs/BangleApps)).
+- Contributing upstream to existing open-source software projects, including [OpenClaw](https://github.com/openclaw/openclaw/pull/190453) and [Bangle.js](https://github.com/espruino/BangleApps/pull/4259).
+- Developing and maintaining an automated bird-sighting notification service with distribution across multiple messaging platforms ([ebird-alerts](https://github.com/zyf0717/ebird-alerts)).
+
+> See the [software page]({{ '/software/' | relative_url }}).
+
+### Research and Infrastructure
+
+## Engineering Beyond Code
+
+## Meta-Engineering
 
 ## The Widening Gap
 
