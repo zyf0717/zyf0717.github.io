@@ -1,81 +1,94 @@
 ---
 layout: post
-title:  "Halogen Qwen3.8-Flash-Next: 44/51 on HARD-51"
+title:  "Halogen Qwen3.8-Flash-Next: 84.31% on HARD-51"
 date:   2026-11-28 21:00:00 +0800
 categories: jekyll update
-tags: [agentic-ai]
-description: "A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 SWE-bench Pro V2 HARD-51 tasks on Strix Halo."
+tags: [agentic-ai, qwen3.8-flash-next, halogen, swe-bench-pro-v2]
+description: "A quantized Qwen3.8-Flash-Next recorded 86 passes in 102 HARD-51 verdicts across two runs on the same Strix Halo machine."
 ---
 
-For the past few months, I have been using a quantized build of Qwen3.8-Flash-Next (Peonist’s Halogen Flash Next) for concurrent OpenClaw deployments. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next) · [Halogen Flash Server](https://github.com/peonist-ai/halogen-flash-server)
+For the past few months, I have been using Peonist’s quantized build of Qwen3.8-Flash-Next for concurrent OpenClaw deployments. Both HARD-51 runs used the same Halogen v2 checkpoint and HT4 draft head. I served them with Halogen Flash Server `0.20.7` for the first run and `0.21.0` for the second. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) · [Pinned Halogen weights](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next/tree/05ec74b75cd68c4d6486d15825f2fc73b2ffe304)
 
-To see how many SWE-bench Pro V2 HARD-51 tasks it could solve under concurrent local inference workloads, I served the quantized model on a single AMD Ryzen AI Max+ 395 with 128 GB of LPDDR5X memory, and ran two to three mini-swe-agent trials at a time. The tasks came from open-source pull requests, and hidden tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+To see how many SWE-bench Pro V2 HARD-51 tasks it could solve with concurrent local inference, I ran mini-swe-agent against the same 51 tasks twice on my Evo x2, equipped with an AMD Ryzen AI Max+ 395 and 128 GB of LPDDR5X memory. The tasks came from open-source pull requests, and the benchmark’s required tests graded the patches. [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
-Verdict: **A quantized build of Qwen3.8-Flash-Next (Halogen) resolved 44 of 51 tasks (86.27%).**
+*Updated 7 December 2026 to include a second run.*
 
-For reference, this score is comparable to Inkling 2 Small (86.27%) and GPT-5.6 Terra (86.30%), which currently share eighth place. Interestingly, GPT-5.6 Sol (82.40%) and Claude Sonnet 5.5 (70.59%) both scored lower. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+## Results
+
+Halogen recorded **86 passes across 102 final task verdicts (84.31%)**. Of the 51 distinct tasks, 40 passed both times, six passed once, and five failed both times.
+
+{% include halogen-hard51-repository-results.html %}
+
+For reference, the combined score was close to those of MiniMax M3.1 Flash (84.31%) and GLM 5.3 (84.30%). Scale uses its own evaluation protocol, and the published scores include different agent harnesses. GPT-5.6 Sol scored lower than GPT-5.6 Terra. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 
 {% include halogen-flash-next-hard51.html %}
 
 ## Runtime Settings
 
-The scripts for the local run are in [agent-evals](https://github.com/zyf0717/agent-evals).
+Both runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals)
 
 | Setting | Value |
 | --- | --- |
 | Hardware | One AMD Ryzen AI Max+ 395 with Radeon 8060S and 128 GB LPDDR5X, running Ubuntu 26.04 |
-| Model and server | Qwen3.8-Flash-Next via the `halogen-qwen3.8-flash-next` quantized build. Halogen API and engine `0.20.7`. |
-| Context and inference | 262,144 tokens per slot, four slots, INT8 KV cache, MTP drafting enabled, prompt cache enabled in mode `2` |
+| Model files | [v2 checkpoint](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next/blob/05ec74b75cd68c4d6486d15825f2fc73b2ffe304/qwen38-flash-next-v2.hgn) · [HT4 MTP draft head](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next/blob/05ec74b75cd68c4d6486d15825f2fc73b2ffe304/qwen38-flash-next-drafter-r2-ht4.hgn) · [N-gram lookup table](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next/blob/05ec74b75cd68c4d6486d15825f2fc73b2ffe304/qwen38-flash-next-ngram.hgn) · [Vision tower](https://huggingface.co/peonist-ai/halogen-qwen3.8-flash-next/blob/05ec74b75cd68c4d6486d15825f2fc73b2ffe304/qwen38-flash-next-vision.hgn) |
+| Halogen API and engine | First run [0.20.7](https://github.com/peonist-ai/halogen-flash-server/releases/tag/v0.20.7) · second run [0.21.0](https://github.com/peonist-ai/halogen-flash-server/releases/tag/v0.21.0) |
+| Context and inference | Four slots with 262,144 tokens per slot, INT8 KV cache, MTP drafting, and prompt cache mode `2` |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
 | Reasoning | `xhigh`, with `preserve_thinking=true` in the recorded model settings |
 | Output budget | 16,384 tokens by default, 65,536-token server cap, no per-request override |
-| Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6`. Rootless Podman for most runs, rootful Docker for two OpenLibrary tasks. |
-| Task resources | 1 vCPU and 4 GiB of memory per task spec. One task was run at 8 GiB. |
-| Scheduling | Trials at concurrency of 2–3 |
-| Benchmark revision | SWE-bench Pro V2 HARD-51, all 51 task IDs from `66f92766bba642462d4bbe5479e83f91f9211862` |
+| Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6`. |
+| Task resources | 1 vCPU and 4 GiB of memory per task spec. Element Web `66d0b31` passed with 8 GiB in both runs. |
+| Scheduling | Two to three concurrent trials |
+| Agent limits | 125 minutes of agent time and 60 minutes per model request. The recorded mini-swe-agent configuration had its step limit disabled. |
+
+<details>
+  <summary>Halogen container image digests</summary>
+  <pre><code># 0.20.7
+ghcr.io/peonist-ai/halogen-flash-server@sha256:773073448dc9ff4a8c6b6c278802e254fd5f1546764e27531aeb3b77cb13482e
+# 0.21.0
+ghcr.io/peonist-ai/halogen-flash-server@sha256:382e8296ff68fcd7deda7847a3bf4b55882d31041bec6bfb2dffe4ea9bb90de6</code></pre>
+</details>
 
 ## Harness Failures and Recovery
 
-Harbor read a Podman Compose warning as part of the package-manager name. The agent toolchain was installed on all six original Ansible images once `PODMAN_COMPOSE_WARNING_LOGS=false` was set. Before the fix, **five counted Ansible passes** came from temporary images with the toolchain already installed.
+- **LiteLLM crashes.** Agents crashed in native code on LiteLLM `1.111.0`. I pinned it to `1.108.18` with `UV_CONSTRAINT` and kept the pin for subsequent trials.
+- **Model request timeouts.** GOST timed out waiting for Halogen responses. I raised its response-header timeout from 15 seconds to 60 minutes and used a host Unix-socket relay during recovery.
+- **Teleport memory pressure.** Go compilation on `2b15263` was running short of memory. Setting `GOFLAGS=-p=1` for the agent and verifier kept the task within 4 GiB. The patch passed on fresh replay with twice the verifier time.
+- **Element Web out of memory.** Task `66d0b31` exhausted its 4 GiB limit both times. I reran the agent and verifier at 8 GiB. Each recovered patch passed all 63 required tests in a fresh container.
 
-Seven agents crashed in native code with LiteLLM `1.111.0`. LiteLLM was pinned to `1.108.18` via `UV_CONSTRAINT` in Compose. Six retries passed and one failed.
-
-The GOST sidecar timed out while reading responses from Halogen Flash Server. For the final recovery trials, requests were relayed from sandbox loopback to the server through a host Unix socket. The relay was also used for OpenLibrary tasks `322d7a4` and `630221a` because Docker's bridge could not reach the server directly. Both passed in rootful Docker after rootless Podman failed to map file owners in their images.
-
-Go compilation was running short of memory on Teleport `2b15263`. `GOFLAGS=-p=1` was set for the agent and verifier, keeping the run within 4 GiB. With more time allotted to the verifier, the patch passed on fresh replay.
-
-Element `66d0b31` ran out of memory at 4 GiB. The agent and verifier were rerun at 8 GiB, and the patch passed all 63 required tests on fresh replay.
-
-## Results
-
-At the original 4 GiB limit, 43 tasks passed and Element `66d0b31` was still unresolved. Its 8 GiB retry supplied the final pass.
-
-{% include halogen-hard51-repository-results.html %}
+[Recovery notes](https://github.com/zyf0717/agent-evals/blob/main/records/hard51-20261127.md)
 
 ## Failure Review
 
-| Task | What the verifier expected | What happened |
+### Failed in both runs
+
+| Task | What failed |
+| --- | --- |
+| OpenLibrary `0dc5b20` | One patch retained a catalog annotation in `Bridgham, Gladys Ruth`. The other failed four required author-record checks in MARCXML and binary MARC, including missing `numeration` and `title` fields for `ROBA 1`. |
+| OpenLibrary `b67138b` | One binary MARC parser dropped the closing bracket in the publisher value `[s.n.]`. The other attached the wrong alternate name to `Yokoi, Kiyoshi`. |
+| Proton Mail WebClients `e65cc5f` | Jest could not find a mailbox message row after the pending API actions were meant to finish. In both runs, the parsed report omitted the result, and raw Jest output confirmed that `message-item` was missing. |
+| qutebrowser `c09e143` | The Qt process object survived its subprocess’s successful exit, and the one-second cleanup assertion timed out in both runs. |
+| Teleport `7744f72` | Both patches failed to compile against the installed `netlink` package. One passed `uint16` values to fields expecting `netlink.HeaderType`. The other used incompatible types and referenced an absent `Payload` field. The supplied fix compiled and passed `TestSendEvent` on fresh replay. |
+
+### Failed in one run
+
+| Task | Failed in | What failed |
 | --- | --- | --- |
-| Ansible `40ade1f` | Parse the AIX mount output with `/dev/hd0` as the device and `/` as the mount point. | The model’s patch reported `/dev/hd0` as the mount point and misread the filesystem type. Two tests failed on fresh replay. Both passed with the benchmark’s supplied fix. |
-| OpenLibrary `0dc5b20` | Return `Bridgham, Gladys Ruth` as the author name in both MARCXML and binary MARC. | Both outputs retained the catalog annotation, producing `Bridgham, Gladys Ruth. [from old catalog`. |
-| OpenLibrary `7cbfb81` | Save a patron’s observations against the correct work and preserve existing values without duplicates. | All four tests found empty results where saved observations were expected. The duplicate check found zero records where it expected two. |
-| OpenLibrary `b67138b` | Preserve the publisher value `[s.n.]` when parsing the binary MARC record. | The parser returned `[s.n.`, dropping the closing bracket. |
-| Proton Mail WebClients `e65cc5f` | Render mailbox message rows once the pending API actions finish. | Jest found no element with `data-testid="message-item"` at the assertion. The parsed report omitted the test result, and raw Jest output confirmed the failure. |
-| qutebrowser `c09e143` | Delete the Qt process object after its subprocess exits successfully. | The subprocess exited with code `0`, but the object was still present when the one-second assertion expired. |
-| Teleport `7744f72` | Compile the audit integration and run `TestSendEvent`. | The model’s patch passed `uint16` values to fields expecting `netlink.HeaderType`. Go rejected both assignments on fresh replay. The benchmark’s supplied fix compiled and passed the test. |
+| Ansible `40ade1f` | November | The AIX mount parser used `/dev/hd0` as the mount point instead of `/` and misread the filesystem type. Both failed tests passed on fresh replay with the supplied fix. |
+| OpenLibrary `7cbfb81` | November | The four tests saw empty results where they expected patron observations saved against a work. The duplicate check found zero records where it expected two. |
+| Ansible `d62496f` | December | Two `human_to_bytes` tests for `.1 Geggabytes` failed because the `ValueError` message differed from the expected format. |
+| Flipt `c172805` | December | Validation rejected the out-of-range rollout value. The reported path included an extra `#Features.` prefix, which failed the error-message assertion. |
+| OpenLibrary `6e889f4` | December | The language lookup raised `LanguageNoMatchError` for `Dorerin Ingerand`, where the test expected `eng`. |
+| Tuta Mail `f373ac3` | December | The verifier reported two passes out of ten required tests. Node stopped after trying to load a `better-sqlite3` native module that was too short. The agent had created an empty native-module placeholder while trying to get the tests running offline. |
 
 ## Limitations
 
-**One verdict per task was counted in this single campaign.** The **44/51** score was recorded after retries for infrastructure failures. A second full run would show how closely the result can be reproduced.
-
-Each agent attempt had a 250-turn limit, matching the standard limit on [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard). On the shared host, each attempt was capped at 125 minutes, with a 60-minute timeout per model request.
-
-The counted trials used original and temporary images, Podman and Docker, and different memory limits. Matched reruns would be needed to measure the effect of each change.
+I counted one final verdict per task per run. Harbor graded the main trials in their task containers. Some recovery patches were replayed in fresh containers, including both Element Web passes. Measuring the effect of the server upgrade, concurrency, or any recovery change would take matched reruns.
 
 ## Conclusion
 
-The results honestly do not surprise.
+The results honestly do not surprise me.
 
-Based on personal experience, the Halogen Qwen3.8-Flash-Next with the OpenClaw harness was very capable at completing bounded or entry- to mid-level SWE tasks. Anecdotally, this setup felt comparable to Codex in the era of GPT-5.5.
+In my experience, Halogen Qwen3.8-Flash-Next with the OpenClaw harness was very capable of completing bounded or entry- to mid-level SWE tasks. This setup felt comparable to Codex in the era of GPT-5.5.
 
-I am increasingly comfortable delegating well-scoped implementation tasks to this local setup, while continuing to rely on flagship-tier models (currently GPT-6.2 Astra or Sol) for complex reasoning. A workflow that has consistently served me well is **flagship planning → local implementation → flagship review**. This division of labour works particularly well when tasks are sufficiently well-defined and minimal friction is expected between stages.
+I am increasingly comfortable delegating well-scoped implementation tasks to this local setup, while continuing to rely on flagship-tier models (currently GPT-6.2 Astra or Sol) for complex reasoning. A workflow that has served me well is **flagship planning → local implementation → flagship review**. This division of labour works particularly well when tasks are sufficiently well-defined and minimal friction is expected between stages.
