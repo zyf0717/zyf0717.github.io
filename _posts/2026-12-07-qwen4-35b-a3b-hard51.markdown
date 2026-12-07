@@ -1,0 +1,64 @@
+---
+layout: post
+title: "Qwen4-35B-A3B on HARD-51 with a 12 GB GPU"
+date: 2026-12-07 11:00:00 +0800
+categories: jekyll update
+tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
+description: "Qwen4-35B-A3B passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high reasoning effort on a Beelink GTi13 with an RTX 4070 Ti."
+---
+
+Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. Once I had a quantized build running with Strata on my GTi13, I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
+
+I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. [Previous Halogen runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+
+## Results
+
+At its default `high` reasoning effort, Qwen4-35B-A3B passed **41 of 51 tasks (80.39%)**.
+
+{% include qwen4-hard51-repository-results.html %}
+
+Halogen averaged 84.31% across two runs on the Evo x2, about four percentage points higher. Qwen4 passed both OpenLibrary MARC parsing tasks and the qutebrowser process-cleanup task, all of which Halogen missed twice. Halogen passed Element Web `772df30` in both runs. Qwen4 failed seven of that task's required tests.
+
+## Runtime Settings
+
+I used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. The run used Qwen's default `high` reasoning setting. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals) · [Qwen thinking settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control)
+
+| Setting | Value |
+| --- | --- |
+| Hardware | Beelink GTi13 running Ubuntu 26.04 LTS with an Intel Core i9-13900HK, a GeForce RTX 4070 Ti (12 GB), and 64 GB of system memory |
+| Model and server | Strata, reporting `qwen4-35b-a3b-ud-iq4_xs` as the served model |
+| Context and scheduling | 262,144-token server context, one inference slot |
+| Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
+| Reasoning | `high`, with `preserve_thinking=true` in the model receipt |
+| Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6` in Docker, with LiteLLM pinned to `1.108.18` |
+| Task resources | 1 vCPU and 4 GiB of memory per task spec |
+| Agent timeout | 125 minutes per trial. All scored agent executions stayed within the 50-minute task budget. |
+
+## Harness Failures and Recovery
+
+- **Nonzero agent exit.** On Teleport `1316e67`, the agent exited with code `143`. Its patch passed all five required tests, so I counted it as a pass.
+
+## Failure Review
+
+| Task | What failed |
+| --- | --- |
+| Ansible `40ade1f` | Three `mount_facts` tests failed, covering `mount` output parsing, mount generation, and handling a missing binary. |
+| Ansible `d72025b` | Three of five NX-OS interface tests failed. |
+| Ansible `de5858f` | Nine Galaxy API tests failed, covering missing or invalid cache contents, world-writable cache handling, and cache clearing. |
+| Element Web `772df30` | Seven required tests failed across the device panel, device tiles and multi-select session management. |
+| Flipt `c188284` | The patch assigned an AWS SDK `AuthorizationData` value to a pointer variable. The affected packages failed to compile, so none of the six required tests ran. |
+| OpenLibrary `322d7a4` | The Solr update omitted the author key when processing a deletion. |
+| OpenLibrary `6e889f4` | The language lookup raised `LanguageNoMatchError` for `Dorerin Ingerand`, which the test expected to resolve to `eng`. |
+| OpenLibrary `7cbfb81` | All four observation persistence tests failed, covering synchronisation, deduplication, and scoping by work and patron. |
+| Proton Mail WebClients `e65cc5f` | Jest could not find `message-item` in the test that checks whether the mailbox waits for pending API actions before displaying messages. |
+| Teleport `7744f72` | The patch passed `uint16` values to fields expecting `netlink.HeaderType`. The package failed to compile before `TestSendEvent` could run. |
+
+## Limitations
+
+Harbor graded all 51 tasks in their agent containers and limited agent network access to the local Strata relay. [Scale's locked evaluation protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
+
+Scale sets a 50-minute agent budget per task. Harbor allowed up to 125 minutes in this run, and the longest agent execution was 43 minutes and 50 seconds. I left mini-swe-agent's step limit disabled. The highest recorded count was 143 model calls in one trial. Scale uses a 250-turn cap for its uncapped-cost leaderboard runs. [HARD-51 leaderboard methodology](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+
+## Conclusion
+
+This is a strong result for a 35B mixture-of-experts model with only 3B active parameters. This is exciting times for local model hosting, and I'm already looking forward to seeing how a Flash-Next-class Qwen4 model performs.
