@@ -7,7 +7,7 @@ tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
 description: "Qwen4-35B-A3B passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high reasoning effort on a Beelink GTi13 with an RTX 4070 Ti."
 ---
 
-Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. Once I had a quantized build running with Strata on my GTi13, I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
+Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. Once I had a quantized build (UD-IQ4_XS) running with Strata on my GTi13, I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
 
 I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. [Previous Halogen runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
@@ -17,7 +17,7 @@ At its default `high` reasoning effort, Qwen4-35B-A3B passed **41 of 51 tasks (8
 
 {% include qwen4-hard51-repository-results.html %}
 
-Halogen averaged 84.31% across two runs on the Evo x2, about four percentage points higher. Qwen4 passed both OpenLibrary MARC parsing tasks and the qutebrowser process-cleanup task, all of which Halogen missed twice. Halogen passed Element Web `772df30` in both runs. Qwen4 failed seven of that task's required tests.
+Halogen averaged 84.31% across two runs on the Evo x2, about four percentage points higher. It might be worth noting that this Qwen4 setup passed both OpenLibrary MARC parsing tasks and the qutebrowser process-cleanup task, both of which Halogen missed twice. Halogen passed Element Web `772df30` in both runs, while Qwen4 failed seven of that task's required tests.
 
 Scale uses its own evaluation protocol, and its published scores include multiple agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 
@@ -67,4 +67,6 @@ Scale sets a 50-minute agent budget per task. Harbor allowed up to 125 minutes i
 
 ## Conclusion
 
-This is a strong result for a 35B mixture-of-experts model with only 3B active parameters. This is exciting times for local model hosting, and I'm already looking forward to seeing how a Flash-Next-class Qwen4 model performs.
+Overall, quite a strong result for a 35B mixture-of-experts model with only 3B active parameters. Given that this much-smaller model can pass tasks that Halogen Qwen3.8-Flash-Next missed multiple times, it strongly suggests that the latter is not strictly dominant despite better overall scores.
+
+This is exciting times for local model hosting, and I'm already looking forward to seeing how a Flash-Next-class Qwen4 model performs.
