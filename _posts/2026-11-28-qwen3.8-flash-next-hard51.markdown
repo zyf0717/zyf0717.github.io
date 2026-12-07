@@ -21,7 +21,7 @@ Halogen recorded **86 passes across 102 final task verdicts (84.31%)**. Of the 5
 
 For reference, the combined score was close to those of MiniMax M3.1 Flash (84.31%) and GLM 5.3 (84.30%). Scale uses its own evaluation protocol, and the published scores include different agent harnesses. GPT-5.6 Sol scored lower than GPT-5.6 Terra. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 
-{% include halogen-flash-next-hard51.html %}
+{% include hard51-leaderboard.html %}
 
 ## Runtime Settings
 

@@ -1,8 +1,8 @@
 <figure>
-  <div id="halogen-hard51-chart" role="img" aria-label="HARD-51 resolve rates. Local Halogen passed 86 of 102 final task verdicts across two runs, or 84.31%. The published scores shown range from 70.59% to 98.00%."></div>
+  <div id="hard51-leaderboard-chart" role="img" aria-label="HARD-51 resolve rates. Local Halogen Flash Next passed 86 of 102 final task verdicts across two runs, or 84.31%.{% if include.show_qwen4 %} Local Qwen4-35B-A3B passed 41 of 51 tasks, or 80.39%.{% endif %} The published scores shown range from 70.59% to 98.00%."></div>
   <figcaption style="margin-top: 0.75rem; font: inherit; font-size: 0.875em; font-style: italic; text-align: center;">
     SWE-bench Pro V2 HARD-51 resolve rates<br>
-    Combined local result and Scale’s published scores through rank 13 as of <time datetime="2026-12-07">7 December 2026</time>.
+    Local results and Scale’s published scores through rank 13 as of <time datetime="2026-12-07">7 December 2026</time>.
   </figcaption>
 </figure>
 
@@ -10,8 +10,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!window.Plotly) return;
 
-    const chart = document.getElementById('halogen-hard51-chart');
-    const localModel = 'Halogen Flash Next (local)';
+    const chart = document.getElementById('hard51-leaderboard-chart');
     const results = [
       ['Claude Opus 5', 98.00, 'Claude Code · xhigh'],
       ['Claude Fable 5.1', 92.20, 'Claude Code · high'],
@@ -23,10 +22,13 @@
       ['GPT-5.6 Terra', 86.30, 'Codex · xhigh'],
       ['Inkling 2 Small', 86.27, 'mini-swe-agent · xhigh'],
       ['MiniMax M3.1 Flash', 84.31, 'mini-swe-agent · xhigh'],
-      [localModel, 100 * 86 / 102, '86 of 102 passing verdicts across two runs · mini-swe-agent · xhigh'],
+      ['Halogen Flash Next (local)', 100 * 86 / 102, '86 of 102 passing verdicts across two runs · mini-swe-agent · xhigh', true],
       ['GLM 5.3', 84.30, 'mini-swe-agent · max'],
       ['GPT-5.6 Sol', 82.40, 'Codex · xhigh'],
       ['Muse Spark Open', 82.35, 'mini-swe-agent · xhigh'],
+      {% if include.show_qwen4 %}
+      ['Qwen4-35B-A3B (local)', 100 * 41 / 51, '41 of 51 tasks passed · mini-swe-agent · high', true],
+      {% endif %}
       ['Claude Sonnet 5.5', 70.59, 'mini-swe-agent · xhigh'],
     ];
 
@@ -36,7 +38,7 @@
       y: results.map(([model]) => model),
       x: results.map(([, score]) => score),
       customdata: results.map(([, , setup]) => setup),
-      marker: {color: results.map(([model]) => model === localModel ? '#0f766e' : '#596579')},
+      marker: {color: results.map(([, , , isLocal]) => isLocal ? '#0f766e' : '#596579')},
       texttemplate: '%{x:.2f}%',
       textposition: 'inside',
       constraintext: 'none',

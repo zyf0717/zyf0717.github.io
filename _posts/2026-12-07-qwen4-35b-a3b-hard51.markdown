@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "Qwen4-35B-A3B on HARD-51 with a 12 GB GPU"
-date: 2026-12-07 11:00:00 +0800
+title: "Qwen4-35B-A3B (UD-IQ4_XS, Strata): 80.39% on HARD-51"
+date: 2026-12-07 10:45:00 +0800
 categories: jekyll update
 tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
 description: "Qwen4-35B-A3B passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high reasoning effort on a Beelink GTi13 with an RTX 4070 Ti."
@@ -18,6 +18,10 @@ At its default `high` reasoning effort, Qwen4-35B-A3B passed **41 of 51 tasks (8
 {% include qwen4-hard51-repository-results.html %}
 
 Halogen averaged 84.31% across two runs on the Evo x2, about four percentage points higher. Qwen4 passed both OpenLibrary MARC parsing tasks and the qutebrowser process-cleanup task, all of which Halogen missed twice. Halogen passed Element Web `772df30` in both runs. Qwen4 failed seven of that task's required tests.
+
+Scale uses its own evaluation protocol, and its published scores include multiple agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+
+{% include hard51-leaderboard.html show_qwen4=true %}
 
 ## Runtime Settings
 
@@ -54,6 +58,8 @@ I used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f92
 | Teleport `7744f72` | The patch passed `uint16` values to fields expecting `netlink.HeaderType`. The package failed to compile before `TestSendEvent` could run. |
 
 ## Limitations
+
+So far I have only scored one attempt per task (51 trials), with three attempts per task (153 trials) planned for the full evaluation. [Evaluation plan](https://github.com/zyf0717/agent-evals/blob/main/records/effort-ab-20261206.md)
 
 Harbor graded all 51 tasks in their agent containers and limited agent network access to the local Strata relay. [Scale's locked evaluation protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
 
