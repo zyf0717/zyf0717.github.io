@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Qwen4-35B-A3B (UD-IQ4_XS, Strata): 80.39% on HARD-51"
+title: "Qwen4-35B-A3B (UD-IQ4_XS): 80.39% on HARD-51"
 date: 2026-12-07 10:45:00 +0800
 categories: jekyll update
 tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
