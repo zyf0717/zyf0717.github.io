@@ -107,8 +107,10 @@
     const results = Array.from(table.tBodies[0].rows, row => {
       const [repository, score] = row.cells;
       const name = repository.textContent;
-      const ids = row.dataset.tasks.split(' ');
       const failed = new Set(row.dataset.failed?.split(' '));
+      const ids = row.dataset.tasks.split(' ').sort((first, second) =>
+        Number(failed.has(first)) - Number(failed.has(second))
+      );
       return {name, label: repository.dataset.shortLabel || name, ids, failed, score: score.textContent};
     });
     const tasks = results.flatMap(({name, ids, failed}, y) =>

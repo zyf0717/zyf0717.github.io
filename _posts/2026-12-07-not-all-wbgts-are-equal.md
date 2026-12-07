@@ -8,16 +8,14 @@ description: "A global comparison of six Liljegren WBGT implementations reveals 
 ---
 
 **Yifei Zheng\*, Bing Yang Tan\*, and Jason K. W. Lee**  
-<sub>&#42; These authors contributed equally to this work.</sub><br />  
+<sub>&#42;These authors contributed equally to this work.</sub><br />  
 Heat Resilience and Performance Centre (HRPC)  
 Human Potential Translational Research Programme (HPTRP)  
 Yong Loo Lin School of Medicine  
 National University of Singapore (NUS)
 {: style="text-align: center;"}
 
-This manuscript was submitted for publication on 10 November 2026 and posted on EarthArXiv on 7 December 2026. It has not been peer reviewed.
-
-[View the preprint on EarthArXiv](https://eartharxiv.org/repository/view/16547/) · DOI [10.31223/X50V5X](https://doi.org/10.31223/X50V5X)
+This manuscript was submitted for publication on 10 November 2026, and pre-print posted on EarthArXiv on 7 December 2026: DOI [10.31223/X50V5X](https://doi.org/10.31223/X50V5X)
 
 ## Abstract
 
