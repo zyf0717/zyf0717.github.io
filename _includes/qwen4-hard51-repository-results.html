@@ -42,50 +42,49 @@
 
 <figure id="qwen4-hard51-repositories">
   <figcaption>
-    <span>HARD-51 outcomes by repository</span>
+    <span>HARD-51 outcomes by repository at xhigh</span>
     <span>
       <span class="outcome" style="--outcome-color: var(--pass)">Pass</span>
       <span class="outcome" style="--outcome-color: var(--fail)">Fail</span>
     </span>
   </figcaption>
   <div role="img" aria-hidden="true"></div>
-  <!-- Final verdicts at high reasoning effort, including the seven infrastructure retries. -->
-  <table aria-label="Passing verdicts by repository">
+  <table aria-label="Passing verdicts by repository at xhigh">
     <thead>
-      <tr><th scope="col">Repository</th><th scope="col">Passed / tasks</th></tr>
+      <tr><th scope="col">Repository</th><th scope="col">Passing verdicts</th></tr>
     </thead>
     <tbody>
-      <tr data-passed="b748ede c1f2df4 d33bedc d62496f e9e6001" data-failed="40ade1f d72025b de5858f">
-        <th scope="row">Ansible</th><td>5/8</td>
+      <tr data-tasks="b748ede c1f2df4 d33bedc d62496f e9e6001 40ade1f d72025b de5858f" data-failed="40ade1f de5858f">
+        <th scope="row">Ansible</th><td>6/8</td>
       </tr>
-      <tr data-passed="5dfde12 66d0b31 ecfd173" data-failed="772df30">
+      <tr data-tasks="5dfde12 66d0b31 ecfd173 772df30" data-failed="66d0b31">
         <th scope="row">Element Web</th><td>3/4</td>
       </tr>
-      <tr data-passed="2ca5dfb 3d5a345 524f277 c172805 cd18e54 e2bd19d" data-failed="c188284">
+      <tr data-tasks="2ca5dfb 3d5a345 524f277 c172805 cd18e54 e2bd19d c188284" data-failed="c188284">
         <th scope="row">Flipt</th><td>6/7</td>
       </tr>
-      <tr data-passed="69e0a26 874b17b bf2bcb1">
+      <tr data-tasks="69e0a26 874b17b bf2bcb1">
         <th scope="row">Navidrome</th><td>3/3</td>
       </tr>
-      <tr data-passed="8168c6c">
+      <tr data-tasks="8168c6c">
         <th scope="row">NodeBB</th><td>1/1</td>
       </tr>
-      <tr data-passed="0dc5b20 53d376b 630221a a48fd6b b67138b" data-failed="322d7a4 6e889f4 7cbfb81">
-        <th scope="row">OpenLibrary</th><td>5/8</td>
+      <tr data-tasks="0dc5b20 53d376b 630221a a48fd6b b67138b 322d7a4 6e889f4 7cbfb81" data-failed="322d7a4 b67138b">
+        <th scope="row">OpenLibrary</th><td>6/8</td>
       </tr>
-      <tr data-passed="08bb099 5f0745d 715dbd4 c5a2089" data-failed="e65cc5f">
+      <tr data-tasks="08bb099 5f0745d 715dbd4 c5a2089 e65cc5f" data-failed="e65cc5f">
         <th scope="row" data-short-label="Proton Mail">Proton Mail WebClients</th><td>4/5</td>
       </tr>
-      <tr data-passed="3e21c82 c09e143 deeb15d e70f5b0">
-        <th scope="row">qutebrowser</th><td>4/4</td>
+      <tr data-tasks="3e21c82 c09e143 deeb15d e70f5b0" data-failed="c09e143">
+        <th scope="row">qutebrowser</th><td>3/4</td>
       </tr>
-      <tr data-passed="1316e67 2b15263 65438e6 eda668c f432a71" data-failed="7744f72">
+      <tr data-tasks="1316e67 2b15263 65438e6 eda668c f432a71 7744f72" data-failed="7744f72">
         <th scope="row">Teleport</th><td>5/6</td>
       </tr>
-      <tr data-passed="f373ac3">
+      <tr data-tasks="f373ac3">
         <th scope="row">Tuta Mail</th><td>1/1</td>
       </tr>
-      <tr data-passed="5af1a22 ca3f6b1 e1fab80 ef2be3d">
+      <tr data-tasks="5af1a22 ca3f6b1 e1fab80 ef2be3d">
         <th scope="row">Vuls</th><td>4/4</td>
       </tr>
     </tbody>
@@ -108,29 +107,28 @@
     const results = Array.from(table.tBodies[0].rows, row => {
       const [repository, score] = row.cells;
       const name = repository.textContent;
-      const {passed, failed} = row.dataset;
-      const tasks = [
-        ...passed.split(' ').map(id => ({id, outcome: 'Pass'})),
-        ...(failed?.split(' ') ?? []).map(id => ({id, outcome: 'Fail'})),
-      ];
-      return {name, label: repository.dataset.shortLabel || name, tasks, score: score.textContent};
+      const ids = row.dataset.tasks.split(' ');
+      const failed = new Set(row.dataset.failed?.split(' '));
+      return {name, label: repository.dataset.shortLabel || name, ids, failed, score: score.textContent};
     });
-    const tasks = results.flatMap(({name, tasks}, row) => tasks.map((task, index) => ({...task, row, index, name})));
+    const tasks = results.flatMap(({name, ids, failed}, y) =>
+      ids.map((id, index) => ({id, index, name, y, outcome: failed.has(id) ? 'Fail' : 'Pass'}))
+    );
 
     const trace = {
       type: 'bar',
       orientation: 'h',
-      y: tasks.map(task => task.row),
+      y: tasks.map(task => task.y),
       x: tasks.map(() => 0.94),
       base: tasks.map(task => task.index + 0.03),
       width: 0.54,
-      marker: {color: tasks.map(task => colors[task.outcome]), cornerradius: 4},
+      marker: {color: tasks.map(task => colors[task.outcome]), cornerradius: 3},
       customdata: tasks.map(task => [task.name, task.id, task.outcome]),
-      hovertemplate: '<b>%{customdata[0]} %{customdata[1]}</b><br>%{customdata[2]}<extra></extra>',
+      hovertemplate: '<b>%{customdata[0]} %{customdata[1]}</b><br>xhigh · %{customdata[2]}<extra></extra>',
     };
 
     const leftMargin = 114;
-    const rightMargin = 38;
+    const rightMargin = 48;
     const annotations = results.flatMap(({label, score}, y) => {
       const position = {xref: 'paper', yref: 'y', y, showarrow: false, borderpad: 0};
       return [
@@ -145,14 +143,14 @@
       paper_bgcolor: 'transparent',
       plot_bgcolor: 'transparent',
       font: {family: style.fontFamily, size: 13, color: style.color},
-      xaxis: {range: [0, Math.max(...results.map(result => result.tasks.length))], visible: false, fixedrange: true},
+      xaxis: {range: [0, Math.max(...results.map(result => result.ids.length))], visible: false, fixedrange: true},
       yaxis: {range: [results.length - 0.5, -0.5], visible: false, fixedrange: true},
       annotations,
     };
 
     const plotReady = Plotly.newPlot(chart, [trace], layout, {responsive: true, displayModeBar: false}).then(() => {
       const summary = results.map(({name, score}) => `${name} ${score.replace('/', ' of ')}`);
-      chart.setAttribute('aria-label', `Passing verdicts by repository. ${summary.join('. ')}.`);
+      chart.setAttribute('aria-label', `Passing verdicts by repository at xhigh. ${summary.join('. ')}.`);
       chart.removeAttribute('aria-hidden');
       table.hidden = true;
     });

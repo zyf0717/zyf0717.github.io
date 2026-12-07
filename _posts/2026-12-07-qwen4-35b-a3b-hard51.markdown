@@ -1,31 +1,39 @@
 ---
 layout: post
-title: "Qwen4-35B-A3B (UD-IQ4_XS): 80.39% on HARD-51"
+title: "Qwen4-35B-A3B (UD-IQ4_XS): 82.35% on HARD-51"
 date: 2026-12-07 10:45:00 +0800
 categories: jekyll update
 tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
-description: "Qwen4-35B-A3B passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high reasoning effort on a Beelink GTi13 with an RTX 4070 Ti."
+description: "Qwen4-35B-A3B passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high and 42 of 51 at xhigh on a Beelink GTi13 with an RTX 4070 Ti."
 ---
 
 Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. Once I had a quantized build (UD-IQ4_XS) running with Strata on my GTi13, I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
 
-I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. [Previous Halogen runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen Flash Next runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. [Previous Halogen Flash Next runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
 ## Results
 
-At its default `high` reasoning effort, Qwen4-35B-A3B passed **41 of 51 tasks (80.39%)**.
+| Metric | `high` (default) | `xhigh` |
+| --- | ---: | ---: |
+| Tasks passed | **41/51 (80.39%)** | **42/51 (82.35%)** |
+| Mean agent execution time | 9m 30s | 18m 58s |
+| Mean model calls per task | 53.6 | 84.5 |
+| Mean output tokens per task | 29.0k | 64.7k |
+
+The means use all 51 graded attempts at each setting. Agent execution time excludes container setup and verification.
 
 {% include qwen4-hard51-repository-results.html %}
 
-Halogen averaged 84.31% across two runs on the Evo x2, about four percentage points higher. It might be worth noting that this Qwen4 setup passed both OpenLibrary MARC parsing tasks and the qutebrowser process-cleanup task, both of which Halogen missed twice. Halogen passed Element Web `772df30` in both runs, while Qwen4 failed seven of that task's required tests.
+Seven verdicts were flipped between `high` and `xhigh`.
 
-Scale uses its own evaluation protocol, and its published scores include multiple agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
-
-{% include hard51-leaderboard.html show_qwen4=true %}
+| Verdict change | Tasks |
+| --- | --- |
+| Fail → pass (4) | Ansible `d72025b`, Element Web `772df30`, OpenLibrary `6e889f4` and `7cbfb81` |
+| Pass → fail (3) | Element Web `66d0b31`, OpenLibrary `b67138b`, qutebrowser `c09e143` |
 
 ## Runtime Settings
 
-I used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. The run used Qwen's default `high` reasoning setting. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals) · [Qwen thinking settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control)
+Both runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals) · [Qwen4-35B-A3B thinking settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control)
 
 | Setting | Value |
 | --- | --- |
@@ -33,40 +41,54 @@ I used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f92
 | Model and server | Strata, reporting `qwen4-35b-a3b-ud-iq4_xs` as the served model |
 | Context and scheduling | 262,144-token server context, one inference slot |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
-| Reasoning | `high`, with `preserve_thinking=true` in the model receipt |
+| Reasoning | Default `high` and explicit `xhigh`, with `preserve_thinking=true` in both model receipts |
 | Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6` in Docker, with LiteLLM pinned to `1.108.18` |
-| Task resources | 1 vCPU and 4 GiB of memory per task spec |
-| Agent timeout | 125 minutes per trial. All scored agent executions stayed within the 50-minute task budget. |
+| Task resources | 1 vCPU and 4 GiB of memory per task spec. Element Web `66d0b31` used an 8 GiB override at `xhigh`. |
+| Agent timeout | 125 minutes per trial |
 
 ## Harness Failures and Recovery
 
-- **Nonzero agent exit.** On Teleport `1316e67`, the agent exited with code `143`. Its patch passed all five required tests, so I counted it as a pass.
+- **Unscored attempts at `high`.** I reran seven tasks with infrastructure errors to obtain final grades.
+- **Nonzero agent exit at `high`.** On Teleport `1316e67`, the agent exited with code `143`. Its patch passed all five required tests, so I counted it as a pass.
 
 ## Failure Review
 
-| Task | What failed |
-| --- | --- |
-| Ansible `40ade1f` | Three `mount_facts` tests failed, covering `mount` output parsing, mount generation, and handling a missing binary. |
-| Ansible `d72025b` | Three of five NX-OS interface tests failed. |
-| Ansible `de5858f` | Nine Galaxy API tests failed, covering missing or invalid cache contents, world-writable cache handling, and cache clearing. |
-| Element Web `772df30` | Seven required tests failed across the device panel, device tiles and multi-select session management. |
-| Flipt `c188284` | The patch assigned an AWS SDK `AuthorizationData` value to a pointer variable. The affected packages failed to compile, so none of the six required tests ran. |
-| OpenLibrary `322d7a4` | The Solr update omitted the author key when processing a deletion. |
-| OpenLibrary `6e889f4` | The language lookup raised `LanguageNoMatchError` for `Dorerin Ingerand`, which the test expected to resolve to `eng`. |
-| OpenLibrary `7cbfb81` | All four observation persistence tests failed, covering synchronisation, deduplication, and scoping by work and patron. |
-| Proton Mail WebClients `e65cc5f` | Jest could not find `message-item` in the test that checks whether the mailbox waits for pending API actions before displaying messages. |
-| Teleport `7744f72` | The patch passed `uint16` values to fields expecting `netlink.HeaderType`. The package failed to compile before `TestSendEvent` could run. |
+| Task | Failed at | What failed |
+| --- | --- | --- |
+| Ansible `40ade1f` | `high`, `xhigh` | `mount_facts` tests for `mount` output parsing and mount generation failed at both settings. The missing-binary test also failed at `high`. |
+| Ansible `d72025b` | `high` | Three of five NX-OS interface tests failed. |
+| Ansible `de5858f` | `high`, `xhigh` | Nine Galaxy API tests failed, covering missing or invalid cache contents, world-writable cache handling, and cache clearing. |
+| Element Web `66d0b31` | `xhigh` | Voice broadcast playback reported `1` where the test expected `"playing"`. It passed 62 of 63 required tests. |
+| Element Web `772df30` | `high` | Seven required tests failed across the device panel, device tiles and multi-select session management. |
+| Flipt `c188284` | `high`, `xhigh` | None of the six required tests ran. At `high`, an AWS SDK `AuthorizationData` value was assigned to a pointer variable, causing a compile error. At `xhigh`, Go could not resolve the requested AWS SDK ECR module version. |
+| OpenLibrary `322d7a4` | `high`, `xhigh` | The Solr update omitted the author key when processing a deletion. |
+| OpenLibrary `6e889f4` | `high` | The language lookup raised `LanguageNoMatchError` for `Dorerin Ingerand`, which the test expected to resolve to `eng`. |
+| OpenLibrary `7cbfb81` | `high` | All four observation persistence tests failed, covering synchronisation, deduplication, and scoping by work and patron. |
+| OpenLibrary `b67138b` | `xhigh` | Three binary MARC parsing tests produced incorrect `other_titles` values for records with alternate scripts. |
+| Proton Mail WebClients `e65cc5f` | `high`, `xhigh` | Jest could not find `message-item` in the test that checks whether the mailbox waits for pending API actions before displaying messages. |
+| qutebrowser `c09e143` | `xhigh` | The Qt process object survived after the subprocess exited, and the cleanup test timed out after one second. |
+| Teleport `7744f72` | `high`, `xhigh` | The patch passed `uint16` values to fields expecting `netlink.HeaderType`. The package failed to compile before `TestSendEvent` could run. |
 
 ## Limitations
 
-So far I have only scored one attempt per task (51 trials), with three attempts per task (153 trials) planned for the full evaluation. [Evaluation plan](https://github.com/zyf0717/agent-evals/blob/main/records/effort-ab-20261206.md)
+I scored one attempt per task at each effort level (51 trials per setting). The full evaluation plan calls for three attempts per task. [Evaluation plan](https://github.com/zyf0717/agent-evals/blob/main/records/effort-ab-20261206.md)
 
-Harbor graded all 51 tasks in their agent containers and limited agent network access to the local Strata relay. [Scale's locked evaluation protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
+Harbor graded all 51 tasks at each effort level in their agent containers and limited agent network access to the local Strata relay. [Scale's locked evaluation protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
 
-Scale sets a 50-minute agent budget per task. Harbor allowed up to 125 minutes in this run, and the longest agent execution was 43 minutes and 50 seconds. I left mini-swe-agent's step limit disabled. The highest recorded count was 143 model calls in one trial. Scale uses a 250-turn cap for its uncapped-cost leaderboard runs. [HARD-51 leaderboard methodology](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+Scale sets a 50-minute agent budget per task whereas I allowed up to 125 minutes per trial. The longest agent execution at `high` was 43m 50s. At `xhigh`, Element Web `66d0b31` was the only task to exceed 50 minutes of agent execution, at 68m 07s (70m 24s end to end) and failed anyway.
+
+Scale uses a 250-turn cap for its uncapped-cost leaderboard runs, whereas I disabled this cap. Turns out the maximum mini-swe-agent's step count was 143 and 166 model calls at `high` and `xhigh` respectively. [HARD-51 leaderboard methodology](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+
+## Leaderboard Context
+
+Scale uses its own evaluation protocol, and its published scores include multiple agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+
+{% include hard51-leaderboard.html show_qwen4=true %}
 
 ## Conclusion
 
-Overall, quite a strong result for a 35B mixture-of-experts model with only 3B active parameters. Given that this much-smaller model can pass tasks that Halogen Qwen3.8-Flash-Next missed multiple times, it strongly suggests that the latter is not strictly dominant despite better overall scores.
+On HARD-51, `xhigh` nearly doubled Qwen4-35B-A3B’s mean agent execution time per task for a net gain of one pass, so I would likely stick with `high` for everyday use.
 
-This is exciting times for local model hosting, and I'm already looking forward to seeing how a Flash-Next-class Qwen4 model performs.
+Halogen Flash Next averaged 43 passes out of 51 across two runs, slightly ahead of Qwen4-35B-A3B. Each model solved tasks the other missed, so the former is not strictly better than the latter at either `high` or `xhigh`. [Halogen Flash Next run results]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
+
+Q4 2026 has been rather exciting for local model hosting, and I am already looking forward to seeing how a Flash-Next-class model in the Qwen4 family performs.
