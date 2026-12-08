@@ -15,7 +15,7 @@ Yong Loo Lin School of Medicine
 National University of Singapore (NUS)
 {: style="text-align: center;"}
 
-This manuscript was submitted for publication on 10 November 2026, and pre-print posted on EarthArXiv on 7 December 2026: DOI [10.31223/X50V5X](https://doi.org/10.31223/X50V5X)
+This manuscript was submitted for publication on 10 November 2026, and pre-print posted on EarthArXiv at [10.31223/X50V5X](https://doi.org/10.31223/X50V5X).
 
 ## Abstract
 
