@@ -313,17 +313,22 @@ $theme-colors: (
   .site-nav {
     position: static;
     float: none;
+    margin-inline: -($spacing-unit * 0.6);
     border: 0;
     background-color: transparent;
     line-height: var(--mobile-nav-height);
   }
 
   .site-nav .nav-links {
+    $min-link-gap: 0.75rem;
+
     display: flex;
     flex: 1;
-    justify-content: space-between;
-    gap: 0.25rem;
+    justify-content: space-evenly;
+    gap: $min-link-gap;
+    padding-inline: $min-link-gap;
     overflow-x: auto;
+    scrollbar-width: none;
     font-size: clamp(0.875rem, 4vw, 1rem);
   }
 
