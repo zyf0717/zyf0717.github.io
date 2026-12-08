@@ -50,6 +50,27 @@ $theme-colors: (
   }
 }
 
+@media screen {
+  :root {
+    scroll-padding-top: var(--header-scroll-height, 0px);
+  }
+
+  .site-header[data-scroll-header] {
+    position: sticky;
+    inset-block-start: var(--header-scroll-top);
+    z-index: 1;
+    transform: translateY(var(--header-scroll-offset, 0px));
+
+    &:has(:focus-visible) {
+      transform: none;
+    }
+
+    &:has(.site-title:focus-visible, .theme-toggle:focus-visible) {
+      inset-block-start: 0;
+    }
+  }
+}
+
 .site-nav .nav-items {
   display: flex;
   align-items: center;
@@ -275,27 +296,6 @@ $theme-colors: (
   :root {
     --mobile-title-height: 2.75rem;
     --mobile-nav-height: 2.5rem;
-    scroll-padding-top: calc(var(--mobile-nav-height) + 1px);
-  }
-
-  .site-header[data-mobile-nav] {
-    position: sticky;
-    // Move the title row and Minima's 5px top border above the viewport.
-    inset-block-start: calc(-5px - var(--mobile-title-height));
-    z-index: 1;
-    transition: transform 180ms ease;
-
-    &:has(.site-title:focus-visible, .theme-toggle:focus-visible) {
-      inset-block-start: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-  }
-
-  .site-header[data-mobile-nav="hidden"]:not(:has(:focus-visible)) {
-    transform: translateY(calc(-1 * (var(--mobile-nav-height) + 1px)));
   }
 
   .site-header > .wrapper {
