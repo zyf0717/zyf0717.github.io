@@ -272,7 +272,40 @@ $theme-colors: (
 }
 
 @media screen and (max-width: $on-medium) {
+  :root {
+    --mobile-title-height: 2.75rem;
+    --mobile-nav-height: 2.5rem;
+    scroll-padding-top: calc(var(--mobile-nav-height) + 1px);
+  }
+
+  .site-header[data-mobile-nav] {
+    position: sticky;
+    // Move the title row and Minima's 5px top border above the viewport.
+    inset-block-start: calc(-5px - var(--mobile-title-height));
+    z-index: 1;
+    transition: transform 180ms ease;
+
+    &:has(.site-title:focus-visible, .theme-toggle:focus-visible) {
+      inset-block-start: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .site-header[data-mobile-nav="hidden"]:not(:has(:focus-visible)) {
+    transform: translateY(calc(-1 * (var(--mobile-nav-height) + 1px)));
+  }
+
+  .site-header > .wrapper {
+    position: relative;
+    line-height: var(--mobile-title-height);
+  }
+
   .site-title {
+    display: block;
+    width: fit-content;
     float: none;
     padding-right: 0;
   }
@@ -282,6 +315,7 @@ $theme-colors: (
     float: none;
     border: 0;
     background-color: transparent;
+    line-height: var(--mobile-nav-height);
   }
 
   .site-nav label[for="nav-trigger"] {
@@ -318,7 +352,10 @@ $theme-colors: (
   }
 
   .site-nav .theme-toggle {
-    flex: none;
-    height: 44px;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: $spacing-unit * 0.6;
+    width: var(--mobile-title-height);
+    height: var(--mobile-title-height);
   }
 }
