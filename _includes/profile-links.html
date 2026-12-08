@@ -1,6 +1,13 @@
-{% for profile_url in site.social.links %}
-  {% assign profile_parts = profile_url | split: '/' %}
-  {% assign hostname = profile_parts[2] | remove_first: 'www.' %}
-  {% assign label = site.social.labels[hostname] | default: hostname %}
-  <li><a href="{{ profile_url | escape }}">{{ label | escape }}</a></li>
-{% endfor %}
+{%- for profile_url in site.social.links -%}
+  {%- assign profile_parts = profile_url | split: '/' -%}
+  {%- assign hostname = profile_parts[2] | remove_first: 'www.' -%}
+  {%- assign label = site.social.labels[hostname] | default: hostname -%}
+  {%- capture profile_link -%}
+    <a href="{{ profile_url | escape }}">{{ label | escape }}</a>
+  {%- endcapture -%}
+  {%- if include.inline -%}
+    {{ profile_link }}{% unless forloop.last %} • {% endunless %}
+  {%- else -%}
+    <li>{{ profile_link }}</li>
+  {%- endif -%}
+{%- endfor -%}
