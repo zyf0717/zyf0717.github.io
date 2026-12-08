@@ -23,24 +23,6 @@ For reference, the combined score was close to those of MiniMax M3.1 Flash (84.3
 
 {% include hard51-leaderboard.html %}
 
-## Aggregate Inference Performance
-
-| Metric | November (`0.20.7`) | December (`0.21.0`) |
-| --- | ---: | ---: |
-| Recorded model requests | 4,016 | 4,085 |
-| Output tokens | 3,220,959 | 3,153,778 |
-| Prefill rate per request (tokens/s) | 1,153 | 1,111 |
-| Decode rate per request (tokens/s) | 45.1 | 37.0 |
-| Estimated combined decode rate (tokens/s) | 65.8 | 76.5 |
-| Prompt tokens reused from cache | 98.93% | 98.91% |
-| MTP-head draft acceptance | 80.04% | 81.73% |
-
-I pooled the server timings recorded by mini-swe-agent for the 51 final graded attempts in each run, including the recovery attempts that produced the graded patches. For each phase, I divided total tokens by the sum of the per-request durations. Prefill counts newly evaluated prompt tokens. Decode counts generated tokens, including reasoning.
-
-The pooled prefill rate is lower than on long prompts because the timed requests mix short cache extensions with prefills of up to 16,716 fresh tokens. Small prefills spread fixed overhead over fewer tokens. The server recorded 113–1,994 tokens/s in November and 69–1,851 tokens/s in December for requests that evaluated fresh tokens. November also had 17 fully cached requests at 0 tokens/s.
-
-Requests on different slots can overlap, so one second of wall-clock time can contribute to multiple request timers. I estimated combined decode by reconstructing each benchmark request’s decode interval from Halogen’s completion timestamp and recorded decode duration. I then divided benchmark output tokens by the wall-clock time when at least one of those requests was decoding. Draft acceptance is total accepted MTP-head tokens divided by total tokens proposed by that head. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
-
 ## Runtime Settings
 
 Both runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals)
