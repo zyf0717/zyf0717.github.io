@@ -3,10 +3,10 @@
     <a class="site-title" rel="author" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
     <nav class="site-nav">
       <div class="nav-links">
-        <a class="nav-item" href="{{ '/' | relative_url }}">Home</a>
+        <a class="nav-item" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
         {%- for path in site.minima.nav_pages -%}
           {%- assign item = site.pages | where: "path", path | first -%}
-          <a class="nav-item" href="{{ item.url | relative_url }}">{{ item.nav_title | default: item.title | escape }}</a>
+          <a class="nav-item" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.nav_title | default: item.title | escape }}</a>
         {%- endfor -%}
       </div>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden></button>

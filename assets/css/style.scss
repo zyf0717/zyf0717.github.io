@@ -55,6 +55,11 @@ $theme-colors: (
     scroll-padding-top: var(--header-scroll-height, 0px);
   }
 
+  .site-header {
+    border-bottom: 0;
+    box-shadow: inset 0 -1px $border-color-01;
+  }
+
   .site-header[data-scroll-header] {
     position: sticky;
     inset-block-start: var(--header-scroll-top);
@@ -69,12 +74,29 @@ $theme-colors: (
       inset-block-start: 0;
     }
   }
+
+  .site-nav {
+    min-height: $spacing-unit * 1.865 + 1px;
+
+    .nav-links {
+      display: flex;
+      align-self: stretch;
+    }
+
+    .nav-item[aria-current="page"] {
+      box-shadow: inset 0 -2px $brand-color-dimmed;
+    }
+  }
 }
 
 .site-nav {
   display: flex;
   align-items: center;
   gap: 8px;
+
+  .nav-item:hover {
+    text-decoration: none;
+  }
 }
 
 .theme-toggle {
@@ -313,6 +335,7 @@ $theme-colors: (
   .site-nav {
     position: static;
     float: none;
+    min-height: 0;
     margin-inline: -($spacing-unit * 0.6);
     border: 0;
     background-color: transparent;
@@ -322,7 +345,6 @@ $theme-colors: (
   .site-nav .nav-links {
     $min-link-gap: 0.75rem;
 
-    display: flex;
     flex: 1;
     justify-content: space-evenly;
     gap: $min-link-gap;
@@ -335,7 +357,7 @@ $theme-colors: (
   .site-nav .nav-links .nav-item {
     flex: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0 1px;
     line-height: inherit;
     white-space: nowrap;
 
