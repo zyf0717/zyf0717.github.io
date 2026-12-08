@@ -42,7 +42,7 @@ Seven verdicts were flipped between `high` and `xhigh`.
 | Prompt tokens reused from cache | 98.57% | 98.97% |
 | Suffix-lookup draft acceptance | 48.29% | 44.63% |
 
-I pooled the Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting. Prefill counts newly evaluated prompt tokens, while decode counts generated tokens including reasoning. Each rate divides total tokens by summed server time for that phase. The Strata engine log identifies the draft counts as suffix-lookup drafts. Acceptance divides total accepted draft tokens by total proposed draft tokens. [Aggregation script](https://github.com/zyf0717/zyf0717.github.io/blob/main/_scripts/aggregate_hard51.py)
+I pooled the Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting. Prefill counts newly evaluated prompt tokens, while decode counts generated tokens including reasoning. Each rate divides total tokens by summed server time for that phase. The Strata engine log identifies the draft counts as suffix-lookup drafts. Acceptance divides total accepted draft tokens by total proposed draft tokens. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
 
 ## Runtime Settings
 
