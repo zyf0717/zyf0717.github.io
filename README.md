@@ -14,12 +14,10 @@ then verify the published site. Drafts under `_drafts` remain unpublished.
 
 ## Content and configuration
 
-- Create posts in `_posts/YYYY-MM-DD-slug.markdown`, with `layout: post`, a
-  title, a date with its UTC offset, a description, and one primary tag. Site
-  time is Asia/Singapore (`+0800`). Copy `_drafts/template.markdown` to start a
-  draft, and add its date when publishing.
-- Keep existing categories and permalink settings unchanged: published post URLs
-  include `/jekyll/update/`. Use tags for topics without changing those URLs.
+- Start a draft from `_drafts/template.markdown`. To publish, move it to
+  `_posts/YYYY-MM-DD-slug.markdown` and set the date with its UTC offset
+  (Singapore uses `+0800`). The post layout and `jekyll/update` categories
+  are set once in `_config.yml`. Use tags for topics.
 - Edit `_data/software.yml` for the software portfolio. Keep project IDs stable;
   use typed links (`repository`, `registry`, `app`, or `documentation`) and
   schema.org relationships such as `author` and `maintainer`. A registry link
@@ -30,9 +28,19 @@ then verify the published site. Drafts under `_drafts` remain unpublished.
   for links to individual features. See the fields below.
 - Manage profile URLs only in `social.links` in `_config.yml`. Optional labels
   are keyed by hostname under `social.labels`; unknown hosts display their
-  hostname. About, the footer, and JSON-LD share this list. Email uses `email`.
-- Local header, footer, and page layout files override Minima defaults. The
-  chart includes used by the WhatsApp analysis post remain part of the site.
+  hostname. About, the footer, and JSON-LD share this list. The contact address
+  comes from `author.email`.
+
+## Interactive charts
+
+Set `plotly: true` on posts with charts. They share the self-hosted
+`plotly.js-cartesian-dist-min` bundle in `assets/lib/plotly/`.
+The WhatsApp post loads its chart data from `assets/data/whatsapp-charts.json`.
+Its histograms store message counts for each distinct month, weekday, or minute.
+
+Both HARD-51 articles use `_data/hard51.csv`. Each row records the repository,
+the task ID from Scale's HARD-51 manifest at `66f92766`, and each model's
+number of passing runs. The chart and the HTML table use those same counts.
 
 ## Photography
 

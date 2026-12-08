@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "Shiny Dashboard Development"
 date:   2024-09-07 10:15:00 +0800
-categories: jekyll update
 tags: [dashboards]
 description: A 2024 progress update on rewriting the chat analysis dashboard with Shiny for Python and improving chat compatibility and usability.
 ---

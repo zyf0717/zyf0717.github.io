@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "Jekyll Syntax Highlighting"
 date:   2020-05-05 13:34:00 +0800
-categories: jekyll update
 tags: [programming]
 description: An initial Jekyll post demonstrating syntax-highlighted code snippets in Python, R, and Julia.
 ---

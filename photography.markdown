@@ -12,8 +12,6 @@ Instagram: [@bulbuls_and_kingfishers](https://www.instagram.com/bulbuls_and_king
 <br>
 
 <div class="photography-grid">
-{% assign has_instagram = false %}
-{% assign has_facebook = false %}
 {% assign photographs = site.data.photography | sort: 'date' | reverse %}
 {% for entry in photographs %}
   {% assign preview_url = entry.embed_url | default: entry.url %}
@@ -23,12 +21,13 @@ Instagram: [@bulbuls_and_kingfishers](https://www.instagram.com/bulbuls_and_king
   {% if entry.embed_html %}
     {% assign provider = 'custom' %}
   {% elsif preview_parts[0] == 'https:' %}
-    {% if preview_host == 'instagram.com' or preview_host == 'www.instagram.com' %}
+    {% case preview_host %}
+    {% when 'instagram.com', 'www.instagram.com' %}
       {% if preview_parts[3] == 'p' or preview_parts[3] == 'reel' %}
         {% assign provider = 'instagram' %}
         {% assign has_instagram = true %}
       {% endif %}
-    {% elsif preview_host == 'facebook.com' or preview_host == 'www.facebook.com' %}
+    {% when 'facebook.com', 'www.facebook.com' %}
       {% if preview_url contains '/posts/' or preview_url contains '/photos/' %}
         {% assign provider = 'facebook-post' %}
         {% assign has_facebook = true %}
@@ -36,16 +35,9 @@ Instagram: [@bulbuls_and_kingfishers](https://www.instagram.com/bulbuls_and_king
         {% assign provider = 'facebook-video' %}
         {% assign has_facebook = true %}
       {% endif %}
-    {% endif %}
+    {% endcase %}
   {% endif %}
   <article class="photography-card{% if provider == '' %} photography-card--link{% endif %}" id="{{ entry.id | escape }}">
-    {% if provider == '' %}
-    {% if entry.image_url %}
-    <a class="photography-card-image" href="{{ entry.url | escape }}">
-      <img src="{{ entry.image_url | escape }}" alt="{{ entry.image_alt | default: entry.title | escape }}" loading="lazy" decoding="async">
-    </a>
-    {% endif %}
-    {% endif %}
     {% if provider != '' %}
     <div class="photography-preview">
       {% case provider %}
@@ -59,6 +51,10 @@ Instagram: [@bulbuls_and_kingfishers](https://www.instagram.com/bulbuls_and_king
         <div class="fb-video" data-href="{{ preview_url | escape }}" data-show-text="true" data-lazy="true"></div>
       {% endcase %}
     </div>
+    {% elsif entry.image_url %}
+    <a class="photography-card-image" href="{{ entry.url | escape }}">
+      <img src="{{ entry.image_url | escape }}" alt="{{ entry.image_alt | default: entry.title | escape }}" loading="lazy" decoding="async">
+    </a>
     {% endif %}
     <div class="photography-caption">
       {% capture caption %}{% if entry.description %}{{ entry.description }}{% else %}[{{ entry.title }}][source]{% endif %}

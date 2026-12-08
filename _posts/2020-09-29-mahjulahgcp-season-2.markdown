@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "#MahjulahGCP (Season 2)"
 date:   2020-09-29 16:00:00 +0800
-categories: jekyll update
 tags: [cloud]
 description: Reflections on completing the 2020 MahjulahGCP learning programme and exploring data analytics with Google Cloud.
 ---

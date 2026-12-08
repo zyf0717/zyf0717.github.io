@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "Apache Web Server on GCP"
 date:   2020-08-18 01:00:00 +0800
-categories: jekyll update
 tags: [cloud]
 description: A 2020 account of setting up an Apache web server on a Google Cloud virtual machine, including virtual hosts, HTTPS, and swap space.
 ---

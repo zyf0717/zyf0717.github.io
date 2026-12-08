@@ -71,7 +71,7 @@ $theme-colors: (
   }
 }
 
-.site-nav .nav-items {
+.site-nav {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -103,11 +103,11 @@ $theme-colors: (
     outline-offset: 2px;
   }
 
-  .theme-toggle-icon::before {
+  &::before {
     content: "\263E";
   }
 
-  &[aria-pressed="true"] .theme-toggle-icon::before {
+  &[aria-pressed="true"]::before {
     content: "\2600\FE0E";
   }
 }
@@ -318,17 +318,6 @@ $theme-colors: (
     line-height: var(--mobile-nav-height);
   }
 
-  .site-nav label[for="nav-trigger"] {
-    display: none;
-  }
-
-  .site-nav #nav-trigger ~ .nav-items,
-  .site-nav #nav-trigger:checked ~ .nav-items {
-    display: flex;
-    clear: none;
-    padding-bottom: 0;
-  }
-
   .site-nav .nav-links {
     display: flex;
     flex: 1;
@@ -338,8 +327,7 @@ $theme-colors: (
     font-size: clamp(0.875rem, 4vw, 1rem);
   }
 
-  .site-nav #nav-trigger ~ .nav-items .nav-item,
-  .site-nav #nav-trigger:checked ~ .nav-items .nav-item {
+  .site-nav .nav-links .nav-item {
     flex: none;
     margin: 0;
     padding: 0;

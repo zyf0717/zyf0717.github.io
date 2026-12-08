@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "Pi Cluster (Master Node Hadoop and Spark)"
 date:   2020-06-25 21:00:00 +0800
-categories: jekyll update
 tags: [raspberry-pi]
 description: A 2020 walkthrough of installing Hadoop, Spark, and HDFS on the master node of a home compute cluster.
 ---

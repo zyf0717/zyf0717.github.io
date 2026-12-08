@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "WhatsApp Chat Dashboard"
 date:   2020-08-17 12:30:00 +0800
-categories: jekyll update
 tags: [dashboards]
 description: An introduction to a Dash dashboard for exploring WhatsApp chat exports with interactive charts, user filters, and date ranges.
 ---

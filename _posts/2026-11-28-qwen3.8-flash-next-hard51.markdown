@@ -1,8 +1,7 @@
 ---
-layout: post
+plotly: true
 title:  "Halogen Qwen3.8-Flash-Next: 84.31% on HARD-51"
 date:   2026-11-28 21:00:00 +0800
-categories: jekyll update
 tags: [agentic-ai, qwen3.8-flash-next, halogen, swe-bench-pro-v2]
 description: "A quantized Qwen3.8-Flash-Next recorded 86 passes in 102 HARD-51 verdicts across two runs on the same Strix Halo machine."
 ---
@@ -17,7 +16,7 @@ To see how many SWE-bench Pro V2 HARD-51 tasks it could solve with concurrent lo
 
 Halogen recorded **86 passes across 102 final task verdicts (84.31%)**. Of the 51 distinct tasks, 40 passed both times, six passed once, and five failed both times.
 
-{% include halogen-hard51-repository-results.html %}
+{% include hard51-repositories.html model="halogen" %}
 
 For reference, the combined score was close to those of MiniMax M3.1 Flash (84.31%) and GLM 5.3 (84.30%). Scale uses its own evaluation protocol, and the published scores include different agent harnesses. GPT-5.6 Sol scored lower than GPT-5.6 Terra. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 

@@ -1,8 +1,7 @@
 ---
-layout: post
+plotly: true
 title:  "WhatsApp Chat Analysis"
 date:   2020-07-18 14:30:00 +0800
-categories: jekyll update
 tags: [dashboards]
 description: An exploratory analysis of WhatsApp chat exports using Python and Plotly to examine message activity, interactions, topics, and sentiment.
 ---
@@ -39,19 +38,19 @@ It seems that User 1 sends shorter messages on a more frequent basis than User 2
 
 ## User interactions
 
-{% include count_by_MMYYY.html %}
+<div id="by-month"></div>
 
 According to the histogram above, the month with the greatest amount of user interaction was December 2016. There does not seem to be any seasonality in our WhatsApp interactions.
 
-{% include count_by_day.html %}
+<div id="by-weekday"></div>
 
 WhatsApp interaction count was lower on weekends than weekdays, confirming my observation that we generally spend more time with family during weekends.
 
-{% include count_by_time.html %}
+<div id="by-minute"></div>
 
 WhatsApp interactions drop off sharply at 0030, suggesting that one or both users have gone to bed. The rest of the histogram corresponds to morning commutes at around 0800 to 0900, and evening commutes at 1830 to 1930. Any meetups generally happen after 1930 and end by 2100, which explains the corresponding dip in WhatsApp interactions.
 
-{% include count_by_day_time.html %}
+<div id="by-weekday-and-hour"></div>
 
 The heatmap above also shows that conversations generally occur towards the end of the day.
 
@@ -88,8 +87,16 @@ Conducting a [Latent Dirichlet allocation](https://en.wikipedia.org/wiki/Latent_
 
 ## User sentiments
 
-{% include sentiments_user_1.html %}
+<div id="sentiment-user-1"></div>
 
-{% include sentiments_user_2.html %}
+<div id="sentiment-user-2"></div>
 
 Sentiment scores appear to be quite consistent throughout the years. Not much inference can be made from the two charts above.
+
+<script type="module">
+  const response = await fetch("{{ '/assets/data/whatsapp-charts.json' | relative_url }}");
+  const {template, charts} = await response.json();
+  for (const [id, {data, layout}] of Object.entries(charts)) {
+    Plotly.newPlot(id, data, {...layout, template}, {responsive: true});
+  }
+</script>

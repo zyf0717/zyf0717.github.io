@@ -3,8 +3,6 @@ tagline: Research software engineer, open-source developer, and wildlife photogr
 
 description: Research software engineer and open-source developer. Scientific computing, data engineering, cloud infrastructure, applied and agentic AI, and wildlife photography.
 
-email: zyf0717@gmail.com
-
 url: https://yifei.sg
 baseurl: ""
 lang: en
@@ -29,6 +27,14 @@ social:
 
 # Use Minima (v3) via remote_theme
 remote_theme: jekyll/minima@4de322363fca5927e6f4012cb94f6dad69ab5e6c
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      categories: [jekyll, update]
 
 exclude:
   - README.md

@@ -1,8 +1,7 @@
 ---
-layout: post
+plotly: true
 title: "Qwen4-35B-A3B (UD-IQ4_XS): 82.35% on HARD-51"
 date: 2026-12-07 10:45:00 +0800
-categories: jekyll update
 tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
 description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high and 42 of 51 at xhigh on a Beelink GTi13 with an RTX 4070 Ti and 64 GB of system RAM."
 ---
@@ -22,7 +21,7 @@ I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen Flash Next ru
 
 The means use all 51 graded attempts at each setting. Agent execution time excludes container setup and verification.
 
-{% include qwen4-hard51-repository-results.html %}
+{% include hard51-repositories.html model="qwen4" %}
 
 Seven verdicts were flipped between `high` and `xhigh`.
 

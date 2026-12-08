@@ -1,8 +1,6 @@
 ---
-layout: post
 title: "Not all WBGTs are equal: Global inconsistencies among Liljegren implementations and their impact on heat-safety thresholds"
 date: 2026-12-07 19:00:00 +0800
-categories: jekyll update
 tags: [wbgt, heat-stress, liljegren, heatstressbench, era5, reproducibility, preprint]
 description: "A global comparison of six Liljegren WBGT implementations reveals substantial differences in estimated heat stress and threshold-based classifications."
 ---

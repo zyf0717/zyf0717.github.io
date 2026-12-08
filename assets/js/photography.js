@@ -1,20 +1,15 @@
 (() => {
   const gallery = document.querySelector('.photography-grid');
-  if (!gallery || !window.ResizeObserver) return;
-
-  // One grid row is one pixel. Include the card's bottom margin in its span.
-  const resizeCard = (card) => {
-    const spacing = parseFloat(getComputedStyle(card).marginBottom);
-    card.style.gridRowEnd = `span ${Math.ceil(card.getBoundingClientRect().height + spacing)}`;
-  };
-
-  const observer = new ResizeObserver((entries) => {
-    for (const { target } of entries) resizeCard(target);
+  const observer = new ResizeObserver(entries => {
+    // Apply grid changes after ResizeObserver finishes delivering measurements.
+    requestAnimationFrame(() => {
+      for (const {target: card, borderBoxSize} of entries) {
+        const spacing = parseFloat(getComputedStyle(card).marginBottom);
+        card.style.gridRowEnd = `span ${Math.ceil(borderBoxSize[0].blockSize + spacing)}`;
+      }
+      gallery.classList.add('photography-grid--masonry');
+    });
   });
 
-  for (const card of gallery.children) {
-    resizeCard(card);
-    observer.observe(card);
-  }
-  gallery.classList.add('photography-grid--masonry');
+  for (const card of gallery.children) observer.observe(card, {box: 'border-box'});
 })();

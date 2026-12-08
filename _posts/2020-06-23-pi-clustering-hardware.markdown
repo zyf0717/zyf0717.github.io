@@ -1,8 +1,6 @@
 ---
-layout: post
 title:  "Pi Cluster (Hardware)"
 date:   2020-06-23 16:30:00 +0800
-categories: jekyll update
 tags: [raspberry-pi]
 description: The hardware and networking setup for a home compute cluster using an Odyssey master node and four Raspberry Pi workers.
 ---
