@@ -10,7 +10,6 @@
 <script>
   (() => {
     const root = document.documentElement;
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 
     try {
       const savedTheme = localStorage.getItem("site-theme");
@@ -25,7 +24,7 @@
       const toggle = document.querySelector(".theme-toggle");
       if (!toggle) return;
 
-      const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : systemTheme.matches;
+      const isDark = () => root.dataset.theme !== "light";
       const syncTheme = () => {
         toggle.setAttribute("aria-pressed", String(isDark()));
         document.dispatchEvent(new Event("site-theme-change"));
@@ -42,7 +41,6 @@
         }
       });
 
-      systemTheme.addEventListener("change", () => requestAnimationFrame(syncTheme));
       syncTheme();
       toggle.hidden = false;
     });

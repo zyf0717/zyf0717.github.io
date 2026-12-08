@@ -6,7 +6,7 @@
   "minima/skins/{{ site.minima.skin | default: 'classic' }}",
   "minima/initialize";
 
-// Reuse Minima's palettes when a visitor overrides the system preference.
+// Use Minima's dark palette by default and apply light mode when selected.
 $theme-colors: (
   brand-color: ($lm-brand-color, $dm-brand-color),
   brand-color-light: ($lm-brand-color-light, $dm-brand-color-light),
@@ -30,12 +30,8 @@ $theme-colors: (
   table-border-color: ($lm-table-border-color, $dm-table-border-color)
 );
 
-:root {
-  color-scheme: light dark;
-}
-
 @each $scheme, $palette-index in (light: 1, dark: 2) {
-  :root[data-theme="#{$scheme}"] {
+  :root#{if($scheme == light, '[data-theme="light"]', '')} {
     color-scheme: $scheme;
 
     @each $name, $colors in $theme-colors {

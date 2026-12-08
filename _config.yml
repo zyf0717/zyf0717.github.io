@@ -48,7 +48,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
 
-# Minima v3 skin (dark/light/auto follows system preference)
+# Minima's auto skin exposes both palettes as CSS variables.
 minima:
   skin: auto
   nav_pages:
