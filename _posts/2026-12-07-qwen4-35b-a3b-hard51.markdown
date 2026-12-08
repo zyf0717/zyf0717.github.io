@@ -44,6 +44,8 @@ Seven verdicts were flipped between `high` and `xhigh`.
 
 I pooled the Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting. Prefill counts newly evaluated prompt tokens, while decode counts generated tokens including reasoning. Each rate divides total tokens by summed server time for that phase. The Strata engine log identifies the draft counts as suffix-lookup drafts. Acceptance divides total accepted draft tokens by total proposed draft tokens. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
 
+Strata recorded per-request prefill rates of 9.5–2,470.0 tokens/s at `high` and 98.2–2,477.4 tokens/s at `xhigh`. After cache reuse, the median request evaluated 188 fresh tokens at `high` and 368 at `xhigh`, with a maximum of 21,465 across both settings. Short cache extensions spread fixed overhead over fewer tokens. The slowest `high` request took 420 ms to evaluate four fresh tokens.
+
 ## Runtime Settings
 
 Both runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals) · [Qwen4-35B-A3B thinking settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control)
