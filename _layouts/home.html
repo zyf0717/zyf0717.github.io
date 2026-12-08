@@ -8,7 +8,6 @@ layout: base
 {%- if years.size > 0 -%}
 <div class="post-archive">
   <nav class="archive-nav" aria-label="Posts by year">
-    <span class="archive-nav-label" aria-hidden="true">By year</span>
     <div class="archive-nav-links">
       {%- for year in years %}
       <a href="#year-{{ year.name }}">{{ year.name }}</a>

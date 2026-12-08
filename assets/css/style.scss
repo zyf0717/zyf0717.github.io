@@ -108,13 +108,6 @@ $theme-colors: (
   background-color: $background-color;
 }
 
-.archive-nav-label {
-  display: none;
-  color: $brand-color-dimmed;
-  font-size: $small-font-size;
-  font-weight: 600;
-}
-
 .archive-nav-links {
   display: flex;
   gap: 0.25rem;
@@ -181,11 +174,6 @@ $theme-colors: (
     padding-inline-start: 1rem;
     border-bottom: 0;
     border-inline-start: 1px solid $border-color-01;
-  }
-
-  .archive-nav-label {
-    display: block;
-    margin-bottom: 0.25rem;
   }
 
   .archive-nav-links {
