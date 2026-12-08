@@ -6,7 +6,7 @@ tags: [agentic-ai, local-llms, qwen4-35b-a3b, swe-bench-pro-v2, strata, rtx-4070
 description: "On a Beelink GTi13 with an RTX 4070 Ti, Qwen4-35B-A3B (UD-IQ4_XS) solved 41/51 HARD-51 tasks at high and 42/51 at xhigh. Strata decoded at 128.5 and 123.3 tokens/s, respectively."
 ---
 
-I ran a quantized build (UD-IQ4_XS) of Qwen4-35B-A3B with Strata on my Beelink GTi13, which has 64 GB of DDR5-5200 RAM (2 × 32 GB) and a GeForce RTX 4070 Ti with 12 GB of VRAM. At the default `high` reasoning effort, it passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks, and Strata decoded at 128.5 tokens/s. At `xhigh`, it passed 42 tasks and Strata decoded at 123.3 tokens/s.
+I used Strata to run Qwen4-35B-A3B (UD-IQ4_XS) on my Beelink GTi13 with 64 GB of RAM and an RTX 4070 Ti. At the default `high` reasoning effort, it passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks, and Strata decoded at 128.5 tokens/s. At `xhigh`, it passed 42 tasks and Strata decoded at 123.3 tokens/s.
 
 Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. I wanted to see how it compared with Halogen Qwen3.8-Flash-Next and how fast it ran on this machine during the same coding tasks. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
 
@@ -27,7 +27,7 @@ I scored one attempt per task at each effort level (51 graded trials per setting
 
 | Setting | Value |
 | --- | --- |
-| Hardware | Beelink GTi13 running Ubuntu 26.04 LTS with an Intel Core i9-13900HK, a GeForce RTX 4070 Ti (12 GB), and 64 GB of system memory |
+| Hardware | Beelink GTi13 running Ubuntu 26.04 LTS with an Intel Core i9-13900HK, a GeForce RTX 4070 Ti (12 GB), and 64 GB of DDR5-5200 RAM (2 × 32 GB) |
 | Model and server | Strata, reporting `qwen4-35b-a3b-ud-iq4_xs` as the served model |
 | Context and scheduling | 262,144-token server context, one inference slot |
 | Speculative decoding | Suffix lookup |
