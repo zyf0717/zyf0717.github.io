@@ -5,30 +5,16 @@ layout: base
 {{ content }}
 
 {%- assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" -%}
-{%- if years.size > 0 -%}
-<div class="post-archive">
-  <nav class="archive-nav" aria-label="Posts by year">
-    <div class="archive-nav-links">
-      {%- for year in years %}
-      <a href="#year-{{ year.name }}">{{ year.name }}</a>
-      {%- endfor %}
-    </div>
-  </nav>
-
-  <div class="archive-posts">
-    {%- for year in years %}
-    <section class="archive-year" aria-labelledby="year-{{ year.name }}">
-      <h2 id="year-{{ year.name }}" tabindex="-1">{{ year.name }}</h2>
-      <ul class="archive-post-list" role="list">
-        {%- for post in year.items %}
-        <li>
-          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
-        </li>
-        {%- endfor %}
-      </ul>
-    </section>
+{%- for year in years %}
+<details class="archive-year" id="year-{{ year.name }}"{% if forloop.index <= 2 %} open{% endif %}>
+  <summary><h2>{{ year.name }}</h2></summary>
+  <ul class="archive-post-list" role="list">
+    {%- for post in year.items %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+    </li>
     {%- endfor %}
-  </div>
-</div>
-{%- endif %}
+  </ul>
+</details>
+{%- endfor %}
