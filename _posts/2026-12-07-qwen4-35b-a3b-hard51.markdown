@@ -4,10 +4,10 @@ title: "Qwen4-35B-A3B (UD-IQ4_XS): 82.35% on HARD-51"
 date: 2026-12-07 10:45:00 +0800
 categories: jekyll update
 tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
-description: "Qwen4-35B-A3B passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high and 42 of 51 at xhigh on a Beelink GTi13 with an RTX 4070 Ti."
+description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high and 42 of 51 at xhigh on a Beelink GTi13 with an RTX 4070 Ti and 64 GB of system RAM."
 ---
 
-Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. Once I had a quantized build (UD-IQ4_XS) running with Strata on my GTi13, I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
+Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. I ran a quantized build (UD-IQ4_XS) with Strata on my Beelink GTi13, which has 64 GB of system RAM and a GeForce RTX 4070 Ti with 12 GB of VRAM. I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
 
 I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen Flash Next runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. [Previous Halogen Flash Next runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
 
@@ -40,11 +40,13 @@ Seven verdicts were flipped between `high` and `xhigh`.
 | Prefill throughput (tokens/s) | 1,170 | 1,204 |
 | Decode throughput (tokens/s) | 128.5 | 123.3 |
 | Prompt tokens reused from cache | 98.57% | 98.97% |
-| Suffix-lookup draft acceptance | 48.29% | 44.63% |
+| Suffix lookup draft acceptance | 48.29% | 44.63% |
 
-I pooled the Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting. Prefill counts newly evaluated prompt tokens, while decode counts generated tokens including reasoning. Each rate divides total tokens by summed server time for that phase. The Strata engine log identifies the draft counts as suffix-lookup drafts. Acceptance divides total accepted draft tokens by total proposed draft tokens. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
+The Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting were pooled for this performance table. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
 
-Strata recorded per-request prefill rates of 9.5–2,470.0 tokens/s at `high` and 98.2–2,477.4 tokens/s at `xhigh`. After cache reuse, the median request evaluated 188 fresh tokens at `high` and 368 at `xhigh`, with a maximum of 21,465 across both settings. Short cache extensions spread fixed overhead over fewer tokens. The slowest `high` request took 420 ms to evaluate four fresh tokens.
+Worth noting that the recorded per-request prefill rates were 9.5–2,470.0 tokens/s at `high` and 98.2–2,477.4 tokens/s at `xhigh`. The median request was essentially only 188 fresh tokens at `high` and 368 at `xhigh`, as expected from agent-heavy turns.
+
+*Update: Qwen’s December 7 update improves draft acceptance over the suffix lookup used in these runs. [Qwen’s weight update](https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d) · [Unsloth’s benchmark](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md#benchmarks-updated-mtp-dec-7-vs-previous)*
 
 ## Runtime Settings
 
