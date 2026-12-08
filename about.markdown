@@ -18,7 +18,7 @@ My photography focuses on birds and other wildlife. Browse my [software projects
 
 ## Heat stress and biometeorology
 
-- [Not all WBGTs are equal]({% post_url 2026-12-07-not-all-wbgts-are-equal %}) (preprint)
+- [Not all WBGTs are equal]({% post_url 2026-12-07-not-all-wbgts-are-equal %}) (EarthArXiv preprint)
 - [The Heat Illness Avatar](https://doi.org/10.21203/rs.3.rs-10158505/v1) (Research Square preprint)
 
 ## Agentic AI and model evaluation

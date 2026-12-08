@@ -50,14 +50,10 @@ $theme-colors: (
   }
 }
 
-.site-nav .nav-with-theme {
-  display: inline-flex;
+.site-nav .nav-items {
+  display: flex;
   align-items: center;
   gap: 8px;
-
-  .nav-item {
-    margin-right: 0;
-  }
 }
 
 .theme-toggle {
@@ -100,6 +96,125 @@ $theme-colors: (
 
   .post-content h1 {
     font-size: var(--post-heading-size);
+  }
+}
+
+.archive-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid $border-color-01;
+  background-color: $background-color;
+}
+
+.archive-nav-label {
+  display: none;
+  color: $brand-color-dimmed;
+  font-size: $small-font-size;
+  font-weight: 600;
+}
+
+.archive-nav-links {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+
+  a {
+    flex: none;
+    padding: 0.625rem 0.75rem;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+.archive-year {
+  + .archive-year {
+    margin-top: 2rem;
+  }
+
+  h2 {
+    margin-bottom: 0.375rem;
+    font-size: 1.5rem;
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+.archive-post-list {
+  margin: 0;
+  list-style: none;
+
+  li {
+    padding: 0.625rem 0;
+    border-top: 1px solid $border-color-01;
+  }
+
+  a {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 1.0625rem;
+  }
+
+  time {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (min-width: $on-large) {
+  .post-archive {
+    display: grid;
+    grid-template-areas: "posts years";
+    grid-template-columns: minmax(0, 1fr) 7rem;
+    gap: $spacing-unit;
+    align-items: start;
+  }
+
+  .archive-nav {
+    grid-area: years;
+    top: 1.5rem;
+    margin: 0;
+    padding-inline-start: 1rem;
+    border-bottom: 0;
+    border-inline-start: 1px solid $border-color-01;
+  }
+
+  .archive-nav-label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .archive-nav-links {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+
+    a {
+      padding: 0.25rem 0;
+    }
+  }
+
+  .archive-posts {
+    grid-area: posts;
+  }
+
+  .archive-year h2 {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .archive-post-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4rem;
+    gap: 1rem;
+    align-items: baseline;
+
+    time {
+      text-align: end;
+    }
   }
 }
 
@@ -200,18 +315,6 @@ $theme-colors: (
 }
 
 @media screen and (max-width: $on-medium) {
-  .site-header .wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    column-gap: 16px;
-  }
-
-  .site-header .wrapper::after {
-    content: none;
-  }
-
   .site-title {
     float: none;
     padding-right: 0;
@@ -222,7 +325,6 @@ $theme-colors: (
     float: none;
     border: 0;
     background-color: transparent;
-    text-align: right;
   }
 
   .site-nav label[for="nav-trigger"] {
@@ -232,19 +334,34 @@ $theme-colors: (
   .site-nav #nav-trigger ~ .nav-items,
   .site-nav #nav-trigger:checked ~ .nav-items {
     display: flex;
-    flex-wrap: wrap;
     clear: none;
-    align-items: center;
-    gap: 0 12px;
     padding-bottom: 0;
+  }
+
+  .site-nav .nav-links {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    gap: 0.25rem;
+    overflow-x: auto;
+    font-size: clamp(0.875rem, 4vw, 1rem);
   }
 
   .site-nav #nav-trigger ~ .nav-items .nav-item,
   .site-nav #nav-trigger:checked ~ .nav-items .nav-item {
-    display: inline-flex;
+    flex: none;
     margin: 0;
     padding: 0;
     line-height: inherit;
     white-space: nowrap;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .site-nav .theme-toggle {
+    flex: none;
+    height: 44px;
   }
 }
