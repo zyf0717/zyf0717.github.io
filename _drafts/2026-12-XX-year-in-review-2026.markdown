@@ -1,5 +1,6 @@
 ---
-title:  "Year in Review (2026): Engineering in the Era of Agentic AI"
+title: "Year in Review (2026): Engineering in the Era of Agentic AI"
+date:
 tags: [year-in-review, agentic-ai, engineering]
 description: "TBD"
 ---
@@ -18,13 +19,13 @@ description: "TBD"
 
 What I find most interesting about these quotes is the scope of their claims: the *act of coding* itself, or the *old job* of software engineers.
 
-This distinction serves as the backdrop to this review post: what does engineering mean (to me) in an era where agentic AI has largely taken over code generation, permeated traditional software development workflows, and increasingly participates in architectural decision-making?
+This distinction serves as the backdrop to this review post: what does engineering mean (at least to me) in an era where agentic AI has pretty much completely taken over code generation, permeated traditional software development workflows, and increasingly participates in architectural decision-making?
 
 ## My 2026 Artefacts
 
 ### Writings
 
-Wrote a series of posts laying out my rather general thoughts on Agentic AI, not necessarily in the domain of software engineering:
+Wrote a series of posts laying out my rather general thoughts on Agentic AI, not necessarily limited to the software engineering domain:
 
 - [Day-1 vs. Day-2 in the Era of Agentic AI]({% post_url 2026-05-07-day1-vs-day2-agentic-ai %})
 - [Autonomy is Overrated: Human Staffing vs. Agentic AI]({% post_url 2026-05-22-autonomy-is-overrated %})
@@ -32,34 +33,52 @@ Wrote a series of posts laying out my rather general thoughts on Agentic AI, not
 - [Judgement in the Era of Agentic AI]({% post_url 2026-07-02-judgement-agentic-ai %})
 - [Harnessed, Not Handcuffed: The Design Tension in Agentic AI]({% post_url 2026-07-08-harnessed-not-handcuffed %})
 
-### Software
+### Research
 
-Notable software-related work this year includes:
+It all began with a code review. My co-worker pointed out that processing 2 billion observations with [HeatStress](https://github.com/anacv/HeatStress) was taking days, even with parallel processing on a 24-core Intel Core Ultra 9 285K.
 
-- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/), alongside its supporting services and integrations.
+So I sped up the calculations by processing observations in batches, vectorising the solver, and adding built-in support for parallel processing. Numerical corrections were also made, in particular relating to solar geometry and allowing the solver to expand its search ranges for globe and natural wet-bulb temperatures. I published the resulting fork, [HeatStressR](https://github.com/zyf0717/HeatStressR), on [CRAN](https://doi.org/10.32614/CRAN.package.HeatStressR) to make it easier for R users to discover and install.
+
+After becoming acquited with how complex the full Liljegren method is, I started a pilot version of [HeatStressBench](https://github.com/zyf0717/HeatStressBench) to check whether different implementations of the model gave similar results over a wide range of input conditions.
+
+The pilot found substantial differences between implementations, which prompted a global study of how often those differences changed heat-safety classifications — *Not all WBGTs are equal: Global inconsistencies among Liljegren implementations and their impact on heat-safety thresholds* (pre-print: [10.31223/X50V5X](https://doi.org/10.31223/X50V5X)). The code for the statistical analysis and figures ([liljegren-wbgt-analysis](https://github.com/zyf0717/liljegren-wbgt-analysis)) is available on GitHub.
+
+Around the same time, I created [lwbgt](https://github.com/zyf0717/lwbgt) to keep Liljegren WBGT calculations consistent across languages by using a shared C kernel. To increase visibility and encourage adoption, I made it available on [PyPI](https://pypi.org/project/lwbgt/), [CRAN](https://doi.org/10.32614/CRAN.package.lwbgt), [R-universe](https://zyf0717.r-universe.dev/lwbgt),  [npm](https://www.npmjs.com/package/lwbgt), and the [Julia General registry](https://github.com/JuliaRegistries/General/tree/master/L/LWBGT) as [LWBGT.jl](https://github.com/zyf0717/LWBGT.jl).
+
+In the same spirit, I built [rccwbgt](https://github.com/zyf0717/rccwbgt) around a shared C kernel for three other outdoor WBGT models (RCCD167L, RCCD207, and RCC-NWS), and made available on [PyPI](https://pypi.org/project/rccwbgt/), [R-universe](https://zyf0717.r-universe.dev/rccwbgt), and [npm](https://www.npmjs.com/package/rccwbgt).
+
+### Other notable software work
+
+- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/) (still in internal-testing phase), alongside its supporting services and integrations.
 - Engineering an automated pipeline for heat-health content discovery, classification, enrichment, curation and publication.
-- Integrating agentic workflows into multiple new and existing software systems.
-- Publishing and maintaining scientific computing libraries for heat-stress modelling across multiple programming languages and package ecosystems ([lwbgt](https://github.com/zyf0717/lwbgt), [rccwbgt](https://github.com/zyf0717/rccwbgt), [HeatStressR](https://github.com/zyf0717/HeatStressR) and [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl)).
+- Integrating agentic workflows into new and existing software systems and building supporting retrieval tools, including [context-service](https://github.com/zyf0717/context-service) for project-scoped search and [reranker-service](https://github.com/zyf0717/reranker-service) for ranking search results by relevance.
+- Extending [llm-control-plane](https://github.com/zyf0717/llm-control-plane) with threaded RAG, conversation compaction, and URL retrieval workflows.
+- Testing whether ChatGPT Codex available at the time could implement heat-stress indices directly from the equations in the original papers. The result was [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl), a clean-room Julia library built almost entirely by Codex.
 - Implementing direct Bluetooth Low Energy communication with wearable devices, including on-device recording and data retrieval ([polar-ble-tools](https://github.com/zyf0717/polar-ble-tools)).
-- Establishing computational pipelines for benchmarking and evaluating Liljegren WBGT model implementations ([HeatStressBench](https://github.com/zyf0717/HeatStressBench)).
-- Building and maintaining wearable applications and associated sensor integrations ([CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp) and [HeatSuite](https://github.com/HeatSuiteLabs/BangleApps)).
+- Building and maintaining the [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp) wearable app and its sensor integrations.
 - Contributing upstream to existing open-source software projects, including [OpenClaw](https://github.com/openclaw/openclaw/pull/190453) and [Bangle.js](https://github.com/espruino/BangleApps/pull/4259).
 - Developing and maintaining an automated bird-sighting notification service with distribution across multiple messaging platforms ([ebird-alerts](https://github.com/zyf0717/ebird-alerts)).
+- Building [Chess Lab](https://github.com/zyf0717/chess-lab), a Stockfish-powered Shiny Python chess workbench, and testing whether giving an LLM tactical motifs alongside engine analysis improved its commentary.
 
-> See the [software page]({{ '/software/' | relative_url }}).
-
-### Research and Infrastructure
+> See also the [software page]({{ '/software/' | relative_url }}) for open-source contribution details.
 
 ## Engineering Beyond Code
+- Spec-driven development: adoption, then abandonment (e.g. dev branch of [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools))
 
 ## Meta-Engineering
+- Engineering for future engineering capability and capacity
 
 ## The Widening Gap
+- Personal observations, supported by formal studies
 
 ## Conclusion
 
-To all the wild declarations about how software engineering is dead, my response is that these people fundamentally misunderstand what software engineering entails. Because typing out lines of code, while time-consuming, is arguably the easiest part of the job.
+To all the wild declarations about how software engineering is dead, my response is that these people fundamentally misunderstand what software engineering entails. Because typing out lines of code, while time-consuming, is actually the easier part of the job.
 
 > If I was obsolete, how come I’m working so hard?
 >
 > — Simon Willison (co-creator of Django), [*Lenny’s Podcast*, 29 November 2026](https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do)
+
+> I no longer type code... I'm working twice as hard to produce thrice as much!
+>
+> — An anonymous Google software engineer, 5 December 2026
