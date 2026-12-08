@@ -142,14 +142,9 @@ $theme-colors: (
   padding-top: 0.75rem;
 }
 
-.archive-year {
-  scroll-margin-top: 1.5rem;
-
-  + .archive-year {
-    margin-top: 1.25rem;
-  }
-
-  summary {
+.archive-year,
+.post-disclosure {
+  > summary {
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -162,21 +157,41 @@ $theme-colors: (
 
     &::after {
       content: "";
+      flex: none;
       width: 0.45rem;
       height: 0.45rem;
       border-right: 2px solid $brand-color-dimmed;
       border-bottom: 2px solid $brand-color-dimmed;
       transform: rotate(-45deg);
     }
+
+    > h2 {
+      margin: 0;
+    }
   }
 
-  &[open] summary::after {
+  &[open] > summary::after {
     transform: rotate(45deg);
+  }
+}
+
+.archive-year {
+  scroll-margin-top: 1.5rem;
+
+  + .archive-year {
+    margin-top: 1.25rem;
   }
 
   h2 {
-    margin: 0;
     font-size: 1.5rem;
+  }
+}
+
+.post-disclosure {
+  margin-top: $spacing-unit;
+
+  &[open] > summary {
+    margin-bottom: $spacing-unit * 0.5;
   }
 }
 

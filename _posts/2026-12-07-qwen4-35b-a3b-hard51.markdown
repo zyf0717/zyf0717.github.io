@@ -1,16 +1,16 @@
 ---
 plotly: true
-title: "Qwen4-35B-A3B (UD-IQ4_XS): 82.35% on HARD-51"
-date: 2026-12-07 10:45:00 +0800
-tags: [agentic-ai, qwen4-35b-a3b, halogen, swe-bench-pro-v2]
-description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks at high and 42 of 51 at xhigh on a Beelink GTi13 with an RTX 4070 Ti and 64 GB of system RAM."
+title: "Qwen4-35B-A3B with an RTX 4070 Ti: HARD-51 and inference performance"
+date: 2026-12-07 10:00:00 +0800
+tags: [agentic-ai, local-llms, qwen4-35b-a3b, swe-bench-pro-v2, strata, rtx-4070-ti]
+description: "On a Beelink GTi13 with an RTX 4070 Ti, Qwen4-35B-A3B (UD-IQ4_XS) solved 41/51 HARD-51 tasks at high and 42/51 at xhigh. Strata decoded at 128.5 and 123.3 tokens/s, respectively."
 ---
 
-Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. I ran a quantized build (UD-IQ4_XS) with Strata on my Beelink GTi13, which has 64 GB of system RAM and a GeForce RTX 4070 Ti with 12 GB of VRAM. I wanted to see how it compared with Halogen Qwen3.8-Flash-Next. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
+I ran a quantized build (UD-IQ4_XS) of Qwen4-35B-A3B with Strata on my Beelink GTi13, which has 64 GB of DDR5-5200 RAM (2 × 32 GB) and a GeForce RTX 4070 Ti with 12 GB of VRAM. At the default `high` reasoning effort, it passed 41 of 51 SWE-bench Pro V2 HARD-51 tasks, and Strata decoded at 128.5 tokens/s. At `xhigh`, it passed 42 tasks and Strata decoded at 123.3 tokens/s.
 
-I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen Flash Next runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. [Previous Halogen Flash Next runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro)
+Qwen4-35B-A3B is the first model in the Qwen4 family released with open weights. I wanted to see how it compared with Halogen Qwen3.8-Flash-Next and how fast it ran on this machine during the same coding tasks. [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Release coverage](https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b)
 
-## Results
+## HARD-51 Score and Inference Throughput
 
 | Metric | `high` (default) | `xhigh` |
 | --- | ---: | ---: |
@@ -18,56 +18,84 @@ I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen Flash Next ru
 | Mean agent execution time | 9m 30s | 18m 58s |
 | Mean model calls per task | 53.6 | 84.5 |
 | Mean output tokens per task | 29.0k | 64.7k |
-
-The means use all 51 graded attempts at each setting. Agent execution time excludes container setup and verification.
-
-{% include hard51-repositories.html model="qwen4" %}
-
-Seven verdicts were flipped between `high` and `xhigh`.
-
-| Verdict change | Tasks |
-| --- | --- |
-| Fail → pass (4) | Ansible `d72025b`, Element Web `772df30`, OpenLibrary `6e889f4` and `7cbfb81` |
-| Pass → fail (3) | Element Web `66d0b31`, OpenLibrary `b67138b`, qutebrowser `c09e143` |
-
-## Aggregate Inference Performance
-
-| Metric | `high` (default) | `xhigh` |
-| --- | ---: | ---: |
-| Recorded model requests | 2,733 | 4,307 |
-| Output tokens | 1,477,382 | 3,297,850 |
-| Prefill throughput (tokens/s) | 1,170 | 1,204 |
+| Fresh prefill throughput (tokens/s) | 1,170 | 1,204 |
 | Decode throughput (tokens/s) | 128.5 | 123.3 |
-| Prompt tokens reused from cache | 98.57% | 98.97% |
-| Suffix lookup draft acceptance | 48.29% | 44.63% |
 
-The Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting were pooled for this performance table. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
+I scored one attempt per task at each effort level (51 graded trials per setting). Agent execution time excludes container setup and verification. The full evaluation plan calls for three attempts per task. [Evaluation plan](https://github.com/zyf0717/agent-evals/blob/main/records/effort-ab-20261206.md)
 
-Worth noting that the recorded per-request prefill rates were 9.5–2,470.0 tokens/s at `high` and 98.2–2,477.4 tokens/s at `xhigh`. The median request was essentially only 188 fresh tokens at `high` and 368 at `xhigh`, as expected from agent-heavy turns.
-
-*Update: Qwen’s December 7 update improves draft acceptance over the suffix lookup used in these runs. [Qwen’s weight update](https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d) · [Unsloth’s benchmark](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md#benchmarks-updated-mtp-dec-7-vs-previous)*
-
-## Runtime Settings
-
-Both runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals) · [Qwen4-35B-A3B thinking settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control)
+## Inference Performance
 
 | Setting | Value |
 | --- | --- |
 | Hardware | Beelink GTi13 running Ubuntu 26.04 LTS with an Intel Core i9-13900HK, a GeForce RTX 4070 Ti (12 GB), and 64 GB of system memory |
 | Model and server | Strata, reporting `qwen4-35b-a3b-ud-iq4_xs` as the served model |
 | Context and scheduling | 262,144-token server context, one inference slot |
+| Speculative decoding | Suffix lookup |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
 | Reasoning | Default `high` and explicit `xhigh`, with `preserve_thinking=true` in both model receipts |
+
+I pooled the Strata timings recorded by mini-swe-agent for the 51 final graded attempts at each setting. Prefill throughput divides total fresh prompt tokens by total server prefill time. Decode throughput divides total output tokens by total server decode time. The medians are taken across recorded requests. [Aggregation script](https://github.com/zyf0717/agent-evals/blob/1e203148f91fc1cb52fc4e667661c935c75fa5bb/scripts/aggregate_hard51.py#L162) · [Qwen4-35B-A3B thinking settings](https://huggingface.co/Qwen/Qwen4-35B-A3B#thinking-control)
+
+| Metric | `high` (default) | `xhigh` |
+| --- | ---: | ---: |
+| Recorded model requests | 2,733 | 4,307 |
+| Total output tokens | 1,477,382 | 3,297,850 |
+| Fresh prefill throughput (tokens/s) | 1,170 | 1,204 |
+| Decode throughput (tokens/s) | 128.5 | 123.3 |
+| Median total prompt tokens per request, including cached tokens | 41,569 | 81,845 |
+| Median fresh prompt tokens per request | 188 | 368 |
+| Median output tokens per request | 182 | 275 |
+| Prompt tokens reused from cache | 98.57% | 98.97% |
+| Suffix lookup draft acceptance | 48.29% | 44.63% |
+
+*Update (December 7): Unsloth measured faster decoding with the updated MTP weights. This improvement is not captured in the above. [Qwen’s weight update](https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d) · [Unsloth’s benchmark](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md#benchmarks-updated-mtp-dec-7-vs-previous)*
+
+## HARD-51 Evaluation
+
+I ran the same 51 SWE-bench Pro V2 HARD-51 tasks as in the Halogen Flash Next runs. As before, mini-swe-agent generated patches, and Scale's verifier graded them against the required tests. Both runs used benchmark revision `66f92766bba642462d4bbe5479e83f91f9211862`. [Previous Halogen Flash Next runs]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %}) · [SWE-bench Pro dataset](https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro) · [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Evaluation scripts](https://github.com/zyf0717/agent-evals)
+
+| Setting | Value |
+| --- | --- |
 | Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6` in Docker, with LiteLLM pinned to `1.108.18` |
 | Task resources | 1 vCPU and 4 GiB of memory per task spec. Element Web `66d0b31` used an 8 GiB override at `xhigh`. |
 | Agent timeout | 125 minutes per trial |
+
+## HARD-51 Task Outcomes
+
+Seven verdicts flipped between `high` and `xhigh`. Four tasks went from fail to pass and three went from pass to fail, for a net gain of one pass.
+
+{% include hard51-repositories.html model="qwen4" %}
+
+| Verdict change | Tasks |
+| --- | --- |
+| Fail → pass (4) | Ansible `d72025b`, Element Web `772df30`, OpenLibrary `6e889f4` and `7cbfb81` |
+| Pass → fail (3) | Element Web `66d0b31`, OpenLibrary `b67138b`, qutebrowser `c09e143` |
 
 ## Harness Failures and Recovery
 
 - **Unscored attempts at `high`.** I reran seven tasks with infrastructure errors to obtain final grades.
 - **Nonzero agent exit at `high`.** On Teleport `1316e67`, the agent exited with code `143`. Its patch passed all five required tests, so I counted it as a pass.
 
-## Failure Review
+## Limitations
+
+The inference timings reflect serial agent runs that reused most of their prompt tokens. Cold-prompt prefill and concurrent serving would need separate measurements.
+
+Harbor graded all 51 tasks at each effort level in their agent containers and limited agent network access to the local Strata relay. [Scale's locked evaluation protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
+
+Scale sets a 50-minute agent budget per task whereas I allowed up to 125 minutes per trial. The longest agent execution at `high` was 43m 50s. At `xhigh`, Element Web `66d0b31` was the only task to exceed 50 minutes of agent execution, at 68m 07s (70m 24s end to end) and failed anyway.
+
+Scale uses a 250-turn cap for its uncapped-cost leaderboard runs, whereas I disabled this cap. Turns out the most model calls mini-swe-agent made in a task was 143 at `high` and 166 at `xhigh`. [HARD-51 leaderboard methodology](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+
+## Leaderboard Context
+
+Scale uses its own evaluation protocol, and its published scores include multiple agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
+
+{% include hard51-leaderboard.html show_qwen4=true %}
+
+Halogen Flash Next averaged 43 passes out of 51 across two runs, slightly ahead of Qwen4-35B-A3B. Each model solved tasks the other missed. [Halogen Flash Next run results]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
+
+<details class="post-disclosure" id="failure-review" markdown="1">
+<summary><h2>Per-task failure details</h2></summary>
 
 | Task | Failed at | What failed |
 | --- | --- | --- |
@@ -85,26 +113,10 @@ Both runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe5479e
 | qutebrowser `c09e143` | `xhigh` | The Qt process object survived after the subprocess exited, and the cleanup test timed out after one second. |
 | Teleport `7744f72` | `high`, `xhigh` | The patch passed `uint16` values to fields expecting `netlink.HeaderType`. The package failed to compile before `TestSendEvent` could run. |
 
-## Limitations
-
-I scored one attempt per task at each effort level (51 trials per setting). The full evaluation plan calls for three attempts per task. [Evaluation plan](https://github.com/zyf0717/agent-evals/blob/main/records/effort-ab-20261206.md)
-
-Harbor graded all 51 tasks at each effort level in their agent containers and limited agent network access to the local Strata relay. [Scale's locked evaluation protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
-
-Scale sets a 50-minute agent budget per task whereas I allowed up to 125 minutes per trial. The longest agent execution at `high` was 43m 50s. At `xhigh`, Element Web `66d0b31` was the only task to exceed 50 minutes of agent execution, at 68m 07s (70m 24s end to end) and failed anyway.
-
-Scale uses a 250-turn cap for its uncapped-cost leaderboard runs, whereas I disabled this cap. Turns out the maximum mini-swe-agent's step count was 143 and 166 model calls at `high` and `xhigh` respectively. [HARD-51 leaderboard methodology](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
-
-## Leaderboard Context
-
-Scale uses its own evaluation protocol, and its published scores include multiple agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
-
-{% include hard51-leaderboard.html show_qwen4=true %}
+</details>
 
 ## Conclusion
 
-On HARD-51, `xhigh` nearly doubled Qwen4-35B-A3B’s mean agent execution time per task for a net gain of one pass, so I would likely stick with `high` for everyday use.
-
-Halogen Flash Next averaged 43 passes out of 51 across two runs, slightly ahead of Qwen4-35B-A3B. Each model solved tasks the other missed, so the former is not strictly better than the latter at either `high` or `xhigh`. [Halogen Flash Next run results]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
+On HARD-51, `xhigh` nearly doubled Qwen4-35B-A3B’s mean agent execution time per task, from 9m 30s to 18m 58s, for a net gain of one pass. It generated 2.23 times as many tokens, while decode throughput fell by about 4%. I would recommend sticking with `high` for everyday use.
 
 Q4 2026 has been rather exciting for local model hosting, and I am already looking forward to seeing how a Flash-Next-class model in the Qwen4 family performs.
