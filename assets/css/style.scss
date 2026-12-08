@@ -99,6 +99,10 @@ $theme-colors: (
   }
 }
 
+.page-content:has(> .wrapper > .archive-year) {
+  padding-top: 0.75rem;
+}
+
 .archive-year {
   scroll-margin-top: 1.5rem;
 
@@ -117,7 +121,7 @@ $theme-colors: (
       display: none;
     }
 
-    &::before {
+    &::after {
       content: "";
       width: 0.45rem;
       height: 0.45rem;
@@ -127,7 +131,7 @@ $theme-colors: (
     }
   }
 
-  &[open] summary::before {
+  &[open] summary::after {
     transform: rotate(45deg);
   }
 
