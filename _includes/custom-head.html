@@ -1,3 +1,12 @@
+{% assign full_size_title_length = 47 %}
+{% if page.layout == 'post' and page.title.size > full_size_title_length %}
+<style>
+  .post-title.p-name {
+    font-size: max(var(--post-heading-size), calc(2.625rem * {{ full_size_title_length }} / {{ page.title.size }}));
+    text-wrap: balance;
+  }
+</style>
+{% endif %}
 <script>
   (() => {
     const root = document.documentElement;

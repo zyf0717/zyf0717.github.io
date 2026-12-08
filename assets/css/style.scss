@@ -95,6 +95,14 @@ $theme-colors: (
   }
 }
 
+.post.h-entry {
+  --post-heading-size: clamp(1.875rem, 5vw, 2.125rem);
+
+  .post-content h1 {
+    font-size: var(--post-heading-size);
+  }
+}
+
 .software-links a {
   white-space: nowrap;
 }
