@@ -138,6 +138,11 @@ $theme-colors: (
   }
 }
 
+h3,
+.post-content h3 {
+  font-size: 1.375rem;
+}
+
 .page-content:has(> .wrapper > .archive-year) {
   padding-top: 0.75rem;
 }
