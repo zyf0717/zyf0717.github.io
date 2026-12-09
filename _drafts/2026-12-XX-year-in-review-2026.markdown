@@ -3,6 +3,7 @@ title: "Year in Review (2026): Engineering in the Era of Agentic AI"
 date: 2026-12-XX XX:XX:00 +0800
 tags: [year-in-review, agentic-ai, engineering]
 description: "TBD"
+mermaid: true
 ---
 
 > Coding is virtually solved.
@@ -36,6 +37,23 @@ The pilot found substantial differences between implementations across varying b
 At the same time, I created [lwbgt](https://github.com/zyf0717/lwbgt) as an attempt to keep Liljegren WBGT calculations consistent across languages by using a shared C kernel. To increase visibility and encourage adoption, I distributed it across [PyPI](https://pypi.org/project/lwbgt/), [CRAN](https://doi.org/10.32614/CRAN.package.lwbgt), [R-universe](https://zyf0717.r-universe.dev/lwbgt),  [npm](https://www.npmjs.com/package/lwbgt), and the [Julia General registry](https://github.com/JuliaRegistries/General/tree/master/L/LWBGT) as [LWBGT.jl](https://github.com/zyf0717/LWBGT.jl).
 
 In the same spirit, I recently also built [rccwbgt](https://github.com/zyf0717/rccwbgt) around a shared C kernel for three other outdoor WBGT models (RCCD167L, RCCD207, and RCC-NWS), and made it available on [PyPI](https://pypi.org/project/rccwbgt/), [R-universe](https://zyf0717.r-universe.dev/rccwbgt), and [npm](https://www.npmjs.com/package/rccwbgt).
+
+```mermaid
+---
+config:
+  flowchart:
+    diagramPadding: 4
+    minNodeWidth: 0
+    padding: 6
+    rankSpacing: 14
+---
+flowchart LR
+    accTitle: From HeatStressR to the global study and WBGT packages
+    accDescr: Numerical fixes in HeatStressR prompted the HeatStressBench pilot. The differences it found led to a global ERA5 study of heat-safety classifications and to lwbgt, which shares a C kernel across languages. rccwbgt follows lwbgt’s package structure for three other outdoor WBGT models.
+    A["Numerical<br/>fixes"] --> B["Pilot finds<br/>differences"]
+    B --> C["Global<br/>heat-safety<br/>study"]
+    B --> D["lwbgt<br/>Shared<br/>C kernel"] --> E["rccwbgt<br/>Same<br/>structure"]
+```
 
 ### Other notable software work
 - Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/) (still in internal-testing phase), alongside its supporting services and integrations.
@@ -98,7 +116,39 @@ Equally valuable has been the technical knowledge gained in the process, particu
 
 Over the course of the year, there has been a substantial shift in my mindset: which of the capabilities being developed can and *should* be made reusable or even distributed? This increasingly informs my architectural decisions.
 
-The returns on these investments can compound. Each successive engineering feat has an increasingly mature collection of reusable artefacts, infrastructure and accumulated technical knowledge to draw upon, and can itself contribute to further expanding that engineering capital.
+The returns on these investments can compound. Each successive engineering feat has an increasingly mature collection of reusable artefacts, infrastructure and accumulated technical knowledge to draw upon, and can itself contribute to further expanding that engineering capital base via feedback or downstream adoption.
+
+```mermaid
+---
+config:
+  layout: dagre
+  flowchart:
+    diagramPadding: 4
+    minNodeWidth: 0
+    padding: 4
+    rankSpacing: 18
+    nodeSpacing: 16
+    wrappingWidth: 140
+---
+flowchart TB
+    accTitle: Engineering capital compounds through reuse
+    accDescr: A project builds a new solution for a recurring need and adds it to its engineering capital alongside reusable libraries, infrastructure, and a knowledge base. Later projects reuse and refine these resources.
+    Need["Identify a<br/>recurring need"] ----> Build["Build for reuse"]
+
+    subgraph Capital["Engineering capital"]
+        direction TB
+        Solution["New solution"]
+        Libraries["Reusable libraries"]
+        Infrastructure["Infrastructure"]
+        Knowledge["Knowledge base"]
+        Solution ~~~ Infrastructure
+        Libraries ~~~ Knowledge
+    end
+
+    Build ----> Capital
+    Capital ------->|Reuse| Projects["Later projects"]
+    Projects ------->|Refine| Capital
+```
 
 ## The Widening Gap
 
@@ -115,7 +165,12 @@ These are neither mutually exclusive categories nor necessarily successive stage
 
 Consider something as mundane as keeping up with the scientific literature. One could use AI to find and summarise relevant papers, engineer an automated pipeline for literature discovery and classification, or engineer reusable retrieval and ranking capabilities that both human and agentic AI could leverage across research domains.
 
-In addition, access to AI and infrastructure also vary across individuals and organisations and can be a contributing factor to how AI is used. For example, there is a considerable difference between interacting with AI through a web-based chat interface, running a coding agent locally within individual sessions, and operating a remote server-hosted agent with a persistent execution environment, dedicated computational resources and scheduled workflows.
+In addition, access to AI and infrastructure also vary across individuals and organisations and can be a contributing factor to how AI is used. For example, there is a considerable difference between:
+- interacting with AI through a web-based chat interface,
+- running a coding agent locally within individual sessions, and
+- operating a remote server-hosted agent with a persistent execution environment, dedicated computational resources and scheduled workflows.
+
+
 
 ## Conclusion
 - Revisit the opening quotations in light of my experiences throughout 2026.

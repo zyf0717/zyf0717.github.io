@@ -51,3 +51,7 @@
 {% if page.plotly %}
 <script defer src="{{ '/assets/lib/plotly/plotly-cartesian-4.1.1.min.js' | relative_url }}"></script>
 {% endif %}
+{% if page.mermaid %}
+<script defer src="{{ '/assets/lib/mermaid/mermaid-12.4.1.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/mermaid.js' | relative_url }}?v={{ asset_version | url_encode }}"></script>
+{% endif %}

@@ -42,6 +42,12 @@ Both HARD-51 articles use `_data/hard51.csv`. Each row records the repository,
 the task ID from Scale's HARD-51 manifest at `66f92766`, and each model's
 number of passing runs. The chart and the HTML table use those same counts.
 
+## Mermaid diagrams
+
+Set `mermaid: true` in the post's front matter and write diagrams in `mermaid`
+fenced code blocks. The self-hosted Mermaid bundle in `assets/lib/mermaid/`
+loads only on pages that opt in.
+
 ## Photography
 
 Each entry requires `id`, `title`, a quoted publication `date` (`YYYY-MM-DD`), and

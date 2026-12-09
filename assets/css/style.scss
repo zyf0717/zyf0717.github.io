@@ -143,6 +143,11 @@ h3,
   font-size: 1.375rem;
 }
 
+.mermaid-diagram {
+  margin-bottom: $spacing-unit * .5;
+  text-align: center;
+}
+
 .page-content:has(> .wrapper > .archive-year) {
   padding-top: 0.75rem;
 }
