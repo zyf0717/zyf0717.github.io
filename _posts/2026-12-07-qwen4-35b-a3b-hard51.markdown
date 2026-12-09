@@ -28,7 +28,7 @@ I scored one attempt per task at each effort level (51 graded trials per setting
 | Setting | Value |
 | --- | --- |
 | Hardware | Beelink GTi13 running Ubuntu 26.04 LTS with an Intel Core i9-13900HK, a GeForce RTX 4070 Ti (12 GB), and 64 GB of DDR5-5200 RAM (2 × 32 GB) |
-| Model and server | Strata, reporting `qwen4-35b-a3b-ud-iq4_xs` as the served model |
+| Model and server | Strata engine `0.1.75.1` (Linux x86-64, CUDA 13), serving `qwen4-35b-a3b-ud-iq4_xs` |
 | Context and scheduling | 262,144-token server context, one inference slot |
 | Speculative decoding | Suffix lookup |
 | Sampling | Temperature `1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, presence penalty `0.0`, repetition penalty `1.0` |
@@ -47,8 +47,11 @@ I pooled the Strata timings recorded by mini-swe-agent for the 51 final graded a
 | Median output tokens per request | 182 | 275 |
 | Prompt tokens reused from cache | 98.57% | 98.97% |
 | Suffix lookup draft acceptance | 48.29% | 44.63% |
+| Native Multi-Token Prediction (MTP) layer loaded | No | No |
 
-*Update (December 7): Unsloth measured faster decoding with the updated MTP weights. This improvement is not captured in the above. [Qwen’s weight update](https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d) · [Unsloth’s benchmark](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/main/MTP/README.md#benchmarks-updated-mtp-dec-7-vs-previous)*
+Note: The Strata launcher reported `Drafting: MTP` during the benchmark. The engine started with `--spec 2` and used suffix lookup alone (i.e. no MTP drafting) in both runs.
+
+*Compared with suffix lookup alone, decode throughput rose by about 18% with Qwen’s latest MTP properly enabled ([`e45bb95`](https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e45bb9529f2e6c3f4c2c91984926a3e1619f296d)) and 27% with [DFlash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).*
 
 ## HARD-51 Evaluation
 
