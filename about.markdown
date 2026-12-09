@@ -23,7 +23,6 @@ My photography focuses on birds and other wildlife. Browse my [software projects
 
 ## Agentic AI and model evaluation
 
-- [Qwen4-35B-A3B on HARD-51]({% post_url 2026-12-07-qwen4-35b-a3b-hard51 %})
 - [Halogen Qwen3.8-Flash-Next on HARD-51]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
 - [Harnessed, Not Handcuffed: The Design Tension in Agentic AI]({% post_url 2026-07-08-harnessed-not-handcuffed %})
 - [Judgement in the Era of Agentic AI]({% post_url 2026-07-02-judgement-agentic-ai %})
