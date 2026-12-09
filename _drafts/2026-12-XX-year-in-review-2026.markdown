@@ -38,7 +38,6 @@ At the same time, I created [lwbgt](https://github.com/zyf0717/lwbgt) as an atte
 In the same spirit, I recently also built [rccwbgt](https://github.com/zyf0717/rccwbgt) around a shared C kernel for three other outdoor WBGT models (RCCD167L, RCCD207, and RCC-NWS), and made it available on [PyPI](https://pypi.org/project/rccwbgt/), [R-universe](https://zyf0717.r-universe.dev/rccwbgt), and [npm](https://www.npmjs.com/package/rccwbgt).
 
 ### Other notable software work
-
 - Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/) (still in internal-testing phase), alongside its supporting services and integrations.
 - Engineering an automated pipeline for heat-health content discovery, classification, enrichment, curation and publication.
 - Integrating agentic workflows into new and existing software systems and building supporting retrieval tools, including [context-service](https://github.com/zyf0717/context-service) for project-scoped search and [reranker-service](https://github.com/zyf0717/reranker-service) for ranking search results by relevance.
@@ -55,7 +54,6 @@ In the same spirit, I recently also built [rccwbgt](https://github.com/zyf0717/r
 ### Essays
 
 Between May and July, I wrote five essays exploring what the rise of agentic AI means for software engineering and beyond:
-
 - [Day-1 vs. Day-2 in the Era of Agentic AI]({% post_url 2026-05-07-day1-vs-day2-agentic-ai %})
 - [Autonomy is Overrated: Human Staffing vs. Agentic AI]({% post_url 2026-05-22-autonomy-is-overrated %})
 - [The Marginal Economics of Agentic AI]({% post_url 2026-06-09-marginal-economics-agentic-ai %})
@@ -65,29 +63,61 @@ Between May and July, I wrote five essays exploring what the rise of agentic AI 
 As it turns out, I spent the intervening seven months actively engineering under the conditions I had been theorising about.
 
 ## Engineering Beyond Code
-- Changes in engineering practice: spec-driven development (e.g. dev branch of [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools)), experimentation, verification and abandonment.
-- Changes in engineering scope: previously impractical projects becoming feasible; implementation as a means of exploration.
-- Persistent engineering difficulties: correctness, integration, operational ownership and external accountability.
-- What practical experience confirmed or changed about my earlier thinking.
 
-One of the problems spec-driven development aims to solve is the guesswork that comes with vague prompts, by making the intended behaviour explicit before a coding agent starts the actual implementation. I put this into practice in [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools) (see `specs/` on dev branch), which allowed me to make architectural decisions despite only rudimentary familiarity with BLE protocols, courtesy of [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp).
+### Spec-driven development
 
-A separate question came up when I considered how to distribute the package. Because Polar’s official parser is part of its separately licensed BLE SDK, I purposefully architected to keep recording and raw data retrieval independent of the SDK and ship them under Apache 2.0. Users who want to decode recordings obtain the SDK under Polar’s licence and build the optional decoder locally. Ultimately, this package was distributed via [PyPI](https://pypi.org/project/polar-ble-tools/).
+One of the problems spec-driven development aims to solve is the guesswork that comes with vague prompts, by making the intended behaviour explicit before a coding agent starts the actual implementation.
 
-## Meta-Engineering
-- Engineering for future engineering capability and capacity.
-- Accumulating engineering capital through infrastructure, tooling, knowledge and reusable capabilities.
-- Reinvesting productivity gains into future productivity.
-- The potential for compounding returns, and the associated opportunity and maintenance costs.
+I put this into practice in [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl), an independent Julia implementation of published heat-stress models, purposely designed to test the capabilities of ChatGPT Codex at that time. Major decisions were recorded in `specs/` before implementation, ranging from package architecture and choice of equations to how the solver finds and validates its roots.
+
+The same could be said of [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools), where `specs/` on dev branch was promoted to `docs/` upon completion. This process allowed me to make architectural decisions despite only rudimentary familiarity with BLE protocols, courtesy of [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp).
+
+### Rapid experimentation
+
+Of course, not every repository has to be spec-driven, especially in situations the requirements only become clear after an experiment. Such situations usually call for rapid experimentation, prototyping, or pilots.
+- In [Chess Lab](https://github.com/zyf0717/chess-lab), I tried giving the LLM tactical motifs alongside Stockfish analysis and dropped the prototype when the extra detail came with more factual errors and longer response times.
+- The [HeatStressBench](https://github.com/zyf0717/HeatStressBench) pilot used NASA POWER data for a limited set of locations and found substantial differences between Liljegren implementations, prompting me to create [liljegren-wbgt-analysis](https://github.com/zyf0717/liljegren-wbgt-analysis) to see how widespread those differences were on a global ERA5 grid and how often they changed heat-safety classifications.
+
+### Licensing
+
+Engineering [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools) with public release in mind raised a licensing question, which ended up shaping the package’s entire architecture. Because Polar’s official parser is part of its separately licensed BLE SDK, I had to intentionally architect to keep recording and raw data retrieval independent of the SDK and ship them under Apache 2.0. Users who want to decode recordings obtain the SDK under Polar’s licence and build the optional decoder locally. Ultimately, this package was distributed via [PyPI](https://pypi.org/project/polar-ble-tools/).
+
+### Engineering capital
+
+With much of the work involved in writing code now delegated to agents, I find myself devoting more effort to accumulating what I would call *engineering capital*.
+
+This is nothing new in software engineering — we have long invested in building reusable libraries, automating workflows, establishing shared infrastructure and codifying technical knowledge. But with the marginal cost of writing code having fallen off a cliff, the economics of making such investments have become considerably more favourable.
+
+For example, beyond standardisation, packages like [lwbgt](https://github.com/zyf0717/lwbgt) and [rccwbgt](https://github.com/zyf0717/rccwbgt) are fundamentally about reducing the cognitive load of future engineers, human or agentic, by packaging and disseminating established and validated solutions behind well-defined interfaces.
+
+Similarly, [context-service](https://github.com/zyf0717/context-service) and [reranker-service](https://github.com/zyf0717/reranker-service) were deliberately engineered as extremely lightweight standalone services so that retrieval and relevance ranking capabilities could be reused across projects, without having to re-engineer the same capabilities for each application.
+
+Engineering capital also extends to the underlying infrastructure. Throughout the year, I have invested considerably in establishing my own LLM inference infrastructure, remotely accessible development environments, and persistent execution environments for agents.
+
+Equally valuable has been the technical knowledge gained in the process, particularly in evaluating, deploying and optimising LLMs, inference engines and agent harnesses. These involve engineering decisions spanning hardware constraints, memory allocation, inference performance, model capabilities and operational reliability — even when much of the deployment is handled by agents!
+
+Over the course of the year, there has been a substantial shift in my mindset: which of the capabilities being developed can and *should* be made reusable or even distributed? This increasingly informs my architectural decisions.
+
+The returns on these investments can compound. Each successive engineering feat has an increasingly mature collection of reusable artefacts, infrastructure and accumulated technical knowledge to draw upon, and can itself contribute to further expanding that engineering capital.
 
 ## The Widening Gap
-- Personal observations of divergent outcomes despite increasingly accessible AI capabilities.
-- Democratisation of coding versus differential accumulation of engineering capability.
-- Supporting and contradictory empirical evidence.
-- Potential implications for individuals and organisations.
+
+Which brings me to my next major observation: the increasingly apparent distinction between individuals and organisations that *use* AI, those that *engineer with* AI, and those that engineer systems *for* AI.
+
+These are neither mutually exclusive categories nor necessarily successive stages of AI adoption. The distinction lies in the nature and persistence of the returns derived from AI.
+
+| | Use AI | Engineer with AI | Engineer for AI |
+|---|---|---|---|
+| Objective | Complete tasks | Build capabilities | Improve agent capabilities |
+| Typical output | Answers, analyses, content | Libraries, applications, automated workflows | Harnesses, tools, retrieval systems, execution environments |
+| Productivity gains | Immediate | Potentially cumulative | Potentially multiplicative |
+| Engineering capital | Incidental | Deliberately accumulated | Used to enhance further capital accumulation |
+
+Consider something as mundane as keeping up with the scientific literature. One could use AI to find and summarise relevant papers, engineer an automated pipeline for literature discovery and classification, or engineer reusable retrieval and ranking capabilities that both human and agentic AI could leverage across research domains.
+
+In addition, access to AI and infrastructure also vary across individuals and organisations and can be a contributing factor to how AI is used. For example, there is a considerable difference between interacting with AI through a web-based chat interface, running a coding agent locally within individual sessions, and operating a remote server-hosted agent with a persistent execution environment, dedicated computational resources and scheduled workflows.
 
 ## Conclusion
-
 - Revisit the opening quotations in light of my experiences throughout 2026.
 - The changing allocation and expanding scope of engineering effort.
 
