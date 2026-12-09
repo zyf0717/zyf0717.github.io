@@ -1,7 +1,8 @@
 <style>
   .hard51-repositories {
     --pass: #2ea043;
-    --mixed: #c18417;
+    --two-passes: #a58b00;
+    --one-pass: #d96c20;
     --fail: #e32727;
     margin: 0 0 1rem;
     padding: 14px 16px 10px;
@@ -42,20 +43,22 @@
 </style>
 
 {% if include.model == 'halogen' %}
-  {% assign runs = 2 %}
-  {% assign description = 'Passing verdicts by repository across both runs' %}
+  {% assign runs = 3 %}
+  {% assign description = 'Passing verdicts by repository across three runs' %}
+  {% assign outcome_colors = '--fail,--one-pass,--two-passes,--pass' | split: ',' %}
 {% else %}
   {% assign runs = 1 %}
   {% assign description = 'Passing verdicts by repository at xhigh' %}
+  {% assign outcome_colors = '--fail,--pass' | split: ',' %}
 {% endif %}
 <figure class="hard51-repositories" id="{{ include.model }}-hard51-repositories">
   <figcaption>
     <span>HARD-51 outcomes by repository{% if runs == 1 %} at xhigh{% endif %}</span>
     <span>
-      {% if runs == 2 %}
-        <span class="outcome" style="--outcome-color: var(--pass)">2/2 passes</span>
-        <span class="outcome" style="--outcome-color: var(--mixed)">1/2 passes</span>
-        <span class="outcome" style="--outcome-color: var(--fail)">0/2 passes</span>
+      {% if runs > 1 %}
+        {% for color in outcome_colors reversed %}
+          <span class="outcome" style="--outcome-color: var({{ color }})">{{ runs | minus: forloop.index0 }}/{{ runs }} passes</span>
+        {% endfor %}
       {% else %}
         <span class="outcome" style="--outcome-color: var(--pass)">Pass</span>
         <span class="outcome" style="--outcome-color: var(--fail)">Fail</span>
@@ -91,7 +94,7 @@
     const table = figure.querySelector('table');
     const style = getComputedStyle(figure);
     const runs = {{ runs }};
-    const colors = (runs === 2 ? ['--fail', '--mixed', '--pass'] : ['--fail', '--pass'])
+    const colors = {{ outcome_colors | jsonify }}
       .map(name => style.getPropertyValue(name).trim());
     const results = Array.from(table.tBodies[0].rows, row => {
       const [repository, score] = row.cells;
@@ -104,8 +107,8 @@
     const tasks = results.flatMap(({name, tasks}, row) =>
       tasks.map((task, index) => ({...task, row, index, name}))
     );
-    const verdicts = runs === 2
-      ? [0, 1, 2].map(passes => `${passes} of 2 runs passed`)
+    const verdicts = runs > 1
+      ? colors.map((_, passes) => `${passes} of ${runs} runs passed`)
       : ['xhigh · Fail', 'xhigh · Pass'];
 
     const trace = {

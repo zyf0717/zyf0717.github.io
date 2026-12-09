@@ -1,8 +1,14 @@
+{% assign halogen_passes = 0 %}
+{% for task in site.data.hard51 %}
+  {% assign halogen_passes = halogen_passes | plus: task.halogen %}
+{% endfor %}
+{% assign halogen_verdicts = site.data.hard51.size | times: 3 %}
+{% assign halogen_rate = halogen_passes | times: 100.0 | divided_by: halogen_verdicts | round: 2 %}
 <figure>
-  <div id="hard51-leaderboard-chart" role="img" aria-label="HARD-51 resolve rates. Local Halogen Flash Next passed 86 of 102 final task verdicts across two runs, or 84.31%.{% if include.show_qwen4 %} Local Qwen4-35B-A3B passed 42 of 51 tasks at xhigh, or 82.35%.{% endif %} The published scores shown range from 56.90% to 98.00%."></div>
+  <div id="hard51-leaderboard-chart" role="img" aria-label="HARD-51 resolve rates. Local Halogen Flash Next passed {{ halogen_passes }} of {{ halogen_verdicts }} final task verdicts across three runs, or {{ halogen_rate }}%.{% if include.show_qwen4 %} Local Qwen4-35B-A3B passed 42 of 51 tasks at xhigh, or 82.35%.{% endif %} The published scores shown range from 56.90% to 98.00%."></div>
   <figcaption style="margin-top: 0.75rem; font: inherit; font-size: 0.875em; font-style: italic; text-align: center;">
     SWE-bench Pro V2 HARD-51 resolve rates<br>
-    Local results and Scale’s published scores through rank 15 as of <time datetime="2026-12-07">7 December 2026</time>.
+    Local results alongside Scale’s top 15 scores from <time datetime="2026-12-07">7 December 2026</time>.
   </figcaption>
 </figure>
 
@@ -21,8 +27,8 @@
       ['Kimi K3', 88.20, 'mini-swe-agent · max'],
       ['GPT-5.6 Terra', 86.30, 'Codex · xhigh'],
       ['Inkling 2 Small', 86.27, 'mini-swe-agent · xhigh'],
+      ['Halogen Flash Next (local)', 100 * {{ halogen_passes }} / {{ halogen_verdicts }}, '{{ halogen_passes }} of {{ halogen_verdicts }} passing verdicts across three runs · mini-swe-agent · xhigh', true],
       ['MiniMax M3.1 Flash', 84.31, 'mini-swe-agent · xhigh'],
-      ['Halogen Flash Next (local)', 100 * 86 / 102, '86 of 102 passing verdicts across two runs · mini-swe-agent · xhigh', true],
       ['GLM 5.3', 84.30, 'mini-swe-agent · max'],
       ['GPT-5.6 Sol', 82.40, 'Codex · xhigh'],
       ['Muse Spark Open', 82.35, 'mini-swe-agent · xhigh'],
