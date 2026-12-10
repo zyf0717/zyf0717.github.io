@@ -41,7 +41,7 @@ All three runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe
 | Output budget | 16,384 tokens by default, 65,536-token server cap, no per-request override |
 | Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6`. |
 | Task resources | 1 vCPU and 4 GiB of memory per task spec. Element Web `66d0b31` used 8 GiB for its scored trial in each run. |
-| Scheduling | Two to three concurrent trials |
+| Scheduling | Two to three concurrent tasks |
 | Agent limits | 125 minutes of agent time and 60 minutes per model request. The recorded mini-swe-agent configuration had its step limit disabled. |
 
 <details>
@@ -54,7 +54,31 @@ ghcr.io/peonist-ai/halogen-flash-server@sha256:382e8296ff68fcd7deda7847a3bf4b558
 ghcr.io/peonist-ai/halogen-flash-server@sha256:c91a93e828ea74f319bb2cab0906e50f9dc757508bb3fb88c2efaf67fc766090</code></pre>
 </details>
 
-## Harness Failures and Recovery
+<details class="post-disclosure" id="inference-throughput" markdown="1">
+<summary><h2>Inference Throughput</h2></summary>
+
+| Metric | 27 Nov (`0.20.7`) | 6 Dec (`0.21.0`) | 9 Dec (`0.22.4`) |
+| --- | ---: | ---: | ---: |
+| Concurrent tasks in the main wave | 2–3 | 3 | 3 |
+| Estimated combined decode while active | **65.8 tok/s** | **76.5 tok/s** | **75.4 tok/s** |
+| Output over elapsed wall time | 31.7 tok/s | 47.7 tok/s | 67.9 tok/s |
+| Per-request decode, pooled by decode time | 45.1 tok/s | 37.0 tok/s | 36.4 tok/s |
+| Fresh prompt prefill, pooled by prefill time | 1,153 tok/s | 1,111 tok/s | 1,030 tok/s |
+| Elapsed wall time | 28h 15m 43s | 18h 21m 31s | 12h 48m 30s |
+| Model requests | 4,016 | 4,085 | 4,144 |
+| Total prompt tokens | 312,204,139 | 315,609,887 | 319,637,800 |
+| Prompt tokens reused from cache | 308,855,749 (98.93%) | 312,171,085 (98.91%) | 316,303,012 (98.96%) |
+| Fresh prompt tokens | 3,348,390 | 3,438,802 | 3,334,788 |
+| Generated tokens | 3,220,959 | 3,153,778 | 3,132,853 |
+
+Each column uses the 51 scored attempts for that run. Combined decode counts the wall time when at least one benchmark request was decoding. Elapsed wall time spans the first scored attempt’s start to the last one’s finish, including container image downloads, setup, tool calls, verification, and any recovery gaps within that interval. [Timing aggregation](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
+
+The 9 December run gives the cleanest timing measurement, with little competing inference traffic and zero infrastructure errors.
+
+</details>
+
+<details class="post-disclosure" id="harness-failures-and-recovery" markdown="1">
+<summary><h2>Harness Failures and Recovery</h2></summary>
 
 - **LiteLLM crashes.** Agents crashed in native code on LiteLLM `1.111.0`. I pinned it to `1.108.18` with `UV_CONSTRAINT` and kept the pin for subsequent trials.
 - **Model request timeouts.** GOST timed out waiting for Halogen responses. I raised its response-header timeout from 15 seconds to 60 minutes and used a host Unix-socket relay during recovery.
@@ -62,6 +86,8 @@ ghcr.io/peonist-ai/halogen-flash-server@sha256:c91a93e828ea74f319bb2cab0906e50f9
 - **Element Web out of memory.** Task `66d0b31` exhausted its 4 GiB limit in the first two runs. I reran the agent and verifier at 8 GiB. Each recovered patch passed all 63 required tests in a fresh container. I used 8 GiB from the start in the third run.
 
 [Recovery notes](https://github.com/zyf0717/agent-evals/blob/main/records/hard51-20261127.md)
+
+</details>
 
 <details class="post-disclosure" id="failure-review" markdown="1">
 <summary><h2>Failure Review</h2></summary>
