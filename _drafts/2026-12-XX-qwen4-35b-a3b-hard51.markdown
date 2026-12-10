@@ -1,7 +1,7 @@
 ---
 plotly: true
 title: "Qwen4-35B-A3B with an RTX 4070 Ti: HARD-51 and inference performance"
-date: 2026-12-07 10:00:00 +0800
+date: 2026-12-XX XX:XX:00 +0800
 tags: [agentic-ai, local-llms, qwen4-35b-a3b, swe-bench-pro-v2, strata, rtx-4070-ti]
 description: "On a Beelink GTi13 with an RTX 4070 Ti, Qwen4-35B-A3B (UD-IQ4_XS) solved 41/51 HARD-51 tasks at high and 42/51 at xhigh. Strata decoded at 128.5 and 123.3 tokens/s, respectively."
 ---

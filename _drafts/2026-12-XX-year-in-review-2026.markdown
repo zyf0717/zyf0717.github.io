@@ -152,25 +152,44 @@ flowchart TB
 
 ## The Widening Gap
 
-Which brings me to my next major observation: the increasingly apparent distinction between individuals and organisations that *use* AI, those that *engineer with* AI, and those that engineer systems *for* AI.
+Which brings me to two observations:
+- The increasingly apparent distinction between individuals and organisations that *use* AI, those that work *with* AI, and those that build *for* AI.
+- The accessibility gap between those with little or basic access, and those with extensive access to agentic AI.
 
-These are neither mutually exclusive categories nor necessarily successive stages of AI adoption. The distinction lies in the nature and persistence of the returns derived from AI.
+<table class="ai-utilisation-matrix" aria-label="AI utilisation by level of access">
+  <caption>Utilisation</caption>
+  <colgroup>
+    <col class="accessibility-axis" span="2">
+    <col span="3">
+  </colgroup>
+  <thead>
+    <tr>
+      <td colspan="2"></td>
+      <th scope="col">Use AI</th>
+      <th scope="col">Work with AI</th>
+      <th scope="col">Build for AI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="rowgroup" rowspan="2"><span>Accessibility</span></th>
+      <th scope="row"><span>Extensive</span></th>
+      <td>Assistance across many tasks</td>
+      <td>AI support across several workflows</td>
+      <td>Shared tools and knowledge across workflows</td>
+    </tr>
+    <tr>
+      <th scope="row"><span>Limited</span></th>
+      <td>Assistance on selected tasks</td>
+      <td>AI support at a specific step</td>
+      <td>Lightweight tools or reference material</td>
+    </tr>
+  </tbody>
+</table>
 
-| | Use AI | Engineer with AI | Engineer for AI |
-|---|---|---|---|
-| Objective | Complete tasks | Build capabilities | Improve agent capabilities |
-| Typical output | Answers, analyses, content | Libraries, applications, automated workflows | Harnesses, tools, retrieval systems, execution environments |
-| Productivity gains | Immediate | Potentially cumulative | Potentially multiplicative |
-| Engineering capital | Incidental | Deliberately accumulated | Used to enhance further capital accumulation |
+To be clear, none of these categories are mutually exclusive or necessarily successive stages of AI adoption.
 
-Consider something as mundane as keeping up with the scientific literature. One could use AI to find and summarise relevant papers, engineer an automated pipeline for literature discovery and classification, or engineer reusable retrieval and ranking capabilities that both human and agentic AI could leverage across research domains.
-
-In addition, access to AI and infrastructure also vary across individuals and organisations and can be a contributing factor to how AI is used. For example, there is a considerable difference between:
-- interacting with AI through a web-based chat interface,
-- running a coding agent locally within individual sessions, and
-- operating a remote server-hosted agent with a persistent execution environment, dedicated computational resources and scheduled workflows.
-
-
+Tying back to the compounding of engineering capital,
 
 ## Conclusion
 - Revisit the opening quotations in light of my experiences throughout 2026.
