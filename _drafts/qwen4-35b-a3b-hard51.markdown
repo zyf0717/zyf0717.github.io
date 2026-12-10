@@ -98,7 +98,7 @@ Scale uses its own evaluation protocol, and its published scores include multipl
 Halogen Flash Next averaged 43.3 passes out of 51 across three runs, slightly ahead of Qwen4-35B-A3B. Each model solved tasks the other missed. [Halogen Flash Next run results]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
 
 <details class="post-disclosure" id="failure-review" markdown="1">
-<summary><h2>Per-task failure details</h2></summary>
+<summary><h2>Per-task failure <span class="disclosure-end">details</span></h2></summary>
 
 | Task | Failed at | What failed |
 | --- | --- | --- |

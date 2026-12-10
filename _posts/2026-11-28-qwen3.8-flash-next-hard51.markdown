@@ -55,7 +55,7 @@ ghcr.io/peonist-ai/halogen-flash-server@sha256:c91a93e828ea74f319bb2cab0906e50f9
 </details>
 
 <details class="post-disclosure" id="inference-throughput" markdown="1">
-<summary><h2>Inference Throughput</h2></summary>
+<summary><h2>Inference <span class="disclosure-end">Throughput</span></h2></summary>
 
 | Metric | 27 Nov (`0.20.7`) | 6 Dec (`0.21.0`) | 9 Dec (`0.22.4`) |
 | --- | ---: | ---: | ---: |
@@ -78,7 +78,7 @@ The 9 December run gives the cleanest timing measurement, with little competing 
 </details>
 
 <details class="post-disclosure" id="harness-failures-and-recovery" markdown="1">
-<summary><h2>Harness Failures and Recovery</h2></summary>
+<summary><h2>Harness Failures and <span class="disclosure-end">Recovery</span></h2></summary>
 
 - **LiteLLM crashes.** Agents crashed in native code on LiteLLM `1.111.0`. I pinned it to `1.108.18` with `UV_CONSTRAINT` and kept the pin for subsequent trials.
 - **Model request timeouts.** GOST timed out waiting for Halogen responses. I raised its response-header timeout from 15 seconds to 60 minutes and used a host Unix-socket relay during recovery.
@@ -90,7 +90,7 @@ The 9 December run gives the cleanest timing measurement, with little competing 
 </details>
 
 <details class="post-disclosure" id="failure-review" markdown="1">
-<summary><h2>Failure Review</h2></summary>
+<summary><h2>Failure <span class="disclosure-end">Review</span></h2></summary>
 
 ### Failed in all three runs
 

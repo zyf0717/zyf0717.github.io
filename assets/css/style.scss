@@ -157,7 +157,6 @@ h3,
   > summary {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
     min-height: 44px;
     cursor: pointer;
 
@@ -165,28 +164,37 @@ h3,
       display: none;
     }
 
-    &::after {
-      content: "";
-      flex: none;
-      width: 0.45rem;
-      height: 0.45rem;
-      border-right: 2px solid $brand-color-dimmed;
-      border-bottom: 2px solid $brand-color-dimmed;
-      transform: rotate(-45deg);
-    }
-
     > h2 {
       margin: 0;
     }
   }
+}
 
-  &[open] > summary::after {
-    transform: rotate(45deg);
-  }
+.archive-year > summary::after,
+.post-disclosure > summary .disclosure-end::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid $brand-color-dimmed;
+  border-bottom: 2px solid $brand-color-dimmed;
+  transform: rotate(-45deg);
+}
+
+.archive-year[open] > summary::after,
+.post-disclosure[open] > summary .disclosure-end::after {
+  transform: rotate(45deg);
 }
 
 .archive-year {
   scroll-margin-top: 1.5rem;
+
+  > summary {
+    gap: 0.75rem;
+
+    &::after {
+      flex: none;
+    }
+  }
 
   + .archive-year {
     margin-top: 1.25rem;
@@ -199,6 +207,16 @@ h3,
 
 .post-disclosure {
   margin-top: $spacing-unit;
+
+  > summary .disclosure-end {
+    white-space: nowrap;
+
+    &::after {
+      display: inline-block;
+      margin-inline-start: 0.75rem;
+      vertical-align: middle;
+    }
+  }
 
   &[open] > summary {
     margin-bottom: $spacing-unit * 0.5;
