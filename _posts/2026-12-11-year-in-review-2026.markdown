@@ -170,7 +170,7 @@ There is also the question of accessibility, because there are considerable diff
 
 {% include ai-capability-trajectories.html %}
 
-*The delayed payoff shown here echoes the Productivity J-Curve ([Brynjolfsson, Rock and Syverson (2021)](https://www.aeaweb.org/articles?id=10.1257/mac.20180386)).*
+*The delayed payoff shown here echoes the Productivity J-Curve ([Brynjolfsson et al. (2021)](https://www.aeaweb.org/articles?id=10.1257/mac.20180386)).*
 
 How people and organisations use AI plus the infrastructure they can access shape what they can build. Such differences can widen over time as the tools and workflows they build today lay the foundation for what they build next.
 
