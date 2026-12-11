@@ -21,14 +21,19 @@ My photography focuses on birds and other wildlife. Browse my [software projects
 - [Not all WBGTs are equal]({% post_url 2026-12-07-not-all-wbgts-are-equal %}) (EarthArXiv preprint)
 - [The Heat Illness Avatar](https://doi.org/10.21203/rs.3.rs-10158505/v1) (Research Square preprint)
 
-## Agentic AI and model evaluation
+## Agentic AI
 
-- [Halogen Qwen3.8-Flash-Next on HARD-51]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
+- [Year in Review (2026): Engineering in the Era of Agentic AI]({% post_url 2026-12-11-year-in-review-2026 %})
 - [Harnessed, Not Handcuffed: The Design Tension in Agentic AI]({% post_url 2026-07-08-harnessed-not-handcuffed %})
 - [Judgement in the Era of Agentic AI]({% post_url 2026-07-02-judgement-agentic-ai %})
 - [The Marginal Economics of Agentic AI]({% post_url 2026-06-09-marginal-economics-agentic-ai %})
 - [Autonomy is Overrated: Human Staffing vs. Agentic AI]({% post_url 2026-05-22-autonomy-is-overrated %})
 - [Day-1 vs. Day-2 in the Era of Agentic AI]({% post_url 2026-05-07-day1-vs-day2-agentic-ai %})
+
+<!-- HARD-51 evaluations -->
+
+- [Qwen4-35B-A3B on HARD-51]({% post_url 2026-12-11-qwen4-35b-a3b-hard51 %})
+- [Halogen Qwen3.8-Flash-Next on HARD-51]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
 
 ## Systems and infrastructure
 
