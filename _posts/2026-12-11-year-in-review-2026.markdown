@@ -124,8 +124,11 @@ config:
     diagramPadding: 4
     minNodeWidth: 0
     padding: 4
-    rankSpacing: 18
-    nodeSpacing: 16
+    subGraphTitleMargin:
+      top: 4
+      bottom: 10
+    rankSpacing: 14
+    nodeSpacing: 18
     wrappingWidth: 140
 ---
 flowchart TB
