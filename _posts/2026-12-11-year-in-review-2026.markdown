@@ -1,9 +1,10 @@
 ---
 title: "Year in Review (2026): Engineering in the Era of Agentic AI"
-date: 2026-12-XX XX:XX:00 +0800
+date: 2026-12-11 11:15:00 +0800
 tags: [year-in-review, agentic-ai, engineering]
-description: "TBD"
+description: "A 2026 year in review of research software and agentic AI, including how coding agents shifted my work towards experiments, reusable tools, and infrastructure."
 mermaid: true
+plotly: true
 ---
 
 > Coding is virtually solved.
@@ -26,7 +27,7 @@ This distinction serves as the backdrop to this review post: what does engineeri
 
 ### Research
 
-My first manuscript actully began with a code review in July. My co-worker had pointed out that processing 2 billion observations with [HeatStress](https://github.com/anacv/HeatStress) was taking days, even with parallel processing on a 24-core Intel Core Ultra 9 285K.
+My first manuscript actually began with a code review in July. My co-worker had pointed out that processing 2 billion observations with [HeatStress](https://github.com/anacv/HeatStress) was taking days, even with parallel processing on a 24-core Intel Core Ultra 9 285K.
 
 Thus the fork [HeatStressR](https://github.com/zyf0717/HeatStressR) was created, where the calculations were massively improved by processing observations in batches, vectorising the solver, and adding built-in support for parallel processing. This fork was also published as a [CRAN](https://doi.org/10.32614/CRAN.package.HeatStressR) package to make it easier for R users to discover and install.
 
@@ -55,20 +56,6 @@ flowchart LR
     B --> D["lwbgt<br/>Shared<br/>C kernel"] --> E["rccwbgt<br/>Same<br/>structure"]
 ```
 
-### Other notable software work
-- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/) (still in internal-testing phase), alongside its supporting services and integrations.
-- Engineering an automated pipeline for heat-health content discovery, classification, enrichment, curation and publication.
-- Integrating agentic workflows into new and existing software systems and building supporting retrieval tools, including [context-service](https://github.com/zyf0717/context-service) for project-scoped search and [reranker-service](https://github.com/zyf0717/reranker-service) for ranking search results by relevance.
-- Extending [llm-control-plane](https://github.com/zyf0717/llm-control-plane) with threaded RAG, conversation compaction, and URL retrieval workflows.
-- Testing whether ChatGPT Codex available at the time could implement heat-stress indices directly from the equations in the original papers. The result was [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl), an independent Julia library built almost entirely by Codex.
-- Implementing direct Bluetooth Low Energy communication with wearable devices, including on-device recording and data retrieval ([polar-ble-tools](https://github.com/zyf0717/polar-ble-tools)).
-- Building and maintaining the [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp) wearable app and its sensor integrations.
-- Contributing upstream to existing open-source software projects, including [OpenClaw](https://github.com/openclaw/openclaw/pull/190453) and [Bangle.js](https://github.com/espruino/BangleApps/pull/4259).
-- Developing and maintaining an automated bird-sighting notification service with distribution across multiple messaging platforms ([ebird-alerts](https://github.com/zyf0717/ebird-alerts)).
-- Building [Chess Lab](https://github.com/zyf0717/chess-lab), a Stockfish-powered Shiny Python chess workbench, and testing whether giving an LLM tactical motifs alongside engine analysis improved its commentary.
-
-> See also the [software page]({{ '/software/' | relative_url }}) for open-source contribution details.
-
 ### Essays
 
 Between May and July, I wrote five essays exploring what the rise of agentic AI means for software engineering and beyond:
@@ -86,21 +73,32 @@ As it turns out, I spent the intervening seven months actively engineering under
 
 One of the problems spec-driven development aims to solve is the guesswork that comes with vague prompts, by making the intended behaviour explicit before a coding agent starts the actual implementation.
 
-I put this into practice in [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl), an independent Julia implementation of published heat-stress models, purposely designed to test the capabilities of ChatGPT Codex at that time. Major decisions were recorded in `specs/` before implementation, ranging from package architecture and choice of equations to how the solver finds and validates its roots.
+I put this into practice in [HeatStress.jl](https://github.com/zyf0717/HeatStress.jl), an independent Julia implementation of published heat-stress models, purposely designed to test the capabilities of ChatGPT Codex at that time. Codex wrote almost all of the code. Major decisions were recorded in `specs/` before implementation, ranging from package architecture and choice of equations to how the solver finds and validates its roots.
 
-The same could be said of [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools), where `specs/` on dev branch was promoted to `docs/` upon completion. This process allowed me to make architectural decisions despite only rudimentary familiarity with BLE protocols, courtesy of [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp).
+I used the same approach for [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools), which uses Bluetooth Low Energy (BLE) for on-device recording and data retrieval from Polar wearables. I promoted `specs/` on the dev branch to `docs/` upon completion. This process allowed me to make architectural decisions despite only rudimentary familiarity with BLE protocols, courtesy of [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp).
 
 ### Rapid experimentation
 
 Of course, not every repository has to be spec-driven, especially in situations the requirements only become clear after an experiment. Such situations usually call for rapid experimentation, prototyping, or pilots.
-- In [Chess Lab](https://github.com/zyf0717/chess-lab), I tried giving the LLM tactical motifs alongside Stockfish analysis and dropped the prototype when the extra detail came with more factual errors and longer response times.
+- In [Chess Lab](https://github.com/zyf0717/chess-lab), my Shiny Python chess workbench, I tried giving the LLM tactical motifs alongside Stockfish analysis and dropped the prototype when the extra detail came with more factual errors and longer response times.
 - The [HeatStressBench](https://github.com/zyf0717/HeatStressBench) pilot used NASA POWER data for a limited set of locations and found substantial differences between Liljegren implementations, prompting me to create [liljegren-wbgt-analysis](https://github.com/zyf0717/liljegren-wbgt-analysis) to see how widespread those differences were on a global ERA5 grid and how often they changed heat-safety classifications.
 
-### Licensing
+### Other constraints
 
 Engineering [polar-ble-tools](https://github.com/zyf0717/polar-ble-tools) with public release in mind raised a licensing question, which ended up shaping the package’s entire architecture. Because Polar’s official parser is part of its separately licensed BLE SDK, I had to intentionally architect to keep recording and raw data retrieval independent of the SDK and ship them under Apache 2.0. Users who want to decode recordings obtain the SDK under Polar’s licence and build the optional decoder locally. Ultimately, this package was distributed via [PyPI](https://pypi.org/project/polar-ble-tools/).
 
-### Engineering capital
+### Other software work
+
+- Deploying and operating a self-hosted WordPress-based knowledge platform for the [GHHIN Southeast Asia Hub](https://ghhin-sea.heathealth.sg/) (still in internal-testing phase), alongside its supporting services and integrations.
+- Engineering an automated pipeline for heat-health content discovery, classification, enrichment, curation and publication.
+- Extending [llm-control-plane](https://github.com/zyf0717/llm-control-plane) with threaded RAG, conversation compaction, and URL retrieval workflows.
+- Building and maintaining the [CoreTemp](https://github.com/espruino/BangleApps/tree/master/apps/coretemp) wearable app and its sensor integrations.
+- Contributing upstream to existing open-source software projects, including [OpenClaw](https://github.com/openclaw/openclaw/pull/190453) and [Bangle.js](https://github.com/espruino/BangleApps/pull/4259).
+- Developing and maintaining an automated bird-sighting notification service with distribution across multiple messaging platforms ([ebird-alerts](https://github.com/zyf0717/ebird-alerts)).
+
+> Open-source contribution details are also summarised on the [software page]({{ '/software/' | relative_url }}).
+
+## Engineering Capital
 
 With much of the work involved in writing code now delegated to agents, I find myself devoting more effort to accumulating what I would call *engineering capital*.
 
@@ -108,7 +106,7 @@ This is nothing new in software engineering — we have long invested in buildin
 
 For example, beyond standardisation, packages like [lwbgt](https://github.com/zyf0717/lwbgt) and [rccwbgt](https://github.com/zyf0717/rccwbgt) are fundamentally about reducing the cognitive load of future engineers, human or agentic, by packaging and disseminating established and validated solutions behind well-defined interfaces.
 
-Similarly, [context-service](https://github.com/zyf0717/context-service) and [reranker-service](https://github.com/zyf0717/reranker-service) were deliberately engineered as extremely lightweight standalone services so that retrieval and relevance ranking capabilities could be reused across projects, without having to re-engineer the same capabilities for each application.
+Similarly, [context-service](https://github.com/zyf0717/context-service) and [reranker-service](https://github.com/zyf0717/reranker-service) were deliberately engineered as extremely lightweight standalone services so that project-scoped search and relevance ranking could be reused across projects, without having to re-engineer the same capabilities for each application.
 
 Engineering capital also extends to the underlying infrastructure. Throughout the year, I have invested considerably in establishing my own LLM inference infrastructure, remotely accessible development environments, and persistent execution environments for agents.
 
@@ -150,52 +148,35 @@ flowchart TB
     Projects ------->|Refine| Capital
 ```
 
+It is, however, also important to note that engineering capital can depreciate: reusable artefacts carry maintenance costs, infrastructure becomes obsolete, and technical knowledge loses relevance, and building for reuse prematurely can also be counterproductive. Cheaper engineering also makes redundant engineering cheaper.
+
 ## The Widening Gap
 
-Which brings me to two observations:
-- The increasingly apparent distinction between individuals and organisations that *use* AI, those that work *with* AI, and those that build *for* AI.
-- The accessibility gap between those with little or basic access, and those with extensive access to agentic AI.
+So what happens when individuals and organisations differ in how they capitalise on these opportunities?
 
-<table class="ai-utilisation-matrix" aria-label="AI utilisation by level of access">
-  <caption>Utilisation</caption>
-  <colgroup>
-    <col class="accessibility-axis" span="2">
-    <col span="3">
-  </colgroup>
-  <thead>
-    <tr>
-      <td colspan="2"></td>
-      <th scope="col">Use AI</th>
-      <th scope="col">Work with AI</th>
-      <th scope="col">Build for AI</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="rowgroup" rowspan="2"><span>Accessibility</span></th>
-      <th scope="row"><span>Extensive</span></th>
-      <td>Assistance across many tasks</td>
-      <td>AI support across several workflows</td>
-      <td>Shared tools and knowledge across workflows</td>
-    </tr>
-    <tr>
-      <th scope="row"><span>Limited</span></th>
-      <td>Assistance on selected tasks</td>
-      <td>AI support at a specific step</td>
-      <td>Lightweight tools or reference material</td>
-    </tr>
-  </tbody>
-</table>
+What I observe is an increasingly apparent distinction between individuals and organisations that *use* AI, those that engineer *with* AI, and those that build systems *for* AI. To be clear, these are neither mutually exclusive categories nor necessarily successive stages of AI adoption.
 
-To be clear, none of these categories are mutually exclusive or necessarily successive stages of AI adoption.
+|                | Use AI                     | Engineer with AI                             | Engineer for AI                                             |
+| -------------- | -------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| Objective      | Accomplish tasks           | Build capabilities                           | Improve agent capabilities                                  |
+| Typical output | Answers, analyses, content | Libraries, applications, automated workflows | Harnesses, tools, retrieval systems, execution environments |
+| Returns        | Immediate                  | Potentially cumulative                       | Potentially recursive                                       |
 
-Tying back to the compounding of engineering capital,
+Consider something as mundane as keeping up with the scientific literature. One could use AI to find and summarise relevant papers, or engineer an automated pipeline for literature discovery and classification, or even engineer reusable retrieval and ranking capabilities that could be leveraged by agents across different research domains.
+
+Productivity gain aside, each solution differs greatly in terms of the potential downstream impact.
+
+There is also the question of accessibility, because there are considerable differences between interacting with AI through a browser chat interface, running a coding agent locally within individual sessions, and operating a fleet of server-hosted agents with persistent execution environments, dedicated computational resources, and automated workflows.
+
+{% include ai-capability-trajectories.html %}
+
+How people and organisations use AI plus the infrastructure they can access shape what they can build. Such differences can widen over time as the tools and workflows they build today lay the foundation for what they build next.
 
 ## Conclusion
-- Revisit the opening quotations in light of my experiences throughout 2026.
-- The changing allocation and expanding scope of engineering effort.
 
-Regarding all those making wild declarations on the internet about how software engineering is dead, my view is that they fundamentally misunderstand what software engineering actually entails. Because typing out lines of code, while time-consuming, is actually the easier part of the job.
+Coming back to the opening quotes, I agree in the literal narrow sense that I spend much less time typing out code myself. But as demonstrated above, there is far more to software engineering than just writing code.
+
+Therefore, regarding all those making wild declarations on the internet about how software engineering is dead, my view is that they fundamentally misunderstand what software engineering actually entails. Because typing out lines of code, while time-consuming, is actually the easier part of the job.
 
 > If I was obsolete, how come I’m working so hard?
 >
@@ -205,4 +186,4 @@ Regarding all those making wild declarations on the internet about how software 
 >
 > — An anonymous Google software engineer, 5 December 2026
 
-If anything, I find this is quite possibly the most exciting time to be a software engineer.
+If anything, I actually find that there has never been a more interesting time to be a software engineer.

@@ -1,0 +1,100 @@
+<style>
+  .ai-capability-figure {
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+
+  .ai-capability-figure figcaption {
+    font: inherit;
+  }
+
+  .ai-capability-figure figcaption strong {
+    display: block;
+    font-size: clamp(1.125rem, 3vw, 1.375rem);
+  }
+
+  .ai-capability-figure em {
+    font-size: 0.875em;
+  }
+
+  #ai-capability-chart {
+    height: clamp(240px, 56vw, 360px);
+  }
+</style>
+
+<figure class="ai-capability-figure">
+  <figcaption>
+    <strong>Conceptual divergence in productive capability</strong>
+    <em>Illustrative trajectories</em>
+  </figcaption>
+  <div id="ai-capability-chart" role="img" aria-label="Three illustrative curves show productive capability rising over time as models improve. Use AI leads early and continues to rise as Engineer with AI overtakes it and Engineer for AI eventually leads."></div>
+  <em>Better models can lift all three trajectories. Whether they cross depends on setup effort, reuse, and ongoing costs.</em>
+</figure>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.Plotly) return;
+
+    const chart = document.getElementById('ai-capability-chart');
+    const time = Array.from({length: 61}, (_, index) => index / 60);
+    const start = 0.035;
+    const modelGain = 0.16;
+    // Negative curvature gives early gains that taper. Positive curvature gives gains that accelerate.
+    const trajectories = [
+      {name: 'Use AI', label: 'Use AI', end: 0.32, curvature: -4, light: '#a5413c', dark: '#ed8882'},
+      {name: 'Engineer with AI', label: 'Engineer<br>with AI', end: 0.53, curvature: 1.65, light: '#355c8a', dark: '#84b1e4'},
+      {name: 'Engineer for AI', label: 'Engineer<br>for AI', end: 0.96, curvature: 4.2, light: '#367043', dark: '#7bc58c'},
+    ];
+
+    const render = () => {
+      const {color, fontFamily} = getComputedStyle(chart);
+      const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      const axis = {
+        showticklabels: false,
+        dtick: 0.2,
+        gridcolor: 'rgba(127, 127, 127, 0.2)',
+        showline: true,
+        linecolor: color,
+        zeroline: false,
+        fixedrange: true,
+      };
+      const traces = trajectories.map(({name, end, curvature, [theme]: lineColor}) => {
+        const approachGain = end - start - modelGain;
+        const curveScale = Math.expm1(curvature);
+        return {
+          name,
+          type: 'scatter',
+          mode: 'lines',
+          x: time,
+          y: time.map(t => start + modelGain * t + approachGain * Math.expm1(curvature * t) / curveScale),
+          line: {color: lineColor, width: 3},
+          hoverinfo: 'name',
+        };
+      });
+      const annotations = trajectories.map(({label, end, [theme]: labelColor}) => ({
+        xref: 'paper', x: 1, xanchor: 'left', xshift: 8,
+        yref: 'y', y: end,
+        text: `<b>${label}</b>`,
+        font: {size: 13, color: labelColor},
+        align: 'left',
+        showarrow: false,
+      }));
+
+      Plotly.react(chart, traces, {
+        margin: {l: 42, r: 78, t: 12, b: 38},
+        font: {family: fontFamily, color},
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: 'transparent',
+        showlegend: false,
+        dragmode: false,
+        hovermode: 'closest',
+        xaxis: {...axis, range: [0, 1], title: {text: 'Time', standoff: 10}},
+        yaxis: {...axis, range: [0, 1.05], title: {text: 'Productive capability', standoff: 9}},
+        annotations,
+      }, {responsive: true, displayModeBar: false});
+    };
+
+    render();
+    document.addEventListener('site-theme-change', render);
+  });
+</script>
