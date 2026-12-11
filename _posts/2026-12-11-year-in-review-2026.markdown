@@ -169,16 +169,13 @@ Productivity gain aside, each solution differs greatly in terms of the potential
 There is also the question of accessibility, because there are considerable differences between interacting with AI through a browser chat interface, running a coding agent locally within individual sessions, and operating a fleet of server-hosted agents with persistent execution environments, dedicated computational resources, and automated workflows.
 
 {% include ai-capability-trajectories.html %}
-
 *The delayed payoff shown here echoes the Productivity J-Curve ([Brynjolfsson et al. (2021)](https://www.aeaweb.org/articles?id=10.1257/mac.20180386)).*
 
 How people and organisations use AI plus the infrastructure they can access shape what they can build. Such differences can widen over time as the tools and workflows they build today lay the foundation for what they build next.
 
 ## Conclusion
 
-Coming back to the opening quotes, I agree in the literal narrow sense that I spend much less time typing out code myself. But as demonstrated above, there is far more to software engineering than just writing code.
-
-Therefore, regarding all those making wild declarations on the internet about how software engineering is dead, my view is that they fundamentally misunderstand what software engineering actually entails. Because typing out lines of code, while time-consuming, is actually the easier part of the job.
+Having spent much of 2026 engineering under precisely these conditions, I find the wild declarations on the internet about the "end" of software engineering rather bizarre. My view is that many of those making such declarations fundamentally misunderstand what software engineering actually entails. For all the time it used to consume, writing code was, after all, the easier part of the job.
 
 > If I was obsolete, how come I’m working so hard?
 >
@@ -186,6 +183,8 @@ Therefore, regarding all those making wild declarations on the internet about ho
 
 > I no longer type code... I'm working twice as hard to produce thrice as much!
 >
-> — An anonymous Google software engineer, 5 December 2026
+> — Anonymous Google software engineer, 5 December 2026
 
-If anything, I actually find that there has never been a more interesting time to be a software engineer.
+Perhaps the greatest irony of my experience this year is that despite the unprecedented productivity gains, I have had to become considerably more selective about what I work on: there is seemingly no end to the experiments to run, ideas to explore, or engineering backlogs to clear. With more and more within reach, knowing what to prioritise, what to defer, and when to stop working has become a very deliberate part of my engineering practice.
+
+If anything, I personally believe there has never been a more interesting time to be a software engineer.
