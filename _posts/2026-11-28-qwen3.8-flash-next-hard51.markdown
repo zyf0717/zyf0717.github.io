@@ -1,4 +1,5 @@
 ---
+hard51_charts: true
 title:  "Halogen Qwen3.8-Flash-Next: 84.97% on HARD-51"
 date:   2026-11-28 21:00:00 +0800
 tags: [agentic-ai, qwen3.8-flash-next, halogen, swe-bench-pro-v2]
@@ -25,7 +26,7 @@ Halogen recorded **130 passes across 153 final task verdicts (84.97%)**. Of the 
 
 For reference, the combined score was between those of MiniMax M3.1 Flash (84.31%) and Inkling 2 Small (86.27%). Scale uses its own evaluation protocol, and the published scores include different agent harnesses. [Scale’s HARD leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard)
 
-{% include hard51-chart.html file="halogen-leaderboard.html" height=620 title="Halogen Flash Next compared with the HARD-51 leaderboard" %}
+{% include hard51-chart.html file="halogen-leaderboard.html" height=470 title="Halogen Flash Next compared with the HARD-51 leaderboard" %}
 
 ## Runtime Settings
 
