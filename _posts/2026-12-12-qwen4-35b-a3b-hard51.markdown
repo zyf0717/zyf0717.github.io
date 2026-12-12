@@ -1,33 +1,34 @@
 ---
 hard51_charts: true
 title: "Qwen4-35B-A3B with an RTX 4070 Ti: HARD-51 and inference performance"
-date: 2026-12-11 16:00:00 +0800
+date: 2026-12-12 17:00:00 +0800
+permalink: /jekyll/update/2026/12/11/qwen4-35b-a3b-hard51.html
 tags: [agentic-ai, local-llms, qwen4-35b-a3b, swe-bench-pro-v2, strata, rtx-4070-ti]
-description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 68.14% of HARD-51 trials at high and 84.31% at xhigh. On a Beelink GTi13 with an RTX 4070 Ti, with suffix lookup and DFlash2, it decoded at about 161 tokens/s at both effort levels."
+description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 68.63% of HARD-51 trials at high and 83.82% at xhigh. On a Beelink GTi13 with an RTX 4070 Ti, it decoded at about 160 tokens/s using DFlash2 and suffix lookup."
 ---
 
 I served Qwen4-35B-A3B (`UD-IQ4_XS`) with Strata on a Beelink GTi13 with an RTX 4070 Ti (12 GB of VRAM) and 64 GB of system RAM. Mini-swe-agent ran the same 51 SWE-bench Pro V2 tasks each time. [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Qwen3.8-Flash-Next (Halogen) evaluation]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
 
 ## Results
 
-Download trial outcomes, cohort metadata, and checksums. [Study artifacts](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/studies/2026-12-11-qwen4-35b-a3b-strata) · [Per-task CSV]({{ site.hard51_chart_base }}/hard51.csv)
+Download trial outcomes, cohort metadata, and checksums. [Study artifacts](https://github.com/zyf0717/agent-evals/tree/b555ffd0f9562ed33a031b9f792dc2308a92fac0/benchmarks/swe-bench-pro-v2-hard51/studies/2026-12-12-qwen4-35b-a3b-strata) · [Per-task CSV]({{ site.hard51_chart_base }}/hard51.csv)
 
-Across seven full runs started 6–10 December 2026, `xhigh` led by 16.18 percentage points. Mean agent time, measured from agent start to exit, rose from 9m 22s to 17m 14s per task. Mean output per task rose from 29.5k to 63.3k tokens.
+Across nine full runs started 6–12 December 2026, `xhigh` led by 15.20 percentage points. Mean output per task rose from 29.4k to 63.0k tokens.
 
 | Effort | Runs | Pooled passes | Pooled score | Lowest to highest run |
 | --- | ---: | ---: | ---: | ---: |
-| `high` | 4 | 139/204 | **68.14%** | 32–41/51 (62.75–80.39%) |
-| `xhigh` | 3 | 129/153 | **84.31%** | 42–45/51 (82.35–88.24%) |
+| `high` | 5 | 175/255 | **68.63%** | 32–41/51 (62.75–80.39%) |
+| `xhigh` | 4 | 171/204 | **83.82%** | 42–45/51 (82.35–88.24%) |
 
 I counted one verifier verdict per task per run, including two passes after agent exit errors.
 
 {% include hard51-chart.html file="qwen4-pooled-effort.html" height=450 title="Qwen4-35B-A3B pooled high versus xhigh pass rates" %}
 
-The same 26 tasks passed in all four `high` runs, and 36 passed in all three `xhigh` runs.
+The same 26 tasks passed in all five `high` runs, and 35 passed in all four `xhigh` runs.
 
 {% include hard51-chart.html file="qwen4-repositories.html" height=430 title="Qwen4-35B-A3B HARD-51 outcomes by repository" %}
 
-At `high`, Qwen4-35B-A3B scored above the Gemini 3.8 Flash and Inkling entries shown below. At `xhigh`, it finished one pass behind Halogen Flash Next, a model with about 3.2× as many total language-model parameters and twice as many active parameters per token. [Halogen Flash Next base model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next#model-overview) · [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview)
+At `high`, Qwen4-35B-A3B scored above the Gemini 3.8 Flash and Inkling entries shown below. At `xhigh`, it scored 83.82% versus 84.97% for Halogen Flash Next, a model with about 3.2× as many total language-model parameters and twice as many active parameters per token. [Halogen Flash Next base model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next#model-overview) · [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B#model-overview)
 
 {% include hard51-chart.html file="qwen4-leaderboard.html" height=520 title="Qwen4-35B-A3B compared with the HARD-51 leaderboard" %}
 
@@ -42,14 +43,18 @@ With DFlash2, pooled decode was 29% faster and fresh prefill was 4% slower. [DFl
 
 Each row pools serial runs at `high` and `xhigh`. Rates divide total fresh input or generated tokens by the corresponding server processing time. Both setups reused about 99% of prompt tokens from cache. [Timing aggregation](https://github.com/zyf0717/agent-evals/blob/d22728ffc6ffef457e9ee6093c4693b517d89bab/scripts/aggregate_hard51.py)
 
+DFlash2 decode rates ranged from 161.0 to 161.7 tok/s with one worker and from 156.4 to 157.8 tok/s with two workers sharing one Strata inference slot.
+
 ## Runtime settings
 
 | Setting | Value |
 | --- | --- |
 | Hardware | Beelink GTi13 with an Intel Core i9-13900HK, GeForce RTX 4070 Ti (12 GB), and 64 GB of DDR5-5200 RAM (2 × 32 GB), running Ubuntu 26.04 LTS |
 | Model and server | `qwen4-35b-a3b-ud-iq4_xs` on Strata (Linux x86-64, CUDA 13) |
-| Context and scheduling | 262,144-token context, INT8 KV cache, one inference slot |
-| Drafting and Strata version | Suffix lookup on `0.1.75.1`, suffix lookup with DFlash2 on `0.1.77`, and suffix lookup with native MTP on `0.1.76` for one `high` run |
+| Context and KV cache | 262,144-token context and INT8 KV cache |
+| Harness and scheduling | Harbor `0.27.0` and mini-swe-agent `2.4.6`. Seven runs used one worker. The two DFlash2 reruns used two workers sharing one Strata inference slot. |
+| Drafting and Strata engine | Suffix lookup on the early December build and `0.1.75.1`, suffix lookup with DFlash2 on `0.1.77`, and suffix lookup with native MTP on `0.1.76` for one `high` run |
+| Two-worker settings | Strata control `0.1.78`, CLI `0.2.29`, model revision `3260a77`, and a four-entry conversation cache with an 11,520 MiB budget |
 | Sampling | `temperature=1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, `presence_penalty=0.0`, `repetition_penalty=1.0` |
 | Reasoning | `high` and `xhigh`, both with `preserve_thinking=true` |
 
@@ -57,21 +62,23 @@ Each row pools serial runs at `high` and `xhigh`. Rates divide total fresh input
 
 | Task | `high` passes | `xhigh` passes | Verifier finding |
 | --- | ---: | ---: | --- |
-| OpenLibrary `6e889f4` | 0/4 | 3/3 | Every `high` patch raised `LanguageNoMatchError` for `Dorerin Ingerand`. Every `xhigh` patch resolved it to `eng`. |
-| Flipt `c188284` | 0/4 | 2/3 | The `high` patches hit Go build errors from an SDK type mismatch or undefined authentication constants. The one `xhigh` failure used an ECR SDK version Go could not resolve. |
-| qutebrowser `c09e143` | 2/4 | 0/3 | All three `xhigh` patches and two `high` patches hit the same one-second timeout waiting for the Qt process object to be deleted. |
+| OpenLibrary `6e889f4` | 0/5 | 4/4 | Every `high` patch raised `LanguageNoMatchError` for `Dorerin Ingerand`. Every `xhigh` patch resolved it to `eng`. |
+| Flipt `c188284` | 0/5 | 2/4 | The `high` patches hit Go build errors. At `xhigh`, the failed serial trial used an ECR SDK version Go could not resolve. The two-worker trial failed to build because `AuthenticationTypeAWSECR` was undefined. |
+| qutebrowser `c09e143` | 3/5 | 0/4 | The Qt process cleanup test timed out in all four `xhigh` runs and two `high` runs. The two-worker `high` trial passed all 105 required tests. |
+| Ansible `de5858f` | 0/5 | 1/4 | The two-worker `xhigh` trial passed all 58 required tests. The two-worker `high` trial passed 49 of 58 and failed Galaxy cache tests. |
+| Proton Mail WebClients `e65cc5f` | 0/5 | 0/4 | The only task Qwen4 missed in all nine runs. Jest could not find `message-item` in the mailbox retry test in either two-worker trial. |
 
-At `xhigh`, Qwen4-35B-A3B solved OpenLibrary `b67138b` and Teleport `7744f72`, which Halogen Flash Next missed in every run. Halogen Flash Next solved Ansible `de5858f`, which Qwen4-35B-A3B missed every time.
+OpenLibrary `b67138b` and Teleport `7744f72` each passed in two of Qwen4-35B-A3B's four `xhigh` runs. Halogen Flash Next missed both tasks in all three of its runs and passed Ansible `de5858f` in all three.
 
 ## Limitations
 
 - I used a 125-minute agent budget, uncapped steps, and in-container grading. Some Element Web trials used 8 GiB. [Local protocol](https://github.com/zyf0717/agent-evals/blob/d22728ffc6ffef457e9ee6093c4693b517d89bab/docs/protocol.md) · [Runner setup](https://github.com/zyf0717/agent-evals/blob/d22728ffc6ffef457e9ee6093c4693b517d89bab/docs/runner-setup.md#task-specific-memory) · [Scale’s protocol](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/README.md#the-locked-protocol)
 - I retried ungraded infrastructure failures and retained completed verdicts when resuming runs. [Recovery procedure](https://github.com/zyf0717/agent-evals/blob/d22728ffc6ffef457e9ee6093c4693b517d89bab/docs/recovery.md)
-- Strata versions and cache settings varied. Throughput comes from serial, heavily cached runs. The native MTP run contributes only to the `high` score.
+- Strata versions, cache settings, and worker counts varied across runs. The drafting comparison uses heavily cached serial runs. The native MTP run contributes only to the `high` score.
 
 ## Conclusion
 
-On HARD-51, the pooled pass rate rose from 68.14% at `high` to 84.31% at `xhigh`, a gain of 16.18 percentage points. Per task, `xhigh` used 50.6% more turns (82.5 recorded model calls versus 54.8), took 84% longer, and generated 2.15× as many tokens.
+On HARD-51, the pooled pass rate rose from 68.63% at `high` to 83.82% at `xhigh`, a gain of 15.20 percentage points. Per task, `xhigh` used 49.6% more turns (82.1 recorded model calls versus 54.9) and generated 2.14× as many tokens.
 
 Therefore, for daily use, I would recommend starting with `high` for simple tasks or narrow scopes, escalating to `xhigh` when the complexity is unclear or when `high` fails to deliver.
 

@@ -32,7 +32,7 @@ My photography focuses on birds and other wildlife. Browse my [software projects
 
 <!-- HARD-51 evaluations -->
 
-- [Qwen4-35B-A3B on HARD-51]({% post_url 2026-12-11-qwen4-35b-a3b-hard51 %})
+- [Qwen4-35B-A3B on HARD-51]({% post_url 2026-12-12-qwen4-35b-a3b-hard51 %})
 - [Halogen Qwen3.8-Flash-Next on HARD-51]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
 
 ## Systems and infrastructure
