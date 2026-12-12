@@ -148,6 +148,19 @@ h3,
   text-align: center;
 }
 
+.hard51-chart {
+  display: block;
+  width: 100%;
+  margin-bottom: $spacing-unit * .5;
+  border: 0;
+
+  // Use Minima's 18px mobile gutters for the chart on narrow screens.
+  @media (max-width: 23rem) {
+    width: calc(100% + 36px);
+    margin-inline: -18px;
+  }
+}
+
 .page-content:has(> .wrapper > .archive-year) {
   padding-top: 0.75rem;
 }

@@ -33,14 +33,14 @@ then verify the published site. Drafts under `_drafts` remain unpublished.
 
 ## Interactive charts
 
-Set `plotly: true` on posts with charts. They share the self-hosted
+Set `plotly: true` on posts that use Plotly. They share the self-hosted
 `plotly.js-cartesian-dist-min` bundle in `assets/lib/plotly/`.
 The WhatsApp post loads its chart data from `assets/data/whatsapp-charts.json`.
 Its histograms store message counts for each distinct month, weekday, or minute.
 
-Both HARD-51 articles use `_data/hard51.csv`. Each row records the repository,
-the task ID from Scale's HARD-51 manifest at `66f92766`, and each model's
-number of passing runs. The chart and the HTML table use those same counts.
+The HARD-51 posts embed standalone HTML files and link to the per-task CSV in
+`assets/charts/`. All six files come from the same [agent-evals chart snapshot](https://github.com/zyf0717/agent-evals/tree/f336ea96f81c8f3682711a18de71d3a931738ec9/benchmarks/swe-bench-pro-v2-hard51/charts).
+To refresh, copy the files from the desired upstream commit and update that link.
 
 ## Mermaid diagrams
 
