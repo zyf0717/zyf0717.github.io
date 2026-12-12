@@ -14,7 +14,7 @@ On my Evo x2, I ran mini-swe-agent against the same 51 SWE-bench Pro V2 HARD-51 
 
 ## Results
 
-Download trial outcomes, cohort metadata, and checksums. [Study artifacts](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/studies/2026-11-28-qwen3.8-flash-next) · [Per-task CSV]({{ '/assets/charts/hard51.csv' | relative_url }})
+Download trial outcomes, cohort metadata, and checksums. [Study artifacts](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/studies/2026-11-28-qwen3.8-flash-next) · [Per-task CSV]({{ site.hard51_chart_base }}/hard51.csv)
 
 Halogen recorded **130 passes across 153 final task verdicts (84.97%)**. Of the 51 distinct tasks, 38 passed all three times, seven passed twice, two passed once, and four failed every time.
 
