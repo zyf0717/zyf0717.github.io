@@ -1,10 +1,8 @@
 <style>
   .hard51-repositories {
-    --pass: #2ea043;
-    --three-passes: #638213;
-    --two-passes: #a58b00;
-    --one-pass: #d96c20;
     --fail: #e32727;
+    --partial-pass: #a58b00;
+    --pass: #2ea043;
     margin: 0 0 1rem;
     padding: 14px 16px 10px;
     border: 1px solid var(--minima-border-color-01);
@@ -15,10 +13,6 @@
   }
 
   .hard51-repositories figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 4px 12px;
     margin: 0 0 4px;
     color: var(--minima-heading-color);
     font: inherit;
@@ -51,22 +45,6 @@
     background: var(--minima-background-color);
     font-weight: 600;
   }
-
-  .hard51-repositories .outcomes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 8px;
-  }
-
-  .hard51-repositories .outcome::before {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 4px;
-    border-radius: 50%;
-    background: var(--outcome-color);
-    content: '';
-  }
 </style>
 
 {% assign column = include.model %}
@@ -82,10 +60,7 @@
   {% assign description = 'Passing verdicts by repository at xhigh' %}
 {% endif %}
 <figure class="hard51-repositories" id="{{ include.model }}-hard51-repositories">
-  <figcaption>
-    <span>HARD-51 outcomes by repository{% if runs == 1 %} at xhigh{% endif %}</span>
-    <span class="outcomes"></span>
-  </figcaption>
+  <figcaption>HARD-51 outcomes by repository{% if runs == 1 %} at xhigh{% endif %}</figcaption>
   {% if include.pooled %}
     <div class="effort-toggle" role="group" aria-label="Reasoning effort" hidden>
       <button type="button" aria-pressed="true" data-effort="high" data-column="{{ column }}" data-runs="{{ runs }}">high</button>
@@ -121,21 +96,19 @@
     const chart = figure.querySelector('[role="img"]');
     const table = figure.querySelector('table');
     const style = getComputedStyle(figure);
-    const legend = figure.querySelector('.outcomes');
     const toggle = figure.querySelector('.effort-toggle');
     const buttons = figure.querySelectorAll('.effort-toggle button');
+    const colorscale = [
+      [0, style.getPropertyValue('--fail').trim()],
+      [0.5, style.getPropertyValue('--partial-pass').trim()],
+      [1, style.getPropertyValue('--pass').trim()],
+    ];
     const repositories = Array.from(table.tBodies[0].rows, row => ({
       name: row.cells[0].textContent,
       tasks: JSON.parse(row.dataset.tasks),
     }));
 
     function render(column, runs, description) {
-      const partial = ['--one-pass', '--two-passes', '--three-passes'];
-      const palette = ['--fail', ...partial.slice(0, runs - 1), '--pass'];
-      const colors = palette.map(name => style.getPropertyValue(name).trim());
-      const verdicts = runs > 1
-        ? colors.map((_, passes) => `${passes} of ${runs} runs passed`)
-        : ['xhigh · Fail', 'xhigh · Pass'];
       const results = repositories.map(({name, tasks}) => {
         const outcomes = tasks.map(task => ({id: task.task, passes: Number(task[column])}));
         const passes = outcomes.reduce((total, task) => total + task.passes, 0);
@@ -153,8 +126,17 @@
         x: tasks.map(() => 0.94),
         base: tasks.map(task => task.index + 0.03),
         width: 0.54,
-        marker: {color: tasks.map(task => colors[task.passes]), cornerradius: 4},
-        customdata: tasks.map(task => [task.name, task.id, verdicts[task.passes]]),
+        marker: {
+          color: tasks.map(task => task.passes / runs),
+          colorscale,
+          cmin: 0,
+          cmax: 1,
+          showscale: false,
+          cornerradius: 4,
+        },
+        customdata: tasks.map(({name, id, passes}) => [
+          name, id, runs > 1 ? `${passes} of ${runs} runs passed` : (passes ? 'xhigh · Pass' : 'xhigh · Fail'),
+        ]),
         hovertemplate: '<b>%{customdata[0]} %{customdata[1]}</b><br>%{customdata[2]}<extra></extra>',
       };
 
@@ -180,14 +162,6 @@
       };
 
       return Plotly.react(chart, [trace], layout, {responsive: true, displayModeBar: false}).then(() => {
-        const labels = palette.map((name, passes) => {
-          const label = document.createElement('span');
-          label.className = 'outcome';
-          label.style.setProperty('--outcome-color', `var(${name})`);
-          label.textContent = runs === 1 ? (passes ? 'Pass' : 'Fail') : `${passes}/${runs} passes`;
-          return label;
-        });
-        legend.replaceChildren(...labels.reverse());
         const summary = results.map(({name, score}) => `${name} ${score.replace('/', ' of ')}`);
         chart.setAttribute('aria-label', `${description}. ${summary.join('. ')}.`);
         chart.removeAttribute('aria-hidden');

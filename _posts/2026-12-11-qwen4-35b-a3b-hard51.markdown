@@ -29,30 +29,14 @@ At `high`, Qwen4-35B-A3B scored above the Gemini 3.8 Flash and Inkling entries s
 
 ## Inference throughput
 
-Decode gain compares DFlash2 with suffix lookup alone at the same effort. Fresh prefill ran about 4% slower with DFlash2 at both effort levels. [DFlash2 draft model](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
+With DFlash2, pooled decode was 29% faster and fresh prefill was 4% slower. [DFlash2 draft model](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
 
-| Effort | Drafting setup | Fresh prefill (tok/s) | Decode (tok/s) | Decode gain |
-| --- | --- | ---: | ---: | ---: |
-| `high` | Suffix lookup on (no MTP) | 1,166 | 128.2 | — |
-| `high` | Suffix lookup + DFlash2 | 1,117 | 161.7 | +26.1% |
-| `xhigh` | Suffix lookup on (no MTP) | 1,187 | 123.9 | — |
-| `xhigh` | Suffix lookup + DFlash2 | 1,138 | 161.0 | +29.9% |
+| Drafting setup | Runs | Fresh prefill (tok/s) | Decode (tok/s) |
+| --- | ---: | ---: | ---: |
+| Suffix lookup alone | 4 | 1,180 | 125.2 |
+| Suffix lookup + DFlash2 | 2 | 1,131 | 161.2 |
 
-Pooled rates divide total fresh input or generated tokens by the corresponding server time across all graded trials. [Timing aggregation](https://github.com/zyf0717/agent-evals/blob/d22728ffc6ffef457e9ee6093c4693b517d89bab/scripts/aggregate_hard51.py)
-
-<details markdown="1">
-<summary>Request sizes and cache reuse</summary>
-
-| Effort | Drafting setup | Median total prompt | Median fresh prompt | Median output | Prompt cache reuse |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `high` | Suffix lookup | 41,310 | 188 | 181 | 98.52% |
-| `high` | Suffix lookup + DFlash2 | 40,957 | 176 | 177 | 98.50% |
-| `xhigh` | Suffix lookup | 80,821 | 366.5 | 273 | 98.97% |
-| `xhigh` | Suffix lookup + DFlash2 | 80,926 | 358 | 283 | 98.97% |
-
-Medians are in tokens per request. The total prompt includes cached tokens, and cache reuse is their share of all prompt tokens in the pool.
-
-</details>
+Each row pools serial runs at `high` and `xhigh`. Rates divide total fresh input or generated tokens by the corresponding server processing time. Both setups reused about 99% of prompt tokens from cache. [Timing aggregation](https://github.com/zyf0717/agent-evals/blob/d22728ffc6ffef457e9ee6093c4693b517d89bab/scripts/aggregate_hard51.py)
 
 ## Runtime settings
 
@@ -83,7 +67,7 @@ At `xhigh`, Qwen4-35B-A3B solved OpenLibrary `b67138b` and Teleport `7744f72`, w
 
 ## Conclusion
 
-On HARD-51, the pooled pass rate rose from 68.14% at `high` to 84.31% at `xhigh`, a gain of 16.18 percentage points. Per task, `xhigh` used 50.6% more turns (82.5 recorded model calls versus 54.8), took 84% longer, and generated 2.15 times as many tokens.
+On HARD-51, the pooled pass rate rose from 68.14% at `high` to 84.31% at `xhigh`, a gain of 16.18 percentage points. Per task, `xhigh` used 50.6% more turns (82.5 recorded model calls versus 54.8), took 84% longer, and generated 2.15× as many tokens.
 
 Therefore, for daily use, I would recommend starting with `high` for simple tasks or narrow scopes, escalating to `xhigh` when the complexity is unclear or when `high` fails to deliver.
 
