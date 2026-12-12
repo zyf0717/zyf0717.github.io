@@ -38,10 +38,9 @@ Set `plotly: true` on posts that use Plotly. They share the self-hosted
 The WhatsApp post loads its chart data from `assets/data/whatsapp-charts.json`.
 Its histograms store message counts for each distinct month, weekday, or minute.
 
-The HARD-51 posts load the [agent-evals charts](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/charts)
-from `main` at page load. The embed fetches each HTML document from GitHub
-and renders it in a sandboxed iframe. Both posts link directly to the upstream
-per-task CSV. `hard51_chart_base` in `_config.yml` sets the source for all six files.
+The HARD-51 posts embed the chart pages deployed by `agent-evals` using
+iframes and link to its per-task CSV. `hard51_chart_base` in `_config.yml`
+sets the URL for both. [Chart source](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/charts)
 
 ## Mermaid diagrams
 
