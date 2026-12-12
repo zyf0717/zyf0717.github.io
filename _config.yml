@@ -5,6 +5,7 @@ description: Research software engineer and open-source developer. Scientific co
 
 url: https://yifei.sg
 baseurl: ""
+hard51_chart_base: https://raw.githubusercontent.com/zyf0717/agent-evals/main/benchmarks/swe-bench-pro-v2-hard51/charts
 lang: en
 locale: en_SG
 timezone: Asia/Singapore
