@@ -6,7 +6,7 @@ redirect_from:
   - /jekyll/update/2026/12/07/qwen4-35b-a3b-hard51.html
   - /jekyll/update/2026/12/11/qwen4-35b-a3b-hard51.html
 tags: [agentic-ai, local-llms, qwen4-35b-a3b, swe-bench-pro-v2, strata, rtx-4070-ti]
-description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 68.63% of HARD-51 trials at high and 83.82% at xhigh. On a Beelink GTi13 with an RTX 4070 Ti, it decoded at about 160 tokens/s using DFlash2 and suffix lookup."
+description: "Qwen4-35B-A3B (UD-IQ4_XS) passed 68.63% of HARD-51 trials at high and 83.82% at xhigh. On a Beelink GTi13 with an RTX 4070 Ti, its serial decode averaged 161.2 tok/s with DFlash2 and suffix lookup enabled."
 ---
 
 I served Qwen4-35B-A3B (`UD-IQ4_XS`) with Strata on a Beelink GTi13 with an RTX 4070 Ti (12 GB of VRAM) and 64 GB of system RAM. Mini-swe-agent ran the same 51 SWE-bench Pro V2 tasks each time. [Qwen4-35B-A3B model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) · [Pinned task list](https://github.com/scaleapi/SWE-bench_Pro-os/blob/66f92766bba642462d4bbe5479e83f91f9211862/v2/hard51_ids.txt) · [Qwen3.8-Flash-Next (Halogen) evaluation]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
