@@ -10,6 +10,8 @@ I served Qwen4-35B-A3B (`UD-IQ4_XS`) with Strata on a Beelink GTi13 with an RTX 
 
 ## Results
 
+Download trial outcomes, cohort metadata, and checksums. [Study artifacts](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/studies/2026-12-11-qwen4-35b-a3b-strata)
+
 Across seven full runs started 6–10 December 2026, `xhigh` led by 16.18 percentage points. Mean agent time, measured from agent start to exit, rose from 9m 22s to 17m 14s per task. Mean output per task rose from 29.5k to 63.3k tokens.
 
 | Effort | Runs | Pooled passes | Pooled score | Lowest to highest run |
