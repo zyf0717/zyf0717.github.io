@@ -45,6 +45,7 @@ exclude:
 # GitHub Pages–allowed plugins only
 plugins:
   - jekyll-remote-theme
+  - jekyll-redirect-from
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
