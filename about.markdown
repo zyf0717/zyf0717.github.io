@@ -32,6 +32,7 @@ My photography focuses on birds and other wildlife. Browse my [software projects
 
 <!-- HARD-51 evaluations -->
 
+- [One Slot, Concurrent Agents: 96.4% More Tasks per Hour on HARD-51]({% post_url 2026-12-18-one-slot-concurrent-agents %})
 - [Qwen4-35B-A3B on HARD-51]({% post_url 2026-12-12-qwen4-35b-a3b-hard51 %})
 - [Halogen Qwen3.8-Flash-Next on HARD-51]({% post_url 2026-11-28-qwen3.8-flash-next-hard51 %})
 
