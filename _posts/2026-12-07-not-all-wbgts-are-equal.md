@@ -5,7 +5,7 @@ tags: [wbgt, heat-stress, liljegren, heatstressbench, era5, reproducibility, pre
 description: "A global comparison of six Liljegren WBGT implementations reveals substantial differences in estimated heat stress and threshold-based classifications."
 ---
 
-**Yifei Zheng\*, Bing Yang Tan\*, and Jason K. W. Lee**
+**Yifei Zheng\*, Bing Yang Tan\*, and Jason K. W. Lee**<br />
 <sub>&#42;These authors contributed equally to this work.</sub><br />
 Heat Resilience and Performance Centre (HRPC)
 Human Potential Translational Research Programme (HPTRP)
