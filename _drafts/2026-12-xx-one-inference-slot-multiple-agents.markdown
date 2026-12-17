@@ -17,7 +17,7 @@ This also means that Strata's request queue is a necessary feature, allowing mul
 
 In terms of context-switching, Strata can keep each agent's context in its conversation cache while the others use the slot. When the first agent gets its turn again, Strata can reuse the cached context and prefill only the new tokens, including the test output. This avoids the substantial cost of a full cold prefill when switching between tasks. [Strata conversation cache](https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md#conversation-cache) · [EfficientAgent paper](https://arxiv.org/abs/2609.33762)
 
-Strata can also rebuild the DFlash2 draft model's context window from its log, allowing speculative decoding to resume when switching between tasks. [DFlash2 window reconstruction](https://github.com/Niko1221/Strata/blob/v0.2.30/engine/include/strata/core/dflash2.hpp#L98-L110)
+It also helps that Strata can rebuild the DFlash2 draft model's context window from its log, allowing speculative decoding to resume when switching between tasks. [DFlash2 window reconstruction](https://github.com/Niko1221/Strata/blob/v0.2.30/engine/include/strata/core/dflash2.hpp#L98-L110)
 
 ## Experimental Setup
 
