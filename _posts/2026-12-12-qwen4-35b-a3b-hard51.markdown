@@ -23,7 +23,7 @@ At `high`, Qwen4-35B-A3B scored above the Gemini 3.8 Flash and Inkling entries s
 
 {% include hard51-chart.html file="qwen4-leaderboard.html" height=520 title="Qwen4-35B-A3B compared with the HARD-51 leaderboard" %}
 
-## Inference throughput
+## Inference Throughput
 
 Across all four DFlash2 runs, pooled decode was 27% faster and fresh prefill was 9.5% slower than with suffix lookup alone. [DFlash2 draft model](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
 
@@ -36,7 +36,7 @@ Across all four DFlash2 runs, pooled decode was 27% faster and fresh prefill was
 
 The pooled means divide total fresh input or generated tokens from scored trials by the corresponding server processing time. Parentheses show the lowest and highest run rates. All groups reused about 99% of prompt tokens from cache. [Trial timings](https://github.com/zyf0717/agent-evals/blob/hard51-qwen4-2026-12-12/benchmarks/swe-bench-pro-v2-hard51/studies/2026-12-12-qwen4-35b-a3b-strata/trials.csv)
 
-## Runtime settings
+## Runtime Settings
 
 | Setting | Value |
 | --- | --- |
@@ -49,7 +49,7 @@ The pooled means divide total fresh input or generated tokens from scored trials
 | Sampling | `temperature=1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, `presence_penalty=0.0`, `repetition_penalty=1.0` |
 | Reasoning | `high` and `xhigh`, both with `preserve_thinking=true` |
 
-## Repository and task outcomes
+## Repository and Task Outcomes
 
 The same 26 tasks passed in all five `high` runs, and 35 passed in all four `xhigh` runs.
 
