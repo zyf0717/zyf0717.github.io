@@ -13,11 +13,11 @@ As a follow-up, I ran a series of C1 to C4 evaluations, under controlled offline
 
 Sharing a single inference slot works particularly well for coding agents because they only need inference intermittently. For example, if an agent spends a minute running a test suite at C1, the inference slot sits idle for that entire minute. At C2 or more, the other agent(s) can make use of the slot in the meantime.
 
-This also means that Strata's request queue is a necessary feature, allowing multiple Harbor workers to submit inference requests concurrently, even though the inference slot can serve only one request at a time.
+This also means that Strata's request queue is a necessary feature, allowing multiple Harbor workers to submit inference requests concurrently, even though the inference slot can serve only one request at a time. [Strata request queue](https://github.com/Niko1221/Strata/blob/v0.2.30/docs/BATCHING.md)
 
-In terms of context-switching, Strata can keep each agent's context in its conversation cache while the others use the slot. When the first agent gets its turn again, Strata can reuse the cached context and prefill only the new tokens, including the test output. This avoids the substantial cost of a full cold prefill when switching between tasks.
+In terms of context-switching, Strata can keep each agent's context in its conversation cache while the others use the slot. When the first agent gets its turn again, Strata can reuse the cached context and prefill only the new tokens, including the test output. This avoids the substantial cost of a full cold prefill when switching between tasks. [Strata conversation cache](https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md#conversation-cache) · [EfficientAgent paper](https://arxiv.org/abs/2609.33762)
 
-Strata can also rebuild the DFlash2 draft model's context window from its log, allowing speculative decoding to resume when switching between tasks.
+Strata can also rebuild the DFlash2 draft model's context window from its log, allowing speculative decoding to resume when switching between tasks. [DFlash2 window reconstruction](https://github.com/Niko1221/Strata/blob/v0.2.30/engine/include/strata/core/dflash2.hpp#L98-L110)
 
 ## Experimental Setup
 
