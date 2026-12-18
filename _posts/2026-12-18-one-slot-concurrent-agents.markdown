@@ -98,6 +98,14 @@ For each run, I divided total fresh input tokens by time spent on prefill and to
 
 C2 and C3 had the most similar workload counts. Each changed by at most 1.2%, yet C3 completed 28.9% more tasks per hour.
 
+### Sustained output vs multi-slot
+
+I compared the C4 run on my GTi13 with another four-worker run of HARD-51 on my Evo-X2, where Halogen served Qwen3.8-Flash-Next at `xhigh` across four inference slots.
+
+{% include hard51-chart.html file="c4-output-timeline.html" height=350 title="HARD-51 output tokens per second with four workers using one Strata slot or four Halogen slots" %}
+
+The workload produced the same broad pattern in both runs, with long stretches of sustained output punctuated by brief dips. This suggests that when context switching costs are low, four agents sharing a single slot can sustain output much as they would with a slot each.
+
 ## Limitations
 
 Only one complete run per worker count was included in this comparison. I did not perform additional runs to estimate how much throughput would vary between runs at the same concurrency.
@@ -110,6 +118,6 @@ Running more workers concurrently could also have increased contention for CPU t
 
 ## Conclusion
 
-On HARD-51, four Harbor workers sharing a single Strata inference slot completed **96.4% more tasks per hour** than one worker. Although prefill and decoding both slowed down, the slot spent 85.2% of the run processing tokens, up from 38.6% at C1.
+On HARD-51, four Harbor workers sharing a single Strata inference slot completed **96.4% more tasks per hour** than one worker. Although prefill and decoding both slowed down, slot utilization rose from 38.6% with one worker to 85.2% with four.
 
 Therefore, for unattended batch evaluations on this machine, I would favour higher concurrency, even if it meant longer average task times.
