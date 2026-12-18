@@ -100,15 +100,15 @@ C2 and C3 had the most similar workload counts. Each changed by at most 1.2%, ye
 
 ### Sustained output vs multi-slot
 
-I compared the C4 run on my GTi13 with another four-worker run of HARD-51 on my Evo-X2, where Halogen served Qwen3.8-Flash-Next at `xhigh` across four inference slots.
+I repeated the four-worker run on my Evo-X2, where Halogen `0.23.5` served Qwen4-35B-A3B (`HT4`) across four inference slots. I kept reasoning effort at `high` and queued the same 51 tasks in the same order as on my GTi13.
 
-{% include hard51-chart.html file="c4-output-timeline.html" height=350 title="HARD-51 output tokens per second with four workers using one Strata slot or four Halogen slots" %}
+{% include hard51-chart.html file="c4-output-timeline.html" height=350 title="Qwen4-35B-A3B output tokens per second on HARD-51 with four workers sharing one Strata slot or using four Halogen slots" %}
 
-The workload produced the same broad pattern in both runs, with long stretches of sustained output punctuated by brief dips. This suggests that when context switching costs are low, four agents sharing a single slot can sustain output much as they would with a slot each.
+The same broad pattern showed up with one slot and with four. In both runs, the average output rate was highest in the first quarter, fell in the second, recovered in the third and was lowest in the last. While multiple slots can increase throughput as more agents run concurrently, a single slot can still sustain high aggregate throughput when context switching costs are low.
 
 ## Limitations
 
-Only one complete run per worker count was included in this comparison. I did not perform additional runs to estimate how much throughput would vary between runs at the same concurrency.
+With only one complete run per worker count on the GTi13, I could not estimate how much throughput would vary between runs at the same concurrency. The two systems also differed in hardware, inference engine and quantization, so the comparison with the Evo-X2 cannot isolate the effect of slot count.
 
 The agent took different paths across tasks, making it harder to isolate the effect of concurrency on task duration. C2 and C3 differed by just two passes (37 versus 35), yet 12 of 51 verdicts changed (seven from pass to fail, five from fail to pass). Greedy decoding could have reduced this variability, but I retained Qwen’s recommended sampling settings for thinking mode.
 
