@@ -104,7 +104,9 @@ I repeated the four-worker run on my Evo-X2, where Halogen `0.23.5` served Qwen4
 
 {% include hard51-chart.html file="c4-output-timeline.html" height=350 title="Qwen4-35B-A3B output tokens per second on HARD-51 with four workers sharing one Strata slot or using four Halogen slots" %}
 
-The same broad pattern showed up with one slot and with four. In both runs, the average output rate was highest in the first quarter, fell in the second, recovered in the third and was lowest in the last. While multiple slots can increase throughput as more agents run concurrently, a single slot can still sustain high aggregate throughput when context switching costs are low.
+The two timelines looked much more alike than I expected. To compare utilization, I counted a system as busy whenever at least one slot was prefilling or decoding.
+
+With four agents on each system, Strata was busy **85.2%** of the time with one slot, compared with an estimated **83.0%** for Halogen with four. The runs differed by just **2.2 percentage points** in utilization and **13m 46s** in wall time.
 
 ## Limitations
 
