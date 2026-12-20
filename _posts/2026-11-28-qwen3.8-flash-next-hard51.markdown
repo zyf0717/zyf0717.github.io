@@ -6,7 +6,7 @@ tags: [agentic-ai, qwen3.8-flash-next, halogen, swe-bench-pro-v2]
 description: "A quantized Qwen3.8-Flash-Next recorded 130 passes in 153 HARD-51 verdicts across three runs on the same Strix Halo machine."
 ---
 
-*Update — 19 December 2026. In a fourth run with Halogen `0.23.5` and four concurrent workers, Flash-Next passed 39 of 51 tasks after independent verification. That brings its [cumulative pass rate]({{ site.hard51_chart_base }}/cumulative.html) down to 82.84% (169/204), which is lower than the 83.82% (171/204) that Qwen4-35B-A3B achieved on [Strata at `xhigh`]({% post_url 2026-12-12-qwen4-35b-a3b-hard51 %}).*
+*Update — 20 December 2026. In a fourth run with Halogen `0.23.5` and four concurrent workers, Flash-Next passed 39 of 51 tasks after independent verification. That brings its [cumulative pass rate]({{ site.hard51_chart_base }}/cumulative.html) down to 82.84% (169/204), which is lower than the 83.82% (171/204) that Qwen4-35B-A3B achieved on [Strata at `xhigh`]({% post_url 2026-12-12-qwen4-35b-a3b-hard51 %}). At `high`, Qwen4 passed 69.12% of trials (564/816) across 16 runs on Strata.*
 
 For the past few months, I’ve used Peonist’s quantized build of Qwen3.8-Flash-Next to serve multiple OpenClaw deployments. I wanted to see how many coding tasks it could solve with concurrent local inference. [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
 
