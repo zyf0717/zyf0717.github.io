@@ -7,6 +7,8 @@ mermaid: true
 plotly: true
 ---
 
+*Update — 21 December 2026. Expanded [Engineering Capital](#engineering-capital) to describe recent Crucible contributions.*
+
 > Coding is virtually solved.
 >
 > — Boris Cherny (creator of Claude Code at Anthropic), [*Lenny’s Podcast*, 19 February 2026](https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens) ([0:22](https://www.youtube.com/watch?v=We7BZVKbCVw&t=22s))
@@ -109,6 +111,8 @@ For example, beyond standardisation, packages like [lwbgt](https://github.com/zy
 Similarly, [context-service](https://github.com/zyf0717/context-service) and [reranker-service](https://github.com/zyf0717/reranker-service) were deliberately engineered as extremely lightweight standalone services so that project-scoped search and relevance ranking could be reused across projects, without having to re-engineer the same capabilities for each application.
 
 Engineering capital also extends to the underlying infrastructure. Throughout the year, I have invested considerably in establishing my own LLM inference infrastructure, remotely accessible development environments, and persistent execution environments for agents.
+
+Operating my own LLM inference infrastructure eventually led me to contribute upstream to the inference engines themselves. In [Crucible](https://github.com/jaedync/crucible-strix-halo), I [fixed a bug in the Mistral 5 Nano backend](https://github.com/jaedync/crucible-strix-halo/pull/176) that could evict a prompt from the KV cache as soon as a long turn ended. The maintainer propagated the same fix to all the other model families. I also [found and fixed a bottleneck in KV-cache restoration](https://github.com/jaedync/crucible-strix-halo/pull/203) across all five model families, reducing the computational complexity from quadratic to linear. Thus, the very infrastructure I had invested in to support my engineering work was now enabling me to improve the software underpinning that infrastructure.
 
 Equally valuable has been the technical knowledge gained in the process, particularly in evaluating, deploying and optimising LLMs, inference engines and agent harnesses. These involve engineering decisions spanning hardware constraints, memory allocation, inference performance, model capabilities and operational reliability — even when much of the deployment is handled by agents!
 
