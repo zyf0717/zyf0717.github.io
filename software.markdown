@@ -33,8 +33,9 @@ Selected open-source software and upstream contributions by [Yifei Zheng (zyf071
 
 ## Other OSS Contributions
 
-- **Bangle.js App Loader** — Enabled custom apps to opt into the shared emulator test runner. {% include github-pr-badge.html repo="espruino/BangleApps" number=4259 %}
-- **OpenClaw** — Fixed Markdown paragraph spacing in Telegram rich messages and added regression tests. {% include github-pr-badge.html repo="openclaw/openclaw" number=190453 %}
-- **HeatSuite** — Improved blood pressure cuff pairing, measurement, and BLE disconnect handling, and decoupled recorder startup from CORE sensor resume. {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=7 %} · {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=8 %} · {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=9 %}
+- **[Crucible](https://github.com/jaedync/crucible-strix-halo)** — Fixed premature KV-cache eviction, optimized cache restoration across five model families, and added reply-state reuse for Mistral 5 Nano. {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=176 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=190 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=191 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=203 %}
+- **[OpenClaw](https://github.com/openclaw/openclaw)** — Fixed Markdown paragraph spacing in Telegram rich messages and added regression tests. {% include github-pr-badge.html repo="openclaw/openclaw" number=190453 %}
+- **[HeatSuite](https://github.com/HeatSuiteLabs/BangleApps)** — Improved blood pressure cuff pairing, measurement, and BLE disconnect handling, and decoupled recorder startup from CORE sensor resume. {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=7 %} · {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=8 %} · {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=9 %}
+- **[Bangle.js App Loader](https://github.com/espruino/BangleApps)** — Enabled custom apps to opt into the shared emulator test runner. {% include github-pr-badge.html repo="espruino/BangleApps" number=4259 %}
 
 {% include software-jsonld.html %}
