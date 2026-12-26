@@ -56,6 +56,9 @@ Averaged over the three `xhigh` runs, Glimmer used fewer output tokens than Mist
 | Output tokens per trial | 31,437 | 71,512 | −56.04% |
 | Output tokens per passing trial | 29,901 | 69,945 | −57.25% |
 
+*Output token counts use each model’s own tokenizer.*
+{: style="text-align: center;"}
+
 Glimmer’s token savings came from both fewer agent turns and shorter responses, with shorter responses accounting for the larger share.
 
 Even on the 35 tasks that both models solved in all three runs, Glimmer averaged 28,399 output tokens per trial, **57.07% fewer** than Mistral’s 66,145.
@@ -105,4 +108,4 @@ I used Basalt-Ada on the RTX 4070 Ti and Basalt on the other two machines. Struc
 
 What impressed me about Mistral 5 Nano (MXFP4) was how well it ran on a 16 GB RTX 5060 Ti. Its [mixture-of-experts architecture](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) activates just 6.7 billion of its 95.2 billion parameters per token, and it sustained 117 tokens/s during this benchmarking exercise.
 
-Given it's performance, Muse Glimmer 1.5 30B (INT4) will most likely be the model I keep loaded by default on my 128 GB Strix Halo, displacing the Qwen3.8-Flash-Next after just a few short months.
+Given its performance, Muse Glimmer 1.5 30B (INT4) will most likely be the model I keep loaded by default on my 128 GB Strix Halo, displacing the Qwen3.8-Flash-Next after just a few short months.
