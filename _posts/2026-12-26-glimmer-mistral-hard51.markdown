@@ -24,7 +24,7 @@ Each run covers the same 51 tasks, with one trial per task. A few things stand o
 Across six runs at `xhigh`, Glimmer and Mistral collectively solved 50 of the 51 tasks at least once. On 35 of those tasks, both models passed every trial.
 
 <details class="post-disclosure" id="score-variability" markdown="1">
-<summary><h3>Score variability and benchmark <span class="disclosure-end">saturation</span></h3></summary>
+<summary><h4>Score variability and benchmark <span class="disclosure-end">saturation</span></h4></summary>
 
 {% include hard51-chart.html file="snapshots/hard51-2026-12-26-report/cumulative.html#embed-leaderboard" height=540 title="HARD-51 leaderboard as of 26 December 2026" %}
 
@@ -35,7 +35,7 @@ Perhaps we’re beginning to see signs of benchmark saturation, with most HARD-5
 </details>
 
 <details class="post-disclosure" id="repository-and-task-comparison" markdown="1">
-<summary><h3>Repository and task-level <span class="disclosure-end">comparison</span></h3></summary>
+<summary><h4>Repository and task-level <span class="disclosure-end">comparison</span></h4></summary>
 
 {% include hard51-chart.html file="snapshots/hard51-2026-12-26-report/cumulative.html#embed-repositories" title="HARD-51 repository outcomes as of 26 December 2026" %}
 
@@ -73,8 +73,10 @@ Even on the 35 tasks that both models solved in all three runs, Glimmer averaged
 
 I used [four concurrent Harbor workers]({% post_url 2026-12-18-one-slot-concurrent-agents %}) for both models. On my 128 GB Strix Halo machine, Gufo 0.44.0 served Glimmer (INT4) with one inference slot per worker. On the RTX 5060 Ti (16 GB), all four workers shared a single Basalt 0.11.0 slot for Mistral (MXFP4). The hardware, serving engine and configurations differed considerably, so throughput differences cannot be attributed to models themselves.
 
+On my hardware, Glimmer’s token savings more than made up for its slower decode speed. Both models passed 133 trials, giving me **5.43 passes per active hour** with Glimmer and **4.18** with Mistral, including time spent on failed trials.
+
 <details class="post-disclosure" id="throughput-methodology" markdown="1">
-<summary><h3>How I measured <span class="disclosure-end">throughput</span></h3></summary>
+<summary><h4>Measurement <span class="disclosure-end">methodology</span></h4></summary>
 
 I pooled all three `xhigh` runs per model. For prefill speed, I divided the number of uncached prompt tokens by the total reported prefill time. Gufo reused 98.18% of prompt tokens from cache and Basalt reused 98.46%.
 
@@ -85,7 +87,7 @@ To calculate the average number of busy slots, I summed the reported prefill and
 </details>
 
 <details class="post-disclosure" id="basalt-community-benchmarks" markdown="1">
-<summary><h3>Mistral 5 Nano on <span class="disclosure-end">three GPUs</span></h3></summary>
+<summary><h4>Mistral 5 Nano on <span class="disclosure-end">discrete GPUs</span></h4></summary>
 
 My HARD-51 decode rate of 117 tokens/s on the RTX 5060 Ti was much closer to the conversational and prose results in the Basalt community benchmark than to the overall rate of 263.9 tokens/s. I ran the same `community-1` preset with Mistral 5 Nano (MXFP4) on three machines. All figures below are decode speeds in tokens/s.
 
@@ -98,8 +100,6 @@ My HARD-51 decode rate of 117 tokens/s on the RTX 5060 Ti was much closer to the
 I used Basalt-Ada on the RTX 4070 Ti and Basalt on the other two machines. Structured output pushed up the overall rate on all three. On the RTX 5060 Ti, for instance, the model accepted 97.1% of draft tokens for structured output, compared with 54.2% for conversation and 52.1% for prose.
 
 </details>
-
-On my hardware, Glimmer’s token savings more than made up for its slower decode speed. Both models passed 133 trials, giving me **5.43 passes per active hour** with Glimmer and **4.18** with Mistral, including time spent on failed trials.
 
 ## Conclusion
 

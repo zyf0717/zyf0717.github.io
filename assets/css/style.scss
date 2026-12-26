@@ -177,7 +177,8 @@ h3,
       display: none;
     }
 
-    > h2 {
+    > h2,
+    > h4 {
       margin: 0;
     }
   }
@@ -219,7 +220,9 @@ h3,
 }
 
 .post-disclosure {
-  margin-top: $spacing-unit;
+  &:has(> summary > h2) {
+    margin-top: $spacing-unit;
+  }
 
   > summary .disclosure-end {
     white-space: nowrap;
