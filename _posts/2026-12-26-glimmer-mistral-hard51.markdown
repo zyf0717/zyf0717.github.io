@@ -13,20 +13,20 @@ And of course, given my access to a 128 GB Strix Halo system and various CUDA GP
 
 ## HARD-51 Results Comparison
 
-{% include hard51-chart.html file="snapshots/hard51-2026-12-26-report/cumulative.html#embed-summary" title="HARD-51 cumulative results as of 26 December 2026" %}
+{% include hard51-chart.html file="snapshots/hard51-2026-12-26-mistral-high/cumulative.html#embed-summary" title="HARD-51 cumulative results as of 26 December 2026" %}
 
 Each run covers the same 51 tasks, with one trial per task. A few things stand out from the pooled results above.
 
 - At its default reasoning effort (`xhigh`), Glimmer tied for the highest score and used the fewest output tokens per trial of any model I tested at that setting.
 - Mistral 5 Nano at `xhigh` matched Glimmer’s score and beat both Qwen models, but used more than twice as many output tokens as Glimmer.
-- Mistral 5 Nano at its default (`high`) is still very capable. At 81.18% it is only slightly behind all the evaluated models at `xhigh`.
+- Mistral 5 Nano at its default (`high`) is still very capable. At 81.05% it is only slightly behind all the evaluated models at `xhigh`.
 
 Across six runs at `xhigh`, Glimmer and Mistral collectively solved 50 of the 51 tasks at least once. On 35 of those tasks, both models passed every trial.
 
 <details class="post-disclosure" id="score-variability" markdown="1">
 <summary><h4>Score variability and benchmark <span class="disclosure-end">saturation</span></h4></summary>
 
-{% include hard51-chart.html file="snapshots/hard51-2026-12-26-report/cumulative.html#embed-leaderboard" height=540 title="HARD-51 leaderboard as of 26 December 2026" %}
+{% include hard51-chart.html file="snapshots/hard51-2026-12-26-mistral-high/cumulative.html#embed-leaderboard" height=540 title="HARD-51 leaderboard as of 26 December 2026" %}
 
 Across the six combinations of model and reasoning effort I’ve tested so far, both the range and the variance of run-to-run scores tend to decrease as the average score rises. Qwen4-35B-A3B at `high` passed between 30 and 41 trials per run over 20 runs. At `xhigh`, Glimmer and Mistral each passed between 43 and 45 trials per run, though I only ran each model three times at that setting.
 
@@ -37,7 +37,7 @@ Perhaps we’re beginning to see signs of benchmark saturation, with most HARD-5
 <details class="post-disclosure" id="repository-and-task-comparison" markdown="1">
 <summary><h4>Repository and task-level <span class="disclosure-end">comparison</span></h4></summary>
 
-{% include hard51-chart.html file="snapshots/hard51-2026-12-26-report/cumulative.html#embed-repositories" title="HARD-51 repository outcomes as of 26 December 2026" %}
+{% include hard51-chart.html file="snapshots/hard51-2026-12-26-mistral-high/cumulative.html#embed-repositories" title="HARD-51 repository outcomes as of 26 December 2026" %}
 
 At `xhigh`, Mistral passed all three trials on Ansible `b748ede`, while Glimmer failed all three. The reverse was true for Flipt `c188284`. With only three trials per model on each task, however, neither difference was statistically significant (Fisher’s exact test, *p* = 0.10).
 
@@ -47,7 +47,7 @@ Teleport `7744f72` was the only task that neither model solved in any of the six
 
 ## Efficiency
 
-Averaged over the three `xhigh` runs, Glimmer used fewer output tokens than Mistral on [**all 51 tasks**](https://yifei.sg/agent-evals/snapshots/hard51-2026-12-26-report/cumulative.csv). On **48 of the 51 tasks**, even Glimmer’s most token-intensive trial used fewer output tokens than Mistral’s least token-intensive trial.
+Averaged over the three `xhigh` runs, Glimmer used fewer output tokens than Mistral on [**all 51 tasks**](https://yifei.sg/agent-evals/snapshots/hard51-2026-12-26-mistral-high/cumulative.csv). On **48 of the 51 tasks**, even Glimmer’s most token-intensive trial used fewer output tokens than Mistral’s least token-intensive trial.
 
 | Metric | Glimmer | Mistral | Δ vs. Mistral |
 | --- | ---: | ---: | ---: |
