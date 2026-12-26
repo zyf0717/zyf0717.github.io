@@ -105,4 +105,4 @@ On my hardware, Glimmer’s token savings more than made up for its slower decod
 
 What impressed me about Mistral 5 Nano (MXFP4) was how well it ran on a 16 GB RTX 5060 Ti. Its [mixture-of-experts architecture](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) activates just 6.7 billion of its 95.2 billion parameters per token, and it sustained 117 tokens/s during this benchmarking exercise.
 
-With four agents running concurrently, Glimmer matched Mistral’s HARD-51 score while using less than half as many output tokens. On my hardware, that saved me an average of 2 hours and 26 minutes of active time per run. For my own coding work, I’ll most likely replace Qwen3.8-Flash-Next with Muse Glimmer 1.5 30B (INT4) as the default model on my 128 GB Strix Halo.
+Given it's performance, Muse Glimmer 1.5 30B (INT4) will most likely be the model I keep loaded by default on my 128 GB Strix Halo, displacing the Qwen3.8-Flash-Next after just a few short months.
