@@ -7,7 +7,7 @@ mermaid: true
 plotly: true
 ---
 
-*Update — 21 December 2026. Expanded [Engineering Capital](#engineering-capital) to describe recent Crucible contributions.*
+*Update — 29 December 2026. Revised [Engineering Capital](#engineering-capital) to reflect my recent contributions to Crucible, an open-source inference engine.*
 
 > Coding is virtually solved.
 >
@@ -112,9 +112,9 @@ Similarly, [context-service](https://github.com/zyf0717/context-service) and [re
 
 Engineering capital also extends to the underlying infrastructure. Throughout the year, I have invested considerably in establishing my own LLM inference infrastructure, remotely accessible development environments, and persistent execution environments for agents.
 
-Operating my own LLM inference infrastructure eventually led me to contribute upstream to the inference engines themselves. In [Crucible](https://github.com/jaedync/crucible-strix-halo), I [fixed a bug in the Mistral 5 Nano backend](https://github.com/jaedync/crucible-strix-halo/pull/176) that could evict a prompt from the KV cache as soon as a long turn ended. The maintainer propagated the same fix to all the other model families. I also [found and fixed a bottleneck in KV-cache restoration](https://github.com/jaedync/crucible-strix-halo/pull/203) across all five model families, reducing the computational complexity from quadratic to linear. Thus, the very infrastructure I had invested in to support my engineering work was now enabling me to improve the software underpinning that infrastructure.
+The infrastructure I built to support my engineering work has itself helped to [improve the speed and reliability](https://github.com/jaedync/crucible-strix-halo/pulls?q=is%3Apr+author%3Azyf0717+is%3Amerged) of [Crucible](https://github.com/jaedync/crucible-strix-halo), an open-source inference engine that could very well end up powering the very agents I use to build and maintain that infrastructure. Apparently, infrastructure is my [paperclip](https://en.wikipedia.org/wiki/Instrumental_convergence#Paperclip_maximizer).
 
-Equally valuable has been the technical knowledge gained in the process, particularly in evaluating, deploying and optimising LLMs, inference engines and agent harnesses. These involve engineering decisions spanning hardware constraints, memory allocation, inference performance, model capabilities and operational reliability — even when much of the deployment is handled by agents!
+Equally valuable has been the technical knowledge gained in the process, particularly in evaluating, deploying and optimising LLMs, inference engines and agent harnesses. These involve engineering decisions spanning hardware constraints, memory allocation, inference performance, model capabilities and operational reliability — even when much of the deployment is handled by agents themselves!
 
 Over the course of the year, there has been a substantial shift in my mindset: which of the capabilities being developed can and *should* be made reusable or even distributed? This increasingly informs my architectural decisions.
 
@@ -192,6 +192,6 @@ Having spent much of 2026 engineering under precisely these conditions, I find t
 >
 > — Anonymous Google software engineer, 5 December 2026
 
-Perhaps the greatest irony of my experience this year is that despite the unprecedented productivity gains, I have had to become considerably more selective about what I work on: there is seemingly no end to the experiments to run, ideas to explore, or engineering backlogs to clear. With more and more within reach, knowing what to prioritise, what to defer, and when to stop working has become a very deliberate part of my engineering practice.
+Perhaps the greatest irony of my experience this year is that, despite the unprecedented productivity gains, I have had to become considerably more selective about what I work on. There is simply no end to opportunities and challenges, both professionally and personally.
 
-If anything, I personally believe there has never been a more interesting time to be a software engineer.
+Nonetheless, I personally believe there has never been a more interesting time to be a software engineer.
