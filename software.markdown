@@ -33,13 +33,13 @@ Selected open-source software and upstream contributions by [Yifei Zheng (zyf071
 
 ## Other OSS Contributions
 
-- **[Crucible](https://github.com/jaedync/crucible-strix-halo)** (LLM inference engine for AMD Strix Halo) — Improved KV-cache reuse, request scheduling, and speculative decoding.<br>
+- **[Crucible](https://github.com/jaedync/crucible-strix-halo)** — Improved KV-cache reuse, request scheduling, and speculative decoding.<br>
   {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=176 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=190 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=191 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=203 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=391 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=394 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=397 %}
-- **[OpenClaw](https://github.com/openclaw/openclaw)** (self-hosted AI assistant) — Fixed Markdown paragraph spacing in Telegram rich messages and added regression tests.<br>
+- **[OpenClaw](https://github.com/openclaw/openclaw)** — Fixed Markdown paragraph spacing in Telegram rich messages and added regression tests.<br>
   {% include github-pr-badge.html repo="openclaw/openclaw" number=190453 %}
-- **[HeatSuite](https://github.com/HeatSuiteLabs/BangleApps)** (smartwatch app for physiological and environmental monitoring) — Improved blood pressure cuff pairing, measurement, and BLE disconnect handling, and decoupled recorder startup from CORE sensor resume.<br>
+- **[HeatSuite](https://github.com/HeatSuiteLabs/BangleApps)** — Improved blood pressure cuff pairing, measurement, and BLE disconnect handling, and decoupled recorder startup from CORE sensor resume.<br>
   {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=7 %} · {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=8 %} · {% include github-pr-badge.html repo="HeatSuiteLabs/BangleApps" number=9 %}
-- **[Bangle.js App Loader](https://github.com/espruino/BangleApps)** (web installer for Bangle.js smartwatch apps) — Enabled custom apps to opt into the shared emulator test runner.<br>
+- **[Bangle.js App Loader](https://github.com/espruino/BangleApps)** — Enabled custom apps to opt into the shared emulator test runner.<br>
   {% include github-pr-badge.html repo="espruino/BangleApps" number=4259 %}
 
 {% include software-jsonld.html %}
