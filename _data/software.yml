@@ -34,10 +34,10 @@
   name: rccwbgt
   description: >-
     Estimates outdoor wet-bulb globe temperature (WBGT) from weather station observations using the RCCD167L, RCCD207, and RCC-NWS models.
-    A shared C core serves Python, R, JavaScript via WebAssembly, and Swift.
+    A shared C kernel with a versioned ABI serves Python, R, JavaScript via WebAssembly, Rust, and Swift.
   role: Author and maintainer.
   relationships: [author, maintainer]
-  programming_languages: [C, Python, R, JavaScript, Swift]
+  programming_languages: [C, Python, R, JavaScript, Rust, Swift]
   keywords: [wet-bulb globe temperature, WBGT, heat stress, RCCD167L, RCCD207, RCC-NWS, weather station observations]
   links:
     - label: GitHub
@@ -47,10 +47,18 @@
       kind: registry
       url: https://pypi.org/project/rccwbgt/
       badge_url: https://img.shields.io/pypi/v/rccwbgt?label=PyPI
+    - label: CRAN
+      kind: registry
+      url: https://cran.r-project.org/package=rccwbgt
+      badge_url: https://img.shields.io/cran/v/rccwbgt?label=CRAN
     - label: npm
       kind: registry
       url: https://www.npmjs.com/package/rccwbgt
       badge_url: https://img.shields.io/npm/v/rccwbgt?label=npm
+    - label: crates.io
+      kind: registry
+      url: https://crates.io/crates/rccwbgt
+      badge_url: https://img.shields.io/crates/v/rccwbgt?label=crates.io
 
 - id: heatstressr
   name: HeatStressR
