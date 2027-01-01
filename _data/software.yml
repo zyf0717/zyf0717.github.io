@@ -1,13 +1,29 @@
 - id: lwbgt
   name: lwbgt
-  description: |-
-    Outdoor wet-bulb globe temperature (WBGT) calculations based on the original Argonne Liljegren model, available as Python, R, Julia, and JavaScript packages.
-    They share a versioned C library with reference-compatible v1 calculations, also available through C/FFI and SwiftPM. The JavaScript package uses WebAssembly.
-
-    The v1 kernel achieves [1.45–1.67× the throughput](https://github.com/zyf0717/lwbgt/blob/main/benchmarks/README.md#results) of the original Argonne implementation while preserving [bit-for-bit numerical agreement](https://github.com/zyf0717/lwbgt/blob/main/docs/COMPATIBILITY.md#numerical-comparison) under matched compiler settings.
+  description: >-
+    Computes outdoor wet-bulb globe temperature (WBGT) using the Liljegren model in C, with bindings for Python, R, Julia, Rust, Swift, and JavaScript (WebAssembly).
+    In benchmarks with matched compiler settings, the default v1 kernel [reproduced Argonne’s results bit for bit](https://github.com/zyf0717/lwbgt/blob/main/docs/COMPATIBILITY.md#numerical-comparison) at [1.45–1.67× the original throughput](https://github.com/zyf0717/lwbgt/blob/main/benchmarks/README.md#results).
+    The [optional v2 kernel](https://github.com/zyf0717/lwbgt#opt-in-v2-kernel) corrects numerical issues in the original implementation.
+  adoption:
+    - label: SEPS Vaud
+      url: https://github.com/sariender/seps-vaud-dashboard-site/blob/c46ae0ca74ada295d269daac824b4bb8d9827832/README.md#wbgt-and-advice
+    - label: CoolHours
+      url: https://github.com/JibeshKumar/coolhours/blob/294c7e0b0d0eba39ba4c58b0fd770e46f0c2aaef/README.md#how-a-plan-is-made
+    - label: Thakaan
+      url: https://github.com/GargBhavya-tech/Thakaan/blob/180e844c8061975334f4d4c9ab14cb2986f55265/README.md#features
+    - label: HeatTime
+      url: https://github.com/coomind/heattime/blob/87acc598b08bce48c70830058457952d56fd51af/README.md#라이선스와-근거
+    - label: HeatGuard Clip
+      url: https://github.com/R0RRO/heatguard-dashboard/blob/66a1e126ef512978b2ba0e522c1fc59f0962e43e/motor_termico_python/heatguard/liljegren.py#L32-L78
+    - label: PV Dispatch
+      url: https://github.com/Xzr-CUMTB/pv-maintenance-dispatch-replay/blob/28865594c4fd51860db98e9f304e8ffe49bace64/README.md#run-the-manuscript-analyses
+    - label: TFM Prototipo Calor
+      url: https://github.com/llorentegomezandrea/tfm-prototipo-calor/blob/96ddf365d059a1f4afc54bb1a7e38262f1dfb139/simulacion/estaciones_wbgt/calculo_temperaturas_liljegren.py#L107-L126
+    - label: Scorch
+      url: https://github.com/Anurag-S1ngh/scorch/blob/1560608edde908efe7c6a63740345d1428f7d000/packages/api/src/wbgt.test.ts#L1-L33
   role: Author and maintainer of the package and its interfaces around the original calculation.
   relationships: [author, maintainer]
-  programming_languages: [Python, R, C, Julia, JavaScript, Swift]
+  programming_languages: [Python, R, C, Julia, JavaScript, Rust, Swift]
   keywords: [wet-bulb globe temperature, WBGT, Liljegren model, Argonne Liljegren, meteorological inputs]
   links:
     - label: GitHub
@@ -31,6 +47,10 @@
       kind: registry
       url: https://www.npmjs.com/package/lwbgt
       badge_url: https://img.shields.io/npm/v/lwbgt?label=npm
+    - label: crates.io
+      kind: registry
+      url: https://crates.io/crates/lwbgt
+      badge_url: https://img.shields.io/crates/v/lwbgt?label=crates.io
 
 - id: rccwbgt
   name: rccwbgt

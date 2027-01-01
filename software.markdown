@@ -28,6 +28,14 @@ Selected open-source software and upstream contributions by [Yifei Zheng (zyf071
 
 {{ project.description | markdownify }}
 
+{% if project.adoption %}
+<p class="software-links"><strong>Adoption:</strong> <small>
+{% for link in project.adoption %}
+  <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% unless forloop.last %} · {% endunless %}
+{% endfor %}
+</small></p>
+{% endif %}
+
 <p><strong>Role:</strong> {{ project.role | escape }}</p>
 {% endfor %}
 
