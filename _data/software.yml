@@ -87,6 +87,9 @@
   description: >-
     An R package for heat-stress metrics, including Liljegren wet-bulb globe temperature (WBGT), Romps wet-bulb temperature, the Lu heat index, and humidex.
     It supports batch calculations, diagnostics, and optional parallel execution for Liljegren WBGT.
+  adoption:
+    - label: Valencia Heatwave Study
+      url: https://github.com/noahriffiod-code/valencia-heatwave-outdoor/blob/7b3f45c49cf7d3eab5bb6c99161478db3ac9e833/README.md#labour-productivity-cost-of-the-2026-heatwaves-for-outdoor-work-in-valencia
   role: Creator and maintainer of the independent HeatStress fork.
   relationships: [author, maintainer]
   programming_languages: [R]
@@ -142,6 +145,9 @@
   description: >-
     A Bangle.js app for CORE and calera sensors, displaying core and skin temperature, heat strain index, and battery status.
     Supports BLE connection management, Recorder integration, and ANT+ heart-rate monitor configuration.
+  adoption:
+    - label: HeatSuite
+      url: https://github.com/HeatSuiteLabs/BangleApps/blob/9ab232d931a1b88a94c1f0c138d0d616cd05fb15/apps/heatsuite/README.md#applicationsmodules-that-heatsuite-integrates
   role: Maintainer.
   relationships: [maintainer]
   programming_languages: [JavaScript]
