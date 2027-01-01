@@ -23,6 +23,7 @@ My photography focuses on birds and other wildlife. Browse my [software projects
 
 ## Agentic AI
 
+- [Who Verifies the Verifiers? On Benchmarking Agentic AI]({% post_url 2027-01-01-who-verifies-the-verifiers %})
 - [Year in Review (2026): Engineering in the Era of Agentic AI]({% post_url 2026-12-11-year-in-review-2026 %})
 - [Harnessed, Not Handcuffed: The Design Tension in Agentic AI]({% post_url 2026-07-08-harnessed-not-handcuffed %})
 - [Judgement in the Era of Agentic AI]({% post_url 2026-07-02-judgement-agentic-ai %})
