@@ -3,7 +3,7 @@ hard51_charts: true
 title:  "Halogen Qwen3.8-Flash-Next: 84.97% on HARD-51"
 date:   2026-11-28 21:00:00 +0800
 tags: [agentic-ai, qwen3.8-flash-next, halogen, swe-bench-pro-v2]
-description: "A quantized Qwen3.8-Flash-Next recorded 130 passes in 153 HARD-51 verdicts across three runs on the same Strix Halo machine."
+description: "A quantized Qwen3.8-Flash-Next recorded 130 passes in 153 scored HARD-51 trials across three runs on the same Strix Halo machine."
 ---
 
 *Update — 18 December 2026. Additional runs are reflected in the [cumulative HARD-51 results]({{ site.hard51_chart_base }}/cumulative.html).*
@@ -18,7 +18,7 @@ On my Evo x2, I ran mini-swe-agent against the same 51 SWE-bench Pro V2 HARD-51 
 
 Download trial outcomes, cohort metadata, and checksums. [Study artifacts](https://github.com/zyf0717/agent-evals/tree/main/benchmarks/swe-bench-pro-v2-hard51/studies/2026-11-28-qwen3.8-flash-next) · [Per-task CSV]({{ site.hard51_chart_base }}/hard51.csv)
 
-Halogen recorded **130 passes across 153 final task verdicts (84.97%)**. Of the 51 distinct tasks, 38 passed all three times, seven passed twice, two passed once, and four failed every time.
+Halogen recorded **130 passes across 153 scored trials (84.97%)**. Of the 51 distinct tasks, Halogen solved 38 in all three runs, seven twice, and two once. It never solved the remaining four.
 
 - 27 November — 44/51
 - 6 December — 42/51
@@ -44,9 +44,9 @@ All three runs used all 51 tasks from benchmark revision `66f92766bba642462d4bbe
 | Reasoning | `xhigh`, with `preserve_thinking=true` in the recorded model settings |
 | Output budget | 16,384 tokens by default, 65,536-token server cap, no per-request override |
 | Harness | Harbor `0.27.0` and mini-swe-agent `2.4.6`. |
-| Task resources | 1 vCPU and 4 GiB of memory per task spec. Element Web `66d0b31` used 8 GiB for its scored trial in each run. |
-| Scheduling | Two to three concurrent tasks |
-| Agent limits | 125 minutes of agent time and 60 minutes per model request. The recorded mini-swe-agent configuration had its step limit disabled. |
+| Trial resources | 1 vCPU and 4 GiB of memory per trial by default. The scored trial on Element Web `66d0b31` used 8 GiB in each run. |
+| Scheduling | Two to three concurrent trials |
+| Agent limits | 125 minutes of agent time per trial and 60 minutes per model request. The recorded mini-swe-agent configuration had its step limit disabled. |
 
 <details>
   <summary>Halogen container image digests</summary>
@@ -63,7 +63,7 @@ ghcr.io/peonist-ai/halogen-flash-server@sha256:c91a93e828ea74f319bb2cab0906e50f9
 
 | Metric | 27 Nov (`0.20.7`) | 6 Dec (`0.21.0`) | 9 Dec (`0.22.4`) |
 | --- | ---: | ---: | ---: |
-| Concurrent tasks in the main wave | 2–3 | 3 | 3 |
+| Concurrent trials in the main wave | 2–3 | 3 | 3 |
 | Estimated combined decode while active | **65.8 tok/s** | **76.5 tok/s** | **75.4 tok/s** |
 | Output over elapsed wall time | 31.7 tok/s | 47.7 tok/s | 67.9 tok/s |
 | Per-request decode, pooled by decode time | 45.1 tok/s | 37.0 tok/s | 36.4 tok/s |
@@ -75,7 +75,7 @@ ghcr.io/peonist-ai/halogen-flash-server@sha256:c91a93e828ea74f319bb2cab0906e50f9
 | Fresh prompt tokens | 3,348,390 | 3,438,802 | 3,334,788 |
 | Generated tokens | 3,220,959 | 3,153,778 | 3,132,853 |
 
-Each column uses the 51 scored attempts for that run. Combined decode counts the wall time when at least one benchmark request was decoding. Elapsed wall time spans the first scored attempt’s start to the last one’s finish, including container image downloads, setup, tool calls, verification, and any recovery gaps within that interval. [Timing aggregation](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
+Each column uses the 51 scored trials for that run. Combined decode counts the wall time when at least one benchmark request was decoding. Elapsed wall time spans the first scored trial’s start to the last one’s finish, including container image downloads, setup, tool calls, verification, and any recovery gaps within that interval. [Timing aggregation](https://github.com/zyf0717/agent-evals/blob/main/scripts/aggregate_hard51.py)
 
 The 9 December run gives the cleanest timing measurement, with little competing inference traffic and zero infrastructure errors.
 
@@ -86,8 +86,8 @@ The 9 December run gives the cleanest timing measurement, with little competing 
 
 - **LiteLLM crashes.** Agents crashed in native code on LiteLLM `1.111.0`. I pinned it to `1.108.18` with `UV_CONSTRAINT` and kept the pin for subsequent trials.
 - **Model request timeouts.** GOST timed out waiting for Halogen responses. I raised its response-header timeout from 15 seconds to 60 minutes and used a host Unix-socket relay during recovery.
-- **Teleport memory pressure.** Go compilation on `2b15263` was running short of memory. Setting `GOFLAGS=-p=1` for the agent and verifier kept the task within 4 GiB. The patch passed on fresh replay with twice the verifier time.
-- **Element Web out of memory.** Task `66d0b31` exhausted its 4 GiB limit in the first two runs. I reran the agent and verifier at 8 GiB. Each recovered patch passed all 63 required tests in a fresh container. I used 8 GiB from the start in the third run.
+- **Teleport memory pressure.** Go compilation on `2b15263` was running short of memory. Setting `GOFLAGS=-p=1` for the agent and verifier kept the trial within 4 GiB. The patch passed on fresh replay with twice the verifier time.
+- **Element Web out of memory.** The trials on task `66d0b31` exhausted their 4 GiB limit in the first two runs. I reran the agent and verifier at 8 GiB. Each recovered patch passed all 63 required tests in a fresh container. I used 8 GiB from the start in the third run.
 
 [Recovery notes](https://github.com/zyf0717/agent-evals/blob/main/records/hard51-20261127.md)
 

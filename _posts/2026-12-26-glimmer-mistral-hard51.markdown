@@ -15,7 +15,7 @@ And of course, given my access to a 128 GB Strix Halo system and various CUDA GP
 
 {% include hard51-chart.html file="snapshots/hard51-2026-12-26-mistral-high/cumulative.html#embed-summary" title="HARD-51 cumulative results as of 26 December 2026" %}
 
-Each run covers the same 51 tasks, with one trial per task. A few things stand out from the pooled results above.
+Each run covers the same 51 tasks, with one scored trial per task. A few things stand out from the pooled results above.
 
 - At its default reasoning effort (`xhigh`), Glimmer tied for the highest score and used the fewest output tokens per trial of any model I tested at that setting.
 - Mistral 5 Nano at `xhigh` matched Glimmer’s score and beat both Qwen models, but used more than twice as many output tokens as Glimmer.
