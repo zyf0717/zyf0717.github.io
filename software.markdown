@@ -3,7 +3,7 @@ layout: page
 title: Open-source Packages & Contributions
 nav_title: Software
 permalink: /software/
-description: Open-source software and upstream contributions by Yifei Zheng in scientific computing, heat stress, WBGT, and BLE tooling across Python, R, and Julia.
+description: Open-source software and upstream contributions by Yifei Zheng in scientific computing, heat stress, WBGT, LLM inference engines, and BLE tooling.
 ---
 
 Selected open-source software and upstream contributions by [Yifei Zheng (zyf0717)]({{ '/about/' | relative_url }}).
@@ -31,12 +31,15 @@ Selected open-source software and upstream contributions by [Yifei Zheng (zyf071
 <p><strong>Role:</strong> {{ project.role | escape }}</p>
 {% endfor %}
 
-## Other OSS Contributions
+## Inference Engine Contributions
 
 - **[Basalt](https://github.com/jesdga95/basalt)** — Benchmarked five models, prototyped wider speculative verification for Qwen4, and validated a 71% reduction in verification workspace.<br>
   <a href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+is%3Amerged+author%3Azyf0717+community+in%3Atitle"><img src="https://img.shields.io/badge/Community_benchmarks-24292f?logo=github&amp;logoColor=white" alt="Community benchmarks" height="20"></a> · {% include github-pr-badge.html repo="jesdga95/basalt" number=4177 %} · {% include github-pr-badge.html repo="jesdga95/basalt" number=4215 %} · {% include github-pr-badge.html repo="jesdga95/basalt" number=5787 %}
 - **[Crucible](https://github.com/jaedync/crucible-strix-halo)** — Improved KV-cache reuse, request scheduling, and speculative decoding.<br>
   {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=176 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=190 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=191 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=203 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=391 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=394 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=397 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=612 %}
+
+## Other OSS Contributions
+
 - **[OpenClaw](https://github.com/openclaw/openclaw)** — Fixed Markdown paragraph spacing in Telegram rich messages and added regression tests.<br>
   {% include github-pr-badge.html repo="openclaw/openclaw" number=190453 %}
 - **[HeatSuite](https://github.com/HeatSuiteLabs/BangleApps)** — Improved blood pressure cuff pairing, measurement, and BLE disconnect handling, and decoupled recorder startup from CORE sensor resume.<br>

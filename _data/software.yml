@@ -1,8 +1,10 @@
 - id: lwbgt
   name: lwbgt
-  description: >-
+  description: |-
     Outdoor wet-bulb globe temperature (WBGT) calculations based on the original Argonne Liljegren model, available as Python, R, Julia, and JavaScript packages.
     They share a versioned C library with reference-compatible v1 calculations, also available through C/FFI and SwiftPM. The JavaScript package uses WebAssembly.
+
+    The v1 kernel achieves [1.45–1.67× the throughput](https://github.com/zyf0717/lwbgt/blob/main/benchmarks/README.md#results) of the original Argonne implementation while preserving [bit-for-bit numerical agreement](https://github.com/zyf0717/lwbgt/blob/main/docs/COMPATIBILITY.md#numerical-comparison) under matched compiler settings.
   role: Author and maintainer of the package and its interfaces around the original calculation.
   relationships: [author, maintainer]
   programming_languages: [Python, R, C, Julia, JavaScript, Swift]
