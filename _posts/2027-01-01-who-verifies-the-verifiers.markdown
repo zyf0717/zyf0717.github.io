@@ -13,18 +13,18 @@ A closer diagnosis of the failures, however, reveals that this suite and the cor
 
 ## When Is an Agent Done?
 
-[DeepSWE v1.1](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/dynamodb-toolbox-lazy-recursive-schemas/task.toml#L18-L36) allows the agent three hours per trial and the verifier a further 30 minutes. I doubled the agent’s time limit to six hours because two or four agents often shared a single GPU.
+[DeepSWE v1.1](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/dynamodb-toolbox-lazy-recursive-schemas/task.toml#L18-L36) allows the agent three hours per trial and the verifier a further 30 minutes. In general, I doubled the agent’s time limit to six hours because two or four agents often shared a single GPU, but exercised some discrection as to whether to terminate a trial after the 180 minute mark.
 
-Most trials still finished within three hours. One model–task combination stood out: Mistral 5 Nano spent more than three hours on the DynamoDB task in 7 of its 12 scored trials.
+One model–task combination stood out in particular: Mistral 5 Nano spent more than three hours on the DynamoDB task in 7 of its 12 scored trials.
 
-For instance, in the [29 December run](https://github.com/zyf0717/agent-evals/blob/deepswe-mini-2027-01-01-r2/benchmarks/deepswe-mini/studies/2026-12-29-mistral-5-nano-basalt-xhigh-r3/README.md#L36-L37), the agent was still testing edge cases almost two hours after all 1,298 unit tests in its working copy had passed. When I stopped the trial after 3 hours and 48 minutes, it had yet to commit any changes.
+As an example, in the [29 December run](https://github.com/zyf0717/agent-evals/blob/deepswe-mini-2027-01-01-r2/benchmarks/deepswe-mini/studies/2026-12-29-mistral-5-nano-basalt-xhigh-r3/README.md#L36-L37), the agent was still testing edge cases almost two hours after all 1,298 unit tests in its working copy had passed. When I stopped the trial after 3 hours and 48 minutes, it had yet to commit any changes.
 
-Because the verifier assesses only changes committed to Git, it received an empty patch and scored the trial as a failure, even though the uncommitted code had already passed all 37 hidden tests more than 90 minutes earlier.
+Because the verifier assesses only changes committed to Git, it received an empty patch and scored the trial as a failure. On replay, I found out that the uncommitted code had already passed all 37 hidden tests more than 90 minutes earlier—it simply kept on testing new edge cases.
 
 This prompted a deeper dive into the agent’s behaviour on this task, which revealed two things.
 
-- Mini-swe-agent’s recommended workflow instructed the agent to ‘Test edge cases to ensure your fix is robust’.
-- The task’s final instruction was ‘IMPORTANT: Please work on this in a new branch from main and commit everything when you are done.’
+- Mini-swe-agent’s recommended workflow instructed the agent to "Test edge cases to ensure your fix is robust".
+- The task’s final instruction was "IMPORTANT: Please work on this in a new branch from main and commit everything when you are done."
 
 This, coupled with the lack of any further guidance on deadline(s), was a deadly combination: the agent simply followed instructions to the letter, without committing any intermediate work or even being told there was a time limit.
 
@@ -38,11 +38,11 @@ Even when an agent has committed its work, whether it ought to have passed is no
 
 Of the 281 trials that failed verification, 117 (41.6%) failed by exactly one test. A closer inspection of some of these failures proved rather interesting.
 
-In eight of my termenv trials, the solutions passed 121 of 122 tests. All eight returned an empty string when truncating a hyperlink to zero width. The [verifier](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/termenv-preserve-ansi-resets/tests/test.patch#L645-L672) expected the escape sequences to open and immediately close the hyperlink. The [instructions](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/termenv-preserve-ansi-resets/instruction.md#L5) specified that escape sequences must never be split, but left it unclear whether they had to be retained when all visible text was truncated. Curiously, the very next test added only a colour code and would have accepted an empty string.
+In eight of my termenv trials, the solutions passed 121 of 122 tests: the failure was due to returning an empty string when truncating a hyperlink to zero width. The [verifier](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/termenv-preserve-ansi-resets/tests/test.patch#L645-L672) expected the escape sequences to open and immediately close the hyperlink; the [instructions](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/termenv-preserve-ansi-resets/instruction.md#L5) specified that escape sequences must never be split, but left it unclear whether they had to be retained when all visible text was truncated. In other words, the instructions were ambiguous, and the verifier’s expectation was not immediately self-evident.
 
-In two of my Qwen4-35B-A3B trials on aiomonitor, the only [failing assertion](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/aiomonitor-task-snapshots-diff/tests/test.patch#L166-L174) concerned an unnamed snapshot. The instructions said the name was optional. Both solutions returned `""`, whereas the verifier expected `None`. I would personally have preferred `None` as well. But was this preference sufficiently self-evident to warrant rejecting an otherwise functional implementation?
+In two of the Qwen4-35B-A3B trials on aiomonitor, the only [failing assertion](https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/aiomonitor-task-snapshots-diff/tests/test.patch#L166-L174) concerned an unnamed snapshot. The instructions said the name was optional, so both solutions returned `""`, whereas the verifier expected `None`. I personally would have preferred `None` as well—it was definitely cleaner—but was this preference sufficiently self-evident to reject an otherwise functional implementation?
 
-For reference, such issues are hardly unique to my experiments. OpenAI reported similar findings in its [audit of SWE-Bench Pro](https://openai.com/index/separating-signal-from-noise-coding-evaluations/).
+Such situations are not new at all. For reference, OpenAI reported similar findings in its [audit of SWE-Bench Verified](https://openai.com/index/separating-signal-from-noise-coding-evaluations/), and they simply decided that the benchmark was unsuitable.
 
 ## Conclusion
 
@@ -54,7 +54,7 @@ On the other hand, 32 of the 44 failed Bandit trials passed 350 of 351 tests. Wh
 
 Then again, as a software engineer, I am routinely expected to anticipate requirements beyond those explicitly communicated to me. I would even argue that an engineer who is sufficiently intuitive to do so ought to be rated more highly than one who simply follows instructions to the letter.
 
-Why, then, should I hold an AI agent to a different standard?
+Why, then, should we hold AI agents to a different standard?
 
 Conversely, if two equally competent software engineers could reasonably arrive at different interpretations of the same set of instructions, who is to say which of them ought to have failed?
 
