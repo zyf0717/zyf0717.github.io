@@ -41,9 +41,9 @@ Selected open-source software and upstream contributions by [Yifei Zheng (zyf071
 
 ## LLM Inference Engines
 
-- **[Basalt](https://github.com/jesdga95/basalt)** — Benchmarked five models, prototyped wider speculative verification for Qwen4, and validated a 71% reduction in verification workspace.<br>
+- **[Basalt](https://github.com/jesdga95/basalt)** — Reduced GPU memory use in Qwen4’s speculative verifier, fixed VRAM reserve accounting on Windows, and benchmarked five models across Linux and Windows.<br>
   <a href="https://github.com/jesdga95/basalt/pulls?q=is%3Apr+is%3Amerged+author%3Azyf0717+community+in%3Atitle"><img src="https://img.shields.io/badge/Community_benchmarks-24292f?logo=github&amp;logoColor=white" alt="Community benchmarks" height="20"></a> · {% include github-pr-badge.html repo="jesdga95/basalt" number=4177 %} · {% include github-pr-badge.html repo="jesdga95/basalt" number=4215 %} · {% include github-pr-badge.html repo="jesdga95/basalt" number=5787 %} · {% include github-pr-badge.html repo="jesdga95/basalt" number=5928 %} · {% include github-pr-badge.html repo="jesdga95/basalt" number=5960 %}
-- **[Crucible](https://github.com/jaedync/crucible-strix-halo)** — Improved KV-cache reuse, request scheduling, and speculative decoding.<br>
+- **[Crucible](https://github.com/jaedync/crucible-strix-halo)** — Added batched and adaptive speculative verification for Glimmer, fixed prefill starvation under concurrent workloads, and reduced KV-cache restoration complexity from quadratic to linear.<br>
   {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=176 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=190 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=191 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=203 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=391 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=394 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=397 %} · {% include github-pr-badge.html repo="jaedync/crucible-strix-halo" number=612 %}
 
 ## Other Contributions
